@@ -1820,7 +1820,7 @@ figure.ph.overlay figcaption::before, .overlay-card .cap::before {
    outlined letters; pointed at: the rectangle goes, the highlighter comes */
 
 /* while selecting: no link box line, no highlighter -- nothing to break the selection's crimson */
-html.selecting a { box-shadow: none !important; background-image: none !important; -webkit-text-stroke: 0 !important; }
+html.selecting a:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-head, .side-photo, .blur-card, .card, .print-tab, .tuck-story, .filter-btn) { box-shadow: none !important; background-image: none !important; -webkit-text-stroke: 0 !important; }   /* text links only: the boxes keep their shades */
 
 /* text links: a real underline that breaks where letters dip through it (descenders cut it clean, as
    on MIT's pages) -- the words' grey, 2px, a little under the baseline; no box line */
