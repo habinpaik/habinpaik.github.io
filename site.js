@@ -649,11 +649,11 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   var root = document.documentElement, on = false, t = 0;
   function check() {
     var mark = document.querySelector('.pre-foot li:has(a[href="/portfolio"])') || document.querySelector('.foot-copy') || document.querySelector('.site-foot'); if (!mark) return;   /* night as the last cell (Portfolio) comes into view */
-    var ft = mark.getBoundingClientRect().top, vv = window.visualViewport;
+    var ft = mark.getBoundingClientRect().bottom, vv = window.visualViewport;   /* the cell's foot: night once the whole cell is up */
     /* the screen's real height in page px: on phones it grows as the address bar slides away (clientHeight
        stays at the smaller size, so the switch came late), and a pinch zoom doesn't change it */
     var vh = vv ? vv.height * vv.scale : window.innerHeight;
-    var want = on ? ft < vh + 20 : ft < vh - 1;   /* on as the copyright line comes into view; off once it has left */
+    var want = on ? ft < vh + 20 : ft <= vh;   /* on once the Portfolio cell is wholly in view; off once its foot has gone below the screen again */
     if (want === on) return;
     on = want;
     /* the page switches at once underneath a veil of the old ground, which then fades away (.3s) --
