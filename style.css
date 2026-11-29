@@ -2240,3 +2240,9 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 @media (max-width: 40rem) { .bio .id-photo { margin-left: var(--inset-tight); } }
 /* the menu bar: the name and the menu on the body's width (phones keep the column's, so the bar stays one row) */
 @media (min-width: 40.01rem) { .site-head .wrap.bar { padding-left: calc(var(--gutter) + var(--inset-tight)); padding-right: calc(var(--gutter) + var(--inset-tight)); } }
+/* the desk's floor on the body's width while the desk is at rest; it runs on past the body only on a side
+   with more to see -- leftward once scrolled from the start, and back in on the right at the end, in step
+   with the fades */
+.spine-wrap .spine-board { transition: --fl .3s ease, --fr .3s ease, left .3s ease, right .3s ease; }
+.spine-wrap.at-start .spine-board { left: var(--gutter); }
+.spine-wrap.at-end .spine-board { right: var(--gutter); }
