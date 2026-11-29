@@ -2287,3 +2287,7 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 /* Meet: the months moved by words, one month at a time -- the arrows' grey, the Today button's letter */
 .cal-bar .rail-btn { display: block; font-family: var(--sans); font-size: var(--t-small); font-weight: 600; line-height: 1.5; text-box-trim: trim-both; text-box-edge: cap alphabetic; width: auto; padding: var(--s2); white-space: nowrap; }
 .cal-bar { gap: 6px; } .cal-bar .cal-today { margin: 0; }   /* 6px apart, as every row of buttons */
+/* an opener with paragraphs straight after it is one section with them: no line or shade under the opener,
+   just the paragraph gap; the section's line comes after the last of them */
+p.dek:has(+ p), main > p.dek:first-child:has(+ p) { padding-bottom: 0; border-bottom: 0; margin-bottom: var(--s4); }
+p.dek:has(+ p)::after { display: none; }
