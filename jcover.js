@@ -53,7 +53,7 @@
     var portrait = H > W * 1.1;
     RES = 0;
     if (dek) {
-      var pad = parseFloat(getComputedStyle(dek.closest('main')).paddingTop) || 0;
+      var pad = parseFloat(getComputedStyle(document.querySelector('main')).paddingTop) || 0;
       RES = pad + dek.offsetHeight + (portrait ? 16 : 28);
     }
     stage.style.setProperty('--res', RES + 'px');
@@ -281,33 +281,21 @@
   });
   measure(); placeRing(0, 0);
 
-  /* the opener stays put at the top of the stage while the photos scroll away, and once the text
-     beneath it comes up to it, it goes up with the text. Held with position: fixed (not moved frame
-     by frame, which shook): a slot keeps its room in the page, and the moment the slot reaches the
-     held place the opener drops back into it -- the two places coincide then, so nothing jumps */
+  /* the opener sits on the top of the stage, on the column's line, and scrolls away with the photos;
+     the page's text starts right under the stage */
   if (dek) {
-    var slot = document.createElement('div'); slot.className = 'jc-dekslot';
-    dek.parentNode.insertBefore(slot, dek); slot.appendChild(dek);
-    var held = false, at = 0;
-    var size = function () {
-      dek.style.position = ''; dek.style.top = ''; dek.style.left = ''; dek.style.width = '';
-      slot.style.height = ''; held = false;
-      var cs = getComputedStyle(dek);
-      slot.style.height = (dek.offsetHeight + parseFloat(cs.marginBottom)) + 'px';
-      var head = document.querySelector('.site-head');
-      at = (head ? head.offsetHeight : 0) + (parseFloat(getComputedStyle(slot.parentNode).paddingTop) || 0);
-      place();
-    };
-    var place = function () {
-      var r = slot.getBoundingClientRect(), hold = r.top > at;
-      if (hold === held) return;
-      held = hold;
-      if (hold) { dek.style.position = 'fixed'; dek.style.top = at + 'px'; dek.style.left = r.left + 'px'; dek.style.width = r.width + 'px'; }
-      else { dek.style.position = ''; dek.style.top = ''; dek.style.left = ''; dek.style.width = ''; }
-    };
+    var hold = stage.parentNode, main = dek.closest('main');
+    hold.style.position = 'relative';
+    hold.appendChild(dek);
     dek.classList.add('jc-dek');
-    size(); window.addEventListener('scroll', place, { passive: true }); window.addEventListener('resize', size);
-    window.addEventListener('load', size);
+    var size = function () {
+      var m = main.getBoundingClientRect(), h = hold.getBoundingClientRect(), cs = getComputedStyle(main);
+      dek.style.position = 'absolute';
+      dek.style.top = (parseFloat(cs.paddingTop) || 0) + 'px';
+      dek.style.left = (m.left - h.left + (parseFloat(cs.paddingLeft) || 0)) + 'px';
+      dek.style.width = (m.width - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0)) + 'px';
+    };
+    size(); window.addEventListener('resize', size); window.addEventListener('load', size);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
   }
 })();

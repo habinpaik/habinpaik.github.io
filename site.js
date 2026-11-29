@@ -574,10 +574,6 @@ document.addEventListener('touchstart', function () {}, { passive: true });
      with the scroll itself, so it never trails or shakes */
   var rail = document.createElement('div'); rail.className = 'outline-rail';
   nav.appendChild(ol);
-  /* the last row: to the Meet page, where a meeting is booked */
-  var mli = document.createElement('li'), mt = document.createElement('a'); mli.className = 'ol-meet'; mt.href = '/meet'; mt.textContent = 'Book a Meeting';
-  if (/^\/meet(\.html)?$/.test(location.pathname)) mt.setAttribute('aria-current', 'page');
-  mli.appendChild(mt); ol.appendChild(mli);
   rail.appendChild(nav); main.appendChild(rail);
   if (getComputedStyle(main).position === 'static') main.style.position = 'relative';
   var head = document.querySelector('.site-head'), cur = -1;
@@ -652,7 +648,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
 (function () {
   var root = document.documentElement, on = false, t = 0;
   function check() {
-    var mark = document.querySelector('.pre-foot li:last-child') || document.querySelector('.foot-copy') || document.querySelector('.site-foot'); if (!mark) return;   /* night as the last cell (Portfolio) comes into view */
+    var mark = document.querySelector('.pre-foot li:has(a[href="/portfolio"])') || document.querySelector('.foot-copy') || document.querySelector('.site-foot'); if (!mark) return;   /* night as the last cell (Portfolio) comes into view */
     var ft = mark.getBoundingClientRect().top, vv = window.visualViewport;
     /* the screen's real height in page px: on phones it grows as the address bar slides away (clientHeight
        stays at the smaller size, so the switch came late), and a pinch zoom doesn't change it */

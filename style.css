@@ -264,7 +264,6 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
 .jc-labels span.on { color: var(--ink); }
 .j-cover.folded .jc-labels { opacity: 1; }
 .jc-dek { position: relative; z-index: 2; pointer-events: auto; user-select: text; }   /* held over the stage by jcover.js (its room kept by .jc-dekslot); its words can be selected like any text */
-.jc-dekslot + p { margin-top: 0; }
 .jc-ring, .jc-board { top: calc(var(--res, 0px) + (100% - var(--res, 0px)) / 2 - 14px); }   /* centred in the room under the opener */
 .jc-labels { top: calc(var(--res, 0px) + (100% - var(--res, 0px)) / 2 - 14px + var(--bh) / 2 + 2rem); }
 /* off the cover, the bar is the solid ground as on every page */
@@ -2037,13 +2036,10 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
 
 
 
-/* the outline's last rows: Book a Meeting under the sections; the time and mail gone from the box. The
-   line over the last update runs the box's width; nothing under it */
+/* the outline's last row: the last update, a long line over it, nothing under it; no time or mail in the box */
 .outline li a[aria-current] { color: var(--ink); }
 .outline .updated { border-top: 0; }
 .outline { border-bottom: 0; }
-/* the line over Book a Meeting runs the box's width too */
-.outline li.ol-meet { margin-left: 0; padding-left: var(--gutter); }
 
 /* ---- Meet Habin Paik ---- */
 /* the time line's own line opens the calendar -- no second line under it */
@@ -2153,8 +2149,6 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 .cal-today:active, .mf-send .filter-btn:active { background: var(--cat); color: var(--on-fill); }
 .mf-send .mf-imp { --cat: var(--crimson); }
 
-/* Book a Meeting: its row filled, the box's width */
-.outline li.ol-meet { background: var(--line); }
 /* under the months, one row: earlier, Today, later -- centred */
 .cal-bar { justify-content: center; gap: var(--s2); margin: var(--s4) 0 0; }
 .cal-bar .rail-btn { display: flex; }
@@ -2207,3 +2201,5 @@ main p:not([class]), main .fact, main .contact-note { padding-inline: var(--inse
 .ebox:not(.split), .ebox.split .eup, .ebox.split .go, .side-head { padding-left: calc(var(--inset) - 1px); padding-right: calc(var(--inset) - 1px); }
 /* the photo with text laid over it: its words on the body's line too */
 figure.ph.overlay figcaption { padding-left: calc(var(--s4) + var(--inset-tight)); padding-right: calc(var(--s4) + var(--inset-tight)); }
+/* Explore More's last cell: Book a Meeting, under Portfolio -- no photo of its own: a plain bar in the line grey */
+.pre-foot a[href="/meet"] { --pf-img: linear-gradient(var(--line), var(--line)); }
