@@ -2308,3 +2308,8 @@ body > .updated.two > span { display: block; }
 .filter-btn:not([aria-pressed="true"]), .filter-btn:not([aria-pressed="true"]):hover,
 .shelf-more button, .shelf-more button:hover, .shelf-panel .shelf-more button, .shelf-panel .shelf-more button:hover,
 .print-tab, .print-tab:hover, .foot-btns a.filter-btn { border-color: currentColor; }
+/* the dramatic photo wider than the column: edge to edge of the window, no margin either side, at any width;
+   its caption back on the body's line */
+figure.ph.wide { width: calc(100vw - var(--sbw, 0px) - var(--shift, 0px)); margin-left: calc(50% - (100vw - var(--sbw, 0px) - var(--shift, 0px)) / 2); transform: none; }
+figure.ph.wide figcaption { box-sizing: border-box; padding-inline: 0; margin-left: auto; margin-right: auto;
+  width: calc(min(46rem, 100vw - var(--sbw, 0px) - var(--shift, 0px)) - 2 * var(--gutter) - 2 * var(--inset-tight)); }
