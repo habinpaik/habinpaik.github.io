@@ -293,7 +293,8 @@
       dek.style.position = 'absolute';
       dek.style.top = (parseFloat(cs.paddingTop) || 0) + 'px';
       dek.style.left = (m.left - h.left + (parseFloat(cs.paddingLeft) || 0)) + 'px';
-      dek.style.width = (m.width - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0)) + 'px';
+      var ds = getComputedStyle(dek);   /* its own side margins (the body's inset) come off the width */
+      dek.style.width = (m.width - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) - (parseFloat(ds.marginLeft) || 0) - (parseFloat(ds.marginRight) || 0)) + 'px';
     };
     size(); window.addEventListener('resize', size); window.addEventListener('load', size);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);

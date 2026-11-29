@@ -483,7 +483,7 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
   padding: var(--s2) var(--s4); border: 1px solid var(--line); border-radius: 0;
   color: var(--ink); cursor: pointer; line-height: 1;
   background: linear-gradient(var(--crimson), var(--crimson)) no-repeat 0 100% / 100% 0;
-  transition: background-size .15s cubic-bezier(.45, 0, .25, 1), color .15s ease, border-color .15s ease;
+  transition: background-size .15s ease, color .15s ease, border-color .15s ease;
 }
 .spine-nav button:hover, .rail-btn:hover { background-size: 100% 100%; color: var(--on-fill); border-color: var(--crimson); }
 .spine-nav button, .rail-btn { font-size: var(--t-small); }
@@ -566,7 +566,7 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
 .shelf-more button {
   background-image: linear-gradient(var(--crimson), var(--crimson)); background-repeat: no-repeat;
   background-position: 0 100%; background-size: 100% 0;
-  transition: background-size .15s cubic-bezier(.45, 0, .25, 1), color .15s ease, border-color .15s ease;
+  transition: background-size .15s ease, color .15s ease, border-color .15s ease;
 }
 .shelf-more button:hover, .shelf-panel .shelf-more button:hover { background-size: 100% 100%; color: var(--on-fill); border-color: var(--crimson); }
 .shelf-more button[hidden] { display: none; }
@@ -735,7 +735,7 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
   background-repeat: no-repeat; background-position: 0 calc(var(--s2) - 1px);
   background-origin: padding-box;
   text-decoration: none; text-align: center;
-  transition: background-size .15s cubic-bezier(.45, 0, .25, 1), border-color .15s ease;
+  transition: background-size .15s ease, border-color .15s ease;
 }
 .tuck-story { z-index: 2; width: 75%; padding: calc(var(--s2) + var(--inset) + 0.15 * var(--t-body)) var(--inset) var(--inset); text-box-trim: trim-both; text-box-edge: cap alphabetic; }   /* --s2 of it hides behind the photo */
 .print-tab {
@@ -824,10 +824,10 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
 @media (max-width: 40rem) { .clocks .aclock .lab { font-size: 0.75rem; } }   /* phones: names a size down, to leave the dial room */
 .aclock svg { display: block; position: relative; width: 100%; height: 100%; overflow: visible; }
 /* hover: the face fills with crimson in step with the seconds (drawn by site.js); it fades in and out */
-.aclock-fill { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+.aclock-fill { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .15s ease; }
 .aclock.live .aclock-fill { opacity: 1; }
-.aclock .face, .aclock .tick, .aclock .pin { transition: stroke .3s ease, fill .3s ease; }
-.aclock .hand { transition: stroke .12s ease; }   /* quick, so each hand lights as the crimson reaches it */
+.aclock .face, .aclock .tick, .aclock .pin { transition: stroke .15s ease, fill .15s ease; }
+.aclock .hand { transition: stroke .15s ease; }
 /* while the face is part pale, part crimson, the hands go dark so they read on both */
 @media (hover: hover) {   /* not on touch screens, where a tap would leave the hands dark */
   .aclock:hover .hand.city { stroke: var(--ink); }
@@ -1101,7 +1101,7 @@ main.shelf-end { padding-bottom: 0; }
   /* the fill is a band 1.22em tall from the bottom of each line's box -- never the full font box, which
      in the Korean serif runs taller than the line and so reached up over the line above */
   background: linear-gradient(to top, var(--crimson) 1.22em, transparent 1.22em) no-repeat 0 100% / 100% 0;
-  transition: background-size .15s cubic-bezier(.45, 0, .25, 1), color .15s ease;
+  transition: background-size .15s ease, color .15s ease;
 }
 /* every story box and photo story already answers a hover -- its shade deepens or its photo enlarges --
    so the headline itself stays as it is: no crimson fill there (it is kept for plain text links) */
@@ -1985,7 +1985,7 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
   color: var(--link-hover);
   background-size: 100% 100%, calc(100% - 0.24em) 0.5em;
 }
-/* text links: black words on a thin crimson underline close under them that breaks where letters dip through it; pointed at,
+/* text links: black words on a 2px crimson underline that breaks where letters dip through it; pointed at,
    the underline goes and the words turn crimson */
 a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-head, .side-photo, .blur-card, .card, .print-tab, .tuck-story, .entry h3 a, .table .cell .th a, .work .th a, .foot-contact a, :has(.kh))) {
   color: var(--ink);
@@ -1993,8 +1993,8 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
   background-size: 100% 0, 0 0;
   text-decoration-line: underline;
   text-decoration-color: var(--crimson);
-  text-decoration-thickness: max(1px, 0.055em);   /* a newspaper's hairline: thin, close under the letters */
-  text-underline-offset: 0.1em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
   text-decoration-skip-ink: auto;
   transition: color .15s ease, text-decoration-color .15s ease;
 }
@@ -2209,8 +2209,32 @@ h2.section-title { margin-left: var(--inset-tight); margin-right: var(--inset-ti
    the highlighter under its words as on the other cells, nothing else moves */
 .pre-foot li:has(> a[href="/meet"]) { justify-self: start; align-self: start; background: none; margin-right: 0 !important; }
 .pre-foot li:has(> a[href="/meet"])::before, .pre-foot li:has(> a[href="/meet"])::after { display: none !important; }
-.pre-foot ul li a[href="/meet"], .pre-foot ul li:hover a[href="/meet"] { display: inline-block; height: auto; padding: calc(var(--s2) - 1px) calc(var(--inset-tight) - 1px); background: none; border: 1px solid var(--line); color: var(--ink); transition: none; }
+.pre-foot ul li a[href="/meet"], .pre-foot ul li:hover a[href="/meet"] { display: inline-block; height: auto; padding: calc(var(--s2) - 1px) calc(var(--inset-tight) - 1px); background: none; border: 1px solid var(--ink); color: var(--ink); transition: none; }
 .pre-foot ul li a[href="/meet"]::before, .pre-foot ul li a[href="/meet"]::after { display: none !important; }
 .pre-foot ul li a[href="/meet"] .pf-name { font-size: var(--t-body); line-height: 1.2; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; transition: text-decoration-color .15s ease; }
 @media (hover: hover) { .pre-foot ul li a[href="/meet"]:hover .pf-name { text-decoration-color: var(--hl-photo); }   /* the same highlighter as the other cells */ }
 .pre-foot ul li a[href="/meet"][aria-current="page"], .pre-foot ul li:hover a[href="/meet"][aria-current="page"] { background: var(--crimson); border-color: var(--crimson); color: #1C1B19; }   /* on the Meet page itself: the crimson of the page you are on */
+
+/* ---- every hover at one pace: .15s ease, the shades fading in rather than appearing or sliding ---- */
+.nav a:not([aria-current="page"])::after, .wordmark:not([aria-current="page"])::after {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--up, var(--s2)));
+  height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .15s ease;
+}
+.hero-on .nav a:not([aria-current="page"])::after, .hero-on .wordmark:not([aria-current="page"])::after { background: linear-gradient(to bottom, rgba(255,255,255,.10), transparent var(--s2)); }
+@media (hover: hover) { .nav a:not([aria-current="page"]):hover::after, .wordmark:not([aria-current="page"]):hover::after { opacity: 1; } }
+.outline li a, .outline li a:hover, .outline li a.cur, .outline li a.cur:hover { position: relative; background: none !important; }
+.outline li a::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .15s ease; }
+@media (hover: hover) { .outline li a:hover::before { opacity: 1; } }
+
+/* ---- the body's width, everywhere: what holds words or stands in the text sits 14px in from each side
+   of the column (10 on phones); only a shelf's or a desk's floor may run on past it ---- */
+.lead p:not(.dek) { padding-inline: var(--inset-tight); }
+p.dek, main > p.dek:first-child { margin-left: var(--inset-tight); margin-right: var(--inset-tight); }   /* the opener and its line and shade */
+.shelf-boards .board { left: 0; right: 0; }   /* the shelves' floors as wide as the body, like the section lines; only the desk's runs on, fading */
+.shelf-filter { margin-left: var(--inset-tight); margin-right: var(--inset-tight); }
+.spine-wrap, .shelf-wrap { --gutter: calc(clamp(1.25rem, 4vw, 3rem) + var(--inset-tight)); }   /* the desk's piles and the covers start on the body's line */
+figure.ph.overlay { margin-inline: 0; }   /* as wide as the other photos */
+figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: var(--inset-tight); }   /* its words on the body's line */
+.site-foot .foot-main { padding-inline: var(--inset-tight); }   /* the address and the clocks inside the body's width */
+.bio .id-photo { margin-right: var(--inset-tight); }   /* the portrait beside the text: its right edge on the body's */
+@media (max-width: 40rem) { .bio .id-photo { margin-left: var(--inset-tight); } }
