@@ -2205,16 +2205,6 @@ figure.ph.overlay figcaption { padding-left: calc(var(--s4) + var(--inset-tight)
 /* section titles on the body's line: the hairline and shade under it as wide as the body text, 14px in from each side (10 on phones) */
 h2.section-title { margin-left: var(--inset-tight); margin-right: var(--inset-tight); padding-left: 0; }
 .pre-foot { --inset: var(--inset-tight); }   /* Explore More's cell names on that line too, phones included */
-/* Book a Meeting: no cell of its own -- a hairline box fitted to its words, at the body's size; pointed at,
-   the highlighter under its words as on the other cells, nothing else moves */
-.pre-foot li:has(> a[href="/meet"]) { justify-self: start; align-self: start; background: none; margin-right: 0 !important; }
-.pre-foot li:has(> a[href="/meet"])::before, .pre-foot li:has(> a[href="/meet"])::after { display: none !important; }
-.pre-foot ul li a[href="/meet"], .pre-foot ul li:hover a[href="/meet"] { display: inline-block; height: auto; margin-left: var(--inset-tight); padding: calc(var(--s2) - 1px); background: none; border: 1px solid var(--ink); color: var(--ink); transition: none; }
-.pre-foot ul li a[href="/meet"]::before, .pre-foot ul li a[href="/meet"]::after { display: none !important; }
-.pre-foot ul li a[href="/meet"] .pf-name { font-size: var(--t-body); line-height: 1.2; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; transition: text-decoration-color .15s ease; }
-@media (hover: hover) { .pre-foot ul li a[href="/meet"]:hover .pf-name { text-decoration-color: var(--hl-photo); }   /* the same highlighter as the other cells */ }
-.pre-foot ul li a[href="/meet"][aria-current="page"], .pre-foot ul li:hover a[href="/meet"][aria-current="page"] { background: var(--crimson); border-color: var(--crimson); color: #1C1B19; }   /* on the Meet page itself: the crimson of the page you are on */
-
 /* ---- every hover at one pace: .15s ease, the shades fading in rather than appearing or sliding ---- */
 .nav a:not([aria-current="page"])::after, .wordmark:not([aria-current="page"])::after {
   content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--up, var(--s2)));
@@ -2246,3 +2236,18 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 .spine-wrap .spine-board { transition: --fl .3s ease, --fr .3s ease, left .3s ease, right .3s ease; }
 .spine-wrap.at-start .spine-board { left: var(--gutter); }
 .spine-wrap.at-end .spine-board { right: var(--gutter); }
+
+/* Explore More: the page you are on, the pink block -- no shade down its left side */
+.pre-foot li:has(a[aria-current="page"])::before, .pre-foot ul li a[aria-current="page"]::after { display: none !important; }
+/* Book a Meeting: in the footer, over the copyright -- a hairline box in the body's colour, fitted to its
+   words (8px all round), from the body's left edge; pointed at, the highlighter under its words */
+.foot-contact a.foot-meet {
+  display: block; width: fit-content; margin: 0 0 var(--s4); padding: calc(var(--s2) - 1px); border: 1px solid var(--ink);
+  font-family: var(--serif); font-size: var(--t-body); line-height: 1.2; color: var(--ink);
+  text-box-trim: trim-both; text-box-edge: cap alphabetic;
+  background: none !important; text-decoration: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none;
+  transition: text-decoration-color .15s ease;
+}
+@media (hover: hover) { .foot-contact a.foot-meet:hover { color: var(--ink); text-decoration-color: var(--hl-photo); } }
+.foot-contact a.foot-meet[aria-current="page"] { background: var(--crimson) !important; border-color: var(--crimson); color: #1C1B19; }   /* on the Meet page: the crimson of the page you are on */
