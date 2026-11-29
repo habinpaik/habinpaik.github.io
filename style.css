@@ -2271,3 +2271,8 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 /* the opener's mail link on Meet: the same link as everywhere -- its underline as far under the letters
    as a body link's (not pushed lower by the larger size), and crimson words on hover */
 .meet-now a { text-underline-offset: calc(0.18 * var(--t-body)); }
+/* Make an Appointment, spaced as Messy Desk's tags: every gap between boxes 6px, across and down; every
+   one-line box as tall as a tag (8px from its 1px border to the letters, above and below) */
+.meet-form, .mf-row, .mf-mode, .mf-send { gap: 6px; }
+.meet-form input { height: calc(2 * var(--s2) + 2px + 0.7275 * var(--t-small)); padding: 0 var(--s2); line-height: normal; }
+.meet-form textarea { padding: var(--s1) var(--s2); }
