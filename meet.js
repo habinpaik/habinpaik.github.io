@@ -68,10 +68,12 @@
 
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
 
-  /* the small month calendars: always six weeks tall, so nothing below moves */
+  /* the small month calendars: as many weeks as the longer of the months shown needs -- no empty row */
+  function weeks(m0) { var x = f(m0); return Math.ceil((x.dw + (addMonths(m0, 1) - m0) / D) / 7); }
   function drawMonths(now) {
     months.textContent = '';
-    var n = nMonths(), today = dayStart(now), rr = dayRange();
+    var n = nMonths(), today = dayStart(now), rr = dayRange(), rows = 0;
+    for (var q = 0; q < n; q++) rows = Math.max(rows, weeks(addMonths(first, q)));
     for (var k = 0; k < n; k++) {
       var m0 = addMonths(first, k), x = f(m0), box = el('div', 'mc');
       var hd = el('div', 'mc-head'), py = k ? f(addMonths(first, k - 1)).y : null;
@@ -80,7 +82,7 @@
       var g = el('div', 'mc-grid');
       ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (c) { g.appendChild(el('span', 'mc-dow', c)); });
       var start = m0 - x.dw * D, end = addMonths(m0, 1), ev = eventsIn(m0, end);
-      for (var i = 0; i < 42; i++) {
+      for (var i = 0; i < rows * 7; i++) {
         var d = start + i * D;
         if (d < m0 || d >= end) { g.appendChild(el('span', 'mc-day off')); continue; }
         var b2 = el('button', 'mc-day', f(d).d);
