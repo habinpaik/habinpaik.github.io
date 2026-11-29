@@ -2316,3 +2316,12 @@ figure.ph.wide figcaption { box-sizing: border-box; padding-inline: 0; margin-le
 /* the Print Edition tab, padded as the Pledge analysis strip: 13px + its 1px line to the letters on every side
    (its top 8px still tucked under the box above) */
 .print-tab { padding: calc(var(--s2) + var(--inset) - 1px) calc(var(--inset) - 1px) calc(var(--inset) - 1px); }
+
+/* ---- phones: the text back on the column's full width (no 10px inset either side), and the photos from
+   one edge of the screen to the other ---- */
+@media (max-width: 40rem) {
+  :root { --inset-tight: 0px; }
+  .feat, .j-page, .pre-foot { --inset: 10px; }   /* boxes keep their own inner room */
+  figure.ph.overlay figcaption { padding-left: var(--s4); padding-right: var(--s4); }
+  figure.ph:not(.wide):not(.full), .feat-photo { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); width: auto; }
+}
