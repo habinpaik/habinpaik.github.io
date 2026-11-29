@@ -1985,22 +1985,22 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
   color: var(--link-hover);
   background-size: 100% 100%, calc(100% - 0.24em) 0.5em;
 }
-/* text links: black words on a 2px grey underline that breaks where letters dip through it; pointed at,
-   the words and the underline crimson */
+/* text links: black words on a thin crimson underline close under them that breaks where letters dip through it; pointed at,
+   the underline goes and the words turn crimson */
 a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-head, .side-photo, .blur-card, .card, .print-tab, .tuck-story, .entry h3 a, .table .cell .th a, .work .th a, .foot-contact a, :has(.kh))) {
   color: var(--ink);
   --hl: var(--line);
   background-size: 100% 0, 0 0;
   text-decoration-line: underline;
-  text-decoration-color: var(--stone);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
+  text-decoration-color: var(--crimson);
+  text-decoration-thickness: max(1px, 0.055em);   /* a newspaper's hairline: thin, close under the letters */
+  text-underline-offset: 0.1em;
   text-decoration-skip-ink: auto;
   transition: color .15s ease, text-decoration-color .15s ease;
 }
 a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-head, .side-photo, .blur-card, .card, .print-tab, .tuck-story, .entry h3 a, .table .cell .th a, .work .th a, .foot-contact a, :has(.kh))):hover {
   color: var(--crimson);
-  text-decoration-color: var(--crimson);
+  text-decoration-color: transparent;
   background-size: 100% 0, 0 0;
 }
 
@@ -2201,5 +2201,15 @@ main p:not([class]), main .fact, main .contact-note { padding-inline: var(--inse
 .ebox:not(.split), .ebox.split .eup, .ebox.split .go, .side-head { padding-left: calc(var(--inset) - 1px); padding-right: calc(var(--inset) - 1px); }
 /* the photo with text laid over it: its words on the body's line too */
 figure.ph.overlay figcaption { padding-left: calc(var(--s4) + var(--inset-tight)); padding-right: calc(var(--s4) + var(--inset-tight)); }
-/* Explore More's last cell: Book a Meeting, under Portfolio -- no photo of its own: a plain bar in the line grey */
-.pre-foot a[href="/meet"] { --pf-img: linear-gradient(var(--line), var(--line)); }
+
+/* section titles on the body's line: the words 14px in (10 on phones), the hairline and shade still the column's width */
+h2.section-title { padding-left: var(--inset-tight); }
+.pre-foot { --inset: var(--inset-tight); }   /* Explore More's cell names on that line too, phones included */
+/* Book a Meeting: no cell of its own -- a small grey box fitted to its words, at the body's size */
+.pre-foot li:has(> a[href="/meet"]) { justify-self: start; align-self: start; background: none; }
+.pre-foot li:has(> a[href="/meet"])::before, .pre-foot li:has(> a[href="/meet"])::after { display: none !important; }
+.pre-foot ul li a[href="/meet"] { display: inline-block; height: auto; padding: var(--s2) var(--inset-tight); background: #E0DDD7; color: #1A1A1A; transition: color .15s ease; }   /* the day line grey and the day ink, whatever the mode */
+.pre-foot ul li a[href="/meet"]::before, .pre-foot ul li a[href="/meet"]::after { display: none !important; }
+.pre-foot ul li a[href="/meet"] .pf-name { font-size: var(--t-body); line-height: 1.2; text-decoration: none !important; }
+@media (hover: hover) { .pre-foot ul li a[href="/meet"]:hover { color: #862633; } }
+.pre-foot ul li a[href="/meet"][aria-current="page"] { background: var(--crimson); color: #1C1B19; }   /* on the Meet page itself: the crimson of the page you are on */
