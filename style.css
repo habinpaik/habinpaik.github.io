@@ -2313,3 +2313,6 @@ body > .updated.two > span { display: block; }
 figure.ph.wide { --wide: min(84rem, 100vw - var(--sbw, 0px) - var(--shift, 0px)); width: var(--wide); margin-left: calc(50% - var(--wide) / 2); transform: none; }
 figure.ph.wide figcaption { box-sizing: border-box; padding-inline: 0; margin-left: auto; margin-right: auto;
   width: calc(min(46rem, 100vw - var(--sbw, 0px) - var(--shift, 0px)) - 2 * var(--gutter) - 2 * var(--inset-tight)); }
+/* the Print Edition tab, padded as the Pledge analysis strip: 13px + its 1px line to the letters on every side
+   (its top 8px still tucked under the box above) */
+.print-tab { padding: calc(var(--s2) + var(--inset) - 1px) calc(var(--inset) - 1px) calc(var(--inset) - 1px); }
