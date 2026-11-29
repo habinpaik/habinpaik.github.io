@@ -80,7 +80,7 @@
   --s5: 1.75rem; --s6: 2.5rem; --s7: 3.5rem;
 
   --t-small: clamp(0.875rem, 0.76rem + 0.19vw, 0.92rem);
-  --t-body:  clamp(1.0625rem, 0.875rem + 0.3vw, 1.125rem);   /* 15 -> 18px (was 16 -> 19.2) */
+  --t-body:  1.125rem;   /* 18px on every screen (phones were 17) */
   --t-title: clamp(1.18rem, 1.06rem + 0.62vw, 1.58rem);
   /* subject colours (Research bookshelf): filter buttons, cover tags and spines all use these */
   /* picked to stay far apart (CIEDE2000), all >= 4.8:1 with white; maths a mid green, the same weight as the others */
@@ -2199,3 +2199,11 @@ html.frost-on .overlay-card .cap::before, html.frost-on .card-txt::after, html.f
 .frost img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }   /* a little larger: the blur's soft rim falls outside the photo */
 .frost.side { -webkit-mask-image: linear-gradient(to right, #000 25%, transparent 55%); mask-image: linear-gradient(to right, #000 25%, transparent 55%); }
 .frost.side img { transform: scale(1.03); }
+
+/* body text: in from the column's edges by the boxes' inset (14, phones 10), so its left edge is the
+   left edge of the box headlines' first letters. Photos and boxes keep the column's full width */
+main p:not([class]), main .fact, main .contact-note { padding-inline: var(--inset-tight); }
+/* boxes with a border: the border counts in the inset, so their words start on the same line */
+.ebox:not(.split), .ebox.split .eup, .ebox.split .go, .side-head { padding-left: calc(var(--inset) - 1px); padding-right: calc(var(--inset) - 1px); }
+/* the photo with text laid over it: its words on the body's line too */
+figure.ph.overlay figcaption { padding-left: calc(var(--s4) + var(--inset-tight)); padding-right: calc(var(--s4) + var(--inset-tight)); }
