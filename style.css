@@ -2045,7 +2045,6 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
 /* the time line's own line opens the calendar -- no second line under it */
 main > p.meet-now + section { margin-top: 0; }
 main > p.meet-now + section > h2.section-title { border-top: 0; background: none; padding-top: 0; margin-top: 0; }
-.meet-now a { color: inherit; }
 /* the bar: where the calendar is, and its arrows, on the left; the important-meeting switch on the right */
 .cal-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s4); }
 .cal-nav { display: flex; align-items: center; gap: var(--s2); font-family: var(--sans); font-size: var(--t-small); }
@@ -2269,3 +2268,6 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 @media (max-width: 34rem) { .cal-days { min-height: 608px; } }
 /* Meet: the months, their buttons, the five days and the form all on the body's width */
 .cal-months, .cal-bar, .cal-days, .meet-form { margin-left: var(--inset-tight); margin-right: var(--inset-tight); }
+/* the opener's mail link on Meet: the same link as everywhere -- its underline as far under the letters
+   as a body link's (not pushed lower by the larger size), and crimson words on hover */
+.meet-now a { text-underline-offset: calc(0.18 * var(--t-body)); }
