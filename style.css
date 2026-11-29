@@ -2279,9 +2279,11 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
   border-color: var(--ink); background: var(--paper); text-decoration: none; background-image: none; overflow: hidden;
 }
 .foot-btns a.filter-btn:hover { color: var(--ink); text-decoration: none; background-image: none; }
-.foot-btns a.filter-btn[aria-current="page"] { background: var(--crimson); border-color: var(--crimson); color: #1C1B19; }   /* on the Meet page: the crimson of the page you are on */
 /* the menu bar: the light shade under it whenever its line shows (the page has moved), as under every line
    on the site; never over the home photo */
 .site-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .15s ease; }
 .site-head.scrolled::after { opacity: 1; }
 .hero-on .site-head::after { opacity: 0; }
+/* the bar's letters in the middle of what reads as the bar -- its own ground plus the line and the shade
+   under it: as much room above the letters as the line and the shade add below them */
+.site-head:not(.two-row) .bar { padding-top: calc(var(--s2) + 1px + var(--s2)); }
