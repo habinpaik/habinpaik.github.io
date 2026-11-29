@@ -2202,8 +2202,8 @@ main p:not([class]), main .fact, main .contact-note { padding-inline: var(--inse
 /* the photo with text laid over it: its words on the body's line too */
 figure.ph.overlay figcaption { padding-left: calc(var(--s4) + var(--inset-tight)); padding-right: calc(var(--s4) + var(--inset-tight)); }
 
-/* section titles on the body's line: the words 14px in (10 on phones), the hairline and shade still the column's width */
-h2.section-title { padding-left: var(--inset-tight); }
+/* section titles on the body's line: the hairline and shade under it as wide as the body text, 14px in from each side (10 on phones) */
+h2.section-title { margin-left: var(--inset-tight); margin-right: var(--inset-tight); padding-left: 0; }
 .pre-foot { --inset: var(--inset-tight); }   /* Explore More's cell names on that line too, phones included */
 /* Book a Meeting: no cell of its own -- a small grey box fitted to its words, at the body's size */
 .pre-foot li:has(> a[href="/meet"]) { justify-self: start; align-self: start; background: none; }
