@@ -2267,3 +2267,5 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 .cal-months { min-height: 272px; }
 .cal-days { min-height: 672px; }
 @media (max-width: 34rem) { .cal-days { min-height: 608px; } }
+/* Meet: the months, their buttons, the five days and the form all on the body's width */
+.cal-months, .cal-bar, .cal-days, .meet-form { margin-left: var(--inset-tight); margin-right: var(--inset-tight); }
