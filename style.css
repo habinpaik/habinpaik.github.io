@@ -2307,7 +2307,7 @@ body > .updated.two > span { display: block; }
 /* every button's border in its own letters' colour (a pressed tag keeps its fill's edge) */
 .filter-btn:not([aria-pressed="true"]), .filter-btn:not([aria-pressed="true"]):hover,
 .shelf-more button, .shelf-more button:hover, .shelf-panel .shelf-more button, .shelf-panel .shelf-more button:hover,
-.print-tab, .print-tab:hover, .foot-btns a.filter-btn { border-color: currentColor; }
+.foot-btns a.filter-btn { border-color: currentColor; }   /* (the Print Edition tab keeps the story boxes' light line: it belongs to the box above it) */
 /* the dramatic photo wider than the column: at most 84rem; once the window is narrower than that, edge to edge
    of the window -- never a margin either side while it shrinks; its caption back on the body's line */
 figure.ph.wide { --wide: min(84rem, 100vw - var(--sbw, 0px) - var(--shift, 0px)); width: var(--wide); margin-left: calc(50% - var(--wide) / 2); transform: none; }
