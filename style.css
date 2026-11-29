@@ -2294,3 +2294,5 @@ p.dek:has(+ p)::after { display: none; }
 /* Local Election Desking: the stack of boxes inside the body's width */
 .estack { margin-left: var(--inset-tight); }
 @media (max-width: 40rem) { .estack { width: auto; margin-right: var(--inset-tight); } }
+/* the month buttons over the months: 20px down to them, as from the months to the days */
+.cal-bar { margin: 0 var(--inset-tight) var(--s4); }
