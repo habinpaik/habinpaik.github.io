@@ -2280,3 +2280,5 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 }
 .foot-btns a.filter-btn:hover { color: var(--ink); text-decoration: none; background-image: none; }
 .foot-btns a.filter-btn[aria-current="page"] { background: var(--crimson); border-color: var(--crimson); color: #1C1B19; }   /* on the Meet page: the crimson of the page you are on */
+/* the menu bar: always the light shade under it, as under every line on the site */
+.site-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: var(--s2); background: var(--shade-light); pointer-events: none; }
