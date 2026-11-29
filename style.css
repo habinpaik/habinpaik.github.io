@@ -2238,18 +2238,6 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 
 /* Explore More: the page you are on, the pink block -- no shade down its left side */
 .pre-foot li:has(a[aria-current="page"])::before, .pre-foot ul li a[aria-current="page"]::after { display: none !important; }
-/* Book a Meeting: in the footer, over the copyright -- a hairline box in the body's colour, fitted to its
-   words (8px all round), from the body's left edge; pointed at, the highlighter under its words */
-.foot-contact a.foot-meet {
-  display: block; width: fit-content; margin: 0 0 var(--s4); padding: calc(var(--s2) - 1px); border: 1px solid var(--ink);
-  font-family: var(--serif); font-size: var(--t-body); line-height: 1.2; color: var(--ink);
-  text-box-trim: trim-both; text-box-edge: cap alphabetic;
-  background: none !important; text-decoration: underline; text-decoration-color: transparent;
-  text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none;
-  transition: text-decoration-color .15s ease;
-}
-@media (hover: hover) { .foot-contact a.foot-meet:hover { color: var(--ink); text-decoration-color: var(--hl-photo); } }
-.foot-contact a.foot-meet[aria-current="page"] { background: var(--crimson) !important; border-color: var(--crimson); color: #1C1B19; }   /* on the Meet page: the crimson of the page you are on */
 
 /* arrow buttons: the border in the arrow's own colour, whatever its state */
 .spine-nav button, .spine-nav button:hover, .spine-nav button:disabled, .rail-btn, .rail-btn:hover, .rail-btn:disabled,
@@ -2283,3 +2271,12 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 .cd-now-t.below { transform: translateY(3px); }
 /* the blank places before the 1st and after the last day: nothing to point at */
 .mc-day.off, .mc-day.off:hover { background: none !important; cursor: default; pointer-events: none; }
+/* the footer's button row, under the address: Book a Meeting and Send Email, as Messy Desk's tags --
+   1px border in the body's colour, 8px to the letters, 6px apart; pointed at, the strong shade in the top */
+.foot-contact > .foot-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s4); }
+.foot-btns a.filter-btn {
+  --cat: var(--ink); display: inline-block; margin: 0; padding: var(--s2); color: var(--ink);
+  border-color: var(--ink); background: var(--paper); text-decoration: none; background-image: none; overflow: hidden;
+}
+.foot-btns a.filter-btn:hover { color: var(--ink); text-decoration: none; background-image: none; }
+.foot-btns a.filter-btn[aria-current="page"] { background: var(--crimson); border-color: var(--crimson); color: #1C1B19; }   /* on the Meet page: the crimson of the page you are on */
