@@ -2205,11 +2205,12 @@ figure.ph.overlay figcaption { padding-left: calc(var(--s4) + var(--inset-tight)
 /* section titles on the body's line: the hairline and shade under it as wide as the body text, 14px in from each side (10 on phones) */
 h2.section-title { margin-left: var(--inset-tight); margin-right: var(--inset-tight); padding-left: 0; }
 .pre-foot { --inset: var(--inset-tight); }   /* Explore More's cell names on that line too, phones included */
-/* Book a Meeting: no cell of its own -- a small grey box fitted to its words, at the body's size */
-.pre-foot li:has(> a[href="/meet"]) { justify-self: start; align-self: start; background: none; }
+/* Book a Meeting: no cell of its own -- a hairline box fitted to its words, at the body's size; pointed at,
+   the highlighter under its words as on the other cells, nothing else moves */
+.pre-foot li:has(> a[href="/meet"]) { justify-self: start; align-self: start; background: none; margin-right: 0 !important; }
 .pre-foot li:has(> a[href="/meet"])::before, .pre-foot li:has(> a[href="/meet"])::after { display: none !important; }
-.pre-foot ul li a[href="/meet"] { display: inline-block; height: auto; padding: var(--s2) var(--inset-tight); background: #E0DDD7; color: #1A1A1A; transition: color .15s ease; }   /* the day line grey and the day ink, whatever the mode */
+.pre-foot ul li a[href="/meet"], .pre-foot ul li:hover a[href="/meet"] { display: inline-block; height: auto; padding: calc(var(--s2) - 1px) calc(var(--inset-tight) - 1px); background: none; border: 1px solid var(--line); color: var(--ink); transition: none; }
 .pre-foot ul li a[href="/meet"]::before, .pre-foot ul li a[href="/meet"]::after { display: none !important; }
-.pre-foot ul li a[href="/meet"] .pf-name { font-size: var(--t-body); line-height: 1.2; text-decoration: none !important; }
-@media (hover: hover) { .pre-foot ul li a[href="/meet"]:hover { color: #862633; } }
-.pre-foot ul li a[href="/meet"][aria-current="page"] { background: var(--crimson); color: #1C1B19; }   /* on the Meet page itself: the crimson of the page you are on */
+.pre-foot ul li a[href="/meet"] .pf-name { font-size: var(--t-body); line-height: 1.2; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; transition: text-decoration-color .15s ease; }
+@media (hover: hover) { .pre-foot ul li a[href="/meet"]:hover .pf-name { text-decoration-color: var(--hl-photo); }   /* the same highlighter as the other cells */ }
+.pre-foot ul li a[href="/meet"][aria-current="page"], .pre-foot ul li:hover a[href="/meet"][aria-current="page"] { background: var(--crimson); border-color: var(--crimson); color: #1C1B19; }   /* on the Meet page itself: the crimson of the page you are on */
