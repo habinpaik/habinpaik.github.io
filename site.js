@@ -674,7 +674,9 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   }
   window.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', check);
-  check();
+  /* the first look waits for the page's own layout (fonts, and what scripts draw in): never a flash of night */
+  if (document.readyState === 'complete') check(); else window.addEventListener('load', check);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { if (document.readyState === 'complete') check(); }).observe(document.body);
 })();
 
 /* menu shades: each item's distance from its own top up to the top edge of its row in the menu bar

@@ -2251,3 +2251,19 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 }
 @media (hover: hover) { .foot-contact a.foot-meet:hover { color: var(--ink); text-decoration-color: var(--hl-photo); } }
 .foot-contact a.foot-meet[aria-current="page"] { background: var(--crimson) !important; border-color: var(--crimson); color: #1C1B19; }   /* on the Meet page: the crimson of the page you are on */
+
+/* arrow buttons: the border in the arrow's own colour, whatever its state */
+.spine-nav button, .spine-nav button:hover, .spine-nav button:disabled, .rail-btn, .rail-btn:hover, .rail-btn:disabled,
+.spine-nav button:not(:disabled), .spine-nav button:not(:disabled):hover, .rail-btn:not(:disabled), .rail-btn:not(:disabled):hover { border-color: currentColor; }
+/* Make an Appointment: every box in the body's colour */
+.meet-form input, .meet-form textarea { border-color: var(--ink); }
+.mf-mode .filter-btn { --cat: var(--ink); }
+/* the line at the present moment blinks, as a cursor does */
+@keyframes cd-blink { 50% { opacity: 0; } }
+.cd-now { animation: cd-blink 1s steps(1, end) infinite; }
+@media (prefers-reduced-motion: reduce) { .cd-now { animation: none; } }
+/* the calendar's room held from the first paint, so nothing below it jumps (or turns the page to night)
+   while it is drawn: two months of six weeks, and the five days' hours (three on phones) */
+.cal-months { min-height: 272px; }
+.cal-days { min-height: 672px; }
+@media (max-width: 34rem) { .cal-days { min-height: 608px; } }
