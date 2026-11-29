@@ -21,6 +21,17 @@
   function addMonths(w, n) { var x = f(w); return Date.UTC(x.y, x.m + n, 1); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function clock(w) { var x = f(w), h = x.h % 12 || 12; return h + (x.mi ? ':' + pad(x.mi) : '') + (x.h < 12 ? 'am' : 'pm'); }
+  /* the visitor's own time zone, for the second column of hours: its city's name (America/New_York -> New York);
+     none if the visitor's clock reads as Seoul's */
+  var HERE = null, HERE_NAME = '';
+  try {
+    HERE = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+    if (HERE) {
+      var off = function (tz) { var t = new Date(), p = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(t), g = {}; p.forEach(function (x) { g[x.type] = +x.value; }); return Date.UTC(g.year, g.month - 1, g.day, g.hour % 24, g.minute) - Math.floor(t / 60000) * 60000; };
+      if (off(HERE) === off('Asia/Seoul')) HERE = null;
+      else HERE_NAME = HERE.split('/').pop().replace(/_/g, ' ');
+    }
+  } catch (e) { HERE = null; }
   /* an hour's name in another city, for the Seoul hour at wall time w */
   function hourIn(tz, w) {
     var p = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hour12: true }).formatToParts(new Date(w - KST));
@@ -119,7 +130,7 @@
     days.style.setProperty('--days', n);
     /* one line: the two cities over their hours, each day's name over its column; under it the all-day events */
     var head = el('div', 'cd-head');
-    head.appendChild(el('span', 'cd-zone', 'Seoul')); head.appendChild(el('span', 'cd-zone', 'NYC'));
+    head.appendChild(el('span', 'cd-zone', 'Seoul')); head.appendChild(el('span', 'cd-zone', HERE ? HERE_NAME : ''));
     for (var i = 0; i < n; i++) {
       var d = r[0] + i * D, x = f(d), h = el('span', 'cd-day' + (d === today ? ' today' : '') + (d === sel ? ' sel' : ''), DOW[x.dw] + ' ' + x.d);
       var alls = ev.filter(function (e) { return e.all && e.s < d + D && e.e > d; });
@@ -127,11 +138,13 @@
       head.appendChild(h);
     }
     days.appendChild(head);
+    /* the visitor's column as wide as its city's name needs (none when the visitor keeps Seoul's time) */
+    var zl = head.children[1]; days.style.setProperty('--hrs2', HERE ? Math.max(44, Math.ceil(zl.scrollWidth) + 6) + 'px' : '0px');
     var body = el('div', 'cd-body');
     /* the hours: 8am, then 9 10 11, 12pm, 1 2 ... -- the period named at the first hour and at noon or midnight */
-    ['Asia/Seoul', 'America/New_York'].forEach(function (tz) {
+    ['Asia/Seoul', HERE].forEach(function (tz) {
       var col = el('div', 'cd-hours');
-      for (var hr = FIRST; hr < LAST; hr++) {
+      for (var hr = FIRST; tz && hr < LAST; hr++) {
         var q = hourIn(tz, sel + hr * H), lab = q.h + ((hr === FIRST || q.h === '12') ? q.ap : '');
         var s = el('span', hr === 12 ? 'noon' : null, lab); s.style.top = 'calc(var(--cal-row) * ' + (hr - FIRST) + ')';
         col.appendChild(s);

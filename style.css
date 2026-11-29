@@ -2069,7 +2069,7 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 /* the days: hour rows; the hours named in Seoul and New York, each name centred on its line; noon's line in ink */
 .cal-days { --cal-row: 2.5rem; --hrs: 2.75rem; margin-top: var(--s6); font-family: var(--sans); font-size: var(--t-small); }
 @media (max-width: 34rem) { .cal-days { --cal-row: 2.25rem; --hrs: 2.25rem; } }
-.cd-head, .cd-body { display: grid; grid-template-columns: var(--hrs) var(--hrs) repeat(var(--days, 5), minmax(0, 1fr)); }
+.cd-head, .cd-body { display: grid; grid-template-columns: var(--hrs) var(--hrs2, var(--hrs)) repeat(var(--days, 5), minmax(0, 1fr)); }
 .cd-head { align-items: end; padding-bottom: var(--s2); }
 .cd-zone { color: var(--stone); font-size: 0.75rem; text-align: right; padding-right: 6px; }
 .cd-day { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--stone); min-width: 0; }
@@ -2130,7 +2130,7 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 .mc-day, .mc-day.past, .mc-day.today, .cd-zone, .cd-day, .cd-day.today, .cd-hours span { color: var(--ink); }
 .mc-day.today { font-weight: 700; }
 .mc-day.sel { color: var(--paper); }
-.cd-head { grid-template-columns: var(--hrs) var(--hrs) repeat(var(--days, 5), minmax(0, 1fr)); align-items: baseline; padding-bottom: 4px; }
+.cd-head { grid-template-columns: var(--hrs) var(--hrs2, var(--hrs)) repeat(var(--days, 5), minmax(0, 1fr)); align-items: baseline; padding-bottom: 4px; }
 .cd-day { display: block; text-align: center; font-weight: 600; white-space: nowrap; overflow: hidden; }
 /* each month: its name centred over its days, the arrows outside -- earlier left of the first, later right of the last */
 .mc-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: var(--s2); }
