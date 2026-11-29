@@ -2291,3 +2291,6 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
    just the paragraph gap; the section's line comes after the last of them */
 p.dek:has(+ p), main > p.dek:first-child:has(+ p) { padding-bottom: 0; border-bottom: 0; margin-bottom: var(--s4); }
 p.dek:has(+ p)::after { display: none; }
+/* Local Election Desking: the stack of boxes inside the body's width */
+.estack { margin-left: var(--inset-tight); }
+@media (max-width: 40rem) { .estack { width: auto; margin-right: var(--inset-tight); } }
