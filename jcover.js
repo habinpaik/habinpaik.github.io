@@ -59,11 +59,11 @@
     stage.style.setProperty('--res', RES + 'px');
     H = H - RES;
     var Hs0 = H + RES;   /* the whole stage: the board is centred in it, so it must clear the opener above and its names below */
-    BW = Math.min(W * (portrait ? 0.84 : 0.62), (H - 96) * 4 / 3, (Hs0 - 2 * RES - 16) * 4 / 3, (Hs0 - 112) * 4 / 3, 760);   /* the folded board, 4:3 */
+    BW = Math.min(W * (portrait ? 0.94 : 0.8), (H - 96) * 4 / 3, (Hs0 - 112) * 4 / 3, 960);   /* the folded board, 4:3 -- large: let down under the opener where it must be */
     BH = BW * 3 / 4;
     N = BW >= 560 ? 20 : BW >= 380 ? 14 : 10;                          /* folds */
     F = BW / (N * 2 * Math.cos(THETA * Math.PI / 180));                   /* one face's width */
-    CW = Math.min(W * (portrait ? 0.3 : 0.15), 190, H * 0.24 * 4 / 3);   /* a card in the ring */
+    CW = Math.min(W * (portrait ? 0.36 : 0.19), 240, H * 0.3 * 4 / 3);   /* a card in the ring */
     R = CW / (2 * Math.tan(Math.PI / NAMES.length)) * 1.18;
     stage.style.setProperty('--cw', CW + 'px');
     LIFTZ = Math.max(0, Math.min(1200, 1700 * (1 - CW / (0.5 * BW))));   /* each card then half the board's width */

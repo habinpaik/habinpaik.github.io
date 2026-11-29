@@ -2209,7 +2209,7 @@ h2.section-title { margin-left: var(--inset-tight); margin-right: var(--inset-ti
    the highlighter under its words as on the other cells, nothing else moves */
 .pre-foot li:has(> a[href="/meet"]) { justify-self: start; align-self: start; background: none; margin-right: 0 !important; }
 .pre-foot li:has(> a[href="/meet"])::before, .pre-foot li:has(> a[href="/meet"])::after { display: none !important; }
-.pre-foot ul li a[href="/meet"], .pre-foot ul li:hover a[href="/meet"] { display: inline-block; height: auto; padding: calc(var(--s2) - 1px) calc(var(--inset-tight) - 1px); background: none; border: 1px solid var(--ink); color: var(--ink); transition: none; }
+.pre-foot ul li a[href="/meet"], .pre-foot ul li:hover a[href="/meet"] { display: inline-block; height: auto; margin-left: var(--inset-tight); padding: calc(var(--s2) - 1px); background: none; border: 1px solid var(--ink); color: var(--ink); transition: none; }
 .pre-foot ul li a[href="/meet"]::before, .pre-foot ul li a[href="/meet"]::after { display: none !important; }
 .pre-foot ul li a[href="/meet"] .pf-name { font-size: var(--t-body); line-height: 1.2; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; transition: text-decoration-color .15s ease; }
 @media (hover: hover) { .pre-foot ul li a[href="/meet"]:hover .pf-name { text-decoration-color: var(--hl-photo); }   /* the same highlighter as the other cells */ }
@@ -2238,3 +2238,5 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 .site-foot .foot-main { padding-inline: var(--inset-tight); }   /* the address and the clocks inside the body's width */
 .bio .id-photo { margin-right: var(--inset-tight); }   /* the portrait beside the text: its right edge on the body's */
 @media (max-width: 40rem) { .bio .id-photo { margin-left: var(--inset-tight); } }
+/* the menu bar: the name and the menu on the body's width (phones keep the column's, so the bar stays one row) */
+@media (min-width: 40.01rem) { .site-head .wrap.bar { padding-left: calc(var(--gutter) + var(--inset-tight)); padding-right: calc(var(--gutter) + var(--inset-tight)); } }
