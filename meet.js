@@ -189,8 +189,8 @@
 
   /* controls */
     main.querySelector('.cal-today').addEventListener('click', function () { sel = dayStart(wallNow()); first = monthStart(sel); go(); });
-    main.querySelector('.cal-prev').addEventListener('click', function () { first = addMonths(first, -nMonths()); go(); });
-    main.querySelector('.cal-next').addEventListener('click', function () { first = addMonths(first, nMonths()); go(); });
+    main.querySelector('.cal-prev').addEventListener('click', function () { first = addMonths(first, -1); go(); });
+    main.querySelector('.cal-next').addEventListener('click', function () { first = addMonths(first, 1); go(); });
   months.addEventListener('click', function (e) {
     var b = e.target.closest('.mc-day[data-day]'); if (!b) return;
     sel = +b.dataset.day; go();

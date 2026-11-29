@@ -2150,7 +2150,7 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 
 /* under the months, one row: earlier, Today, later -- centred */
 .cal-bar { justify-content: center; gap: var(--s2); margin: var(--s4) 0 0; }
-.cal-bar .rail-btn { display: flex; }
+
 .cal-today { margin-left: 0; }
 .cal-days { margin-top: var(--s4); }
 /* the message box: an ink border, as the boxes pressed into */
@@ -2287,3 +2287,6 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 /* the bar's letters in the middle of what reads as the bar -- its own ground plus the line and the shade
    under it: as much room above the letters as the line and the shade add below them */
 .site-head:not(.two-row) .bar { padding-top: calc(var(--s2) + 1px + var(--s2)); }
+/* Meet: the months moved by words, one month at a time -- the arrows' grey, the Today button's letter */
+.cal-bar .rail-btn { display: block; font-family: var(--sans); font-size: var(--t-small); font-weight: 600; line-height: 1.5; text-box-trim: trim-both; text-box-edge: cap alphabetic; width: auto; padding: var(--s2); white-space: nowrap; }
+.cal-bar { gap: 6px; } .cal-bar .cal-today { margin: 0; }   /* 6px apart, as every row of buttons */
