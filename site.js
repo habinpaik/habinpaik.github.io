@@ -794,7 +794,19 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   var head = document.querySelector('.site-head'), nav = head && head.querySelector('.nav');
   if (!head || !nav || !window.fetch) return;
   var el = document.createElement('span'); el.className = 'updated'; el.setAttribute('aria-label', 'Last updated');
-  head.appendChild(el);
+  document.body.appendChild(el);   /* always at the window's lower left */
+  /* it stays in the margin beside the column: on one line where the margin holds it, on two where only
+     that fits; where even two lines would run into the text (phones), it closes the page under the footer */
+  function fitUpd() {
+    var col = document.querySelector('main') || document.body, cs = getComputedStyle(col);
+    var room = col.getBoundingClientRect().left + (parseFloat(cs.paddingLeft) || 0) - el.getBoundingClientRect().left - 28;
+    el.classList.remove('two', 'end');
+    if (el.parentNode !== document.body) { document.body.appendChild(el); room = col.getBoundingClientRect().left + (parseFloat(cs.paddingLeft) || 0) - el.getBoundingClientRect().left - 28; }
+    if (el.scrollWidth <= room) return;
+    el.classList.add('two'); if (el.scrollWidth <= room) return;
+    el.classList.remove('two'); el.classList.add('end');
+    var foot = document.querySelector('.site-foot .wrap'); if (foot && el.parentNode !== foot) foot.appendChild(el);
+  }
   function base(n) { var z = document.createElement('span'); z.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; n.appendChild(z); var y = z.getBoundingClientRect().top; z.remove(); return y; }
   function align() {   /* on the menu's baseline */
     if (!el.textContent || !el.offsetParent) return;
@@ -808,12 +820,10 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     var f = function (o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Seoul' }, o)).format(d); };
     el.textContent = 'Updated ' + f({ month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + f({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     el.title = 'Seoul time';
-    align();
-    var ol = document.querySelector('.outline');   /* where the outline is, the update heads it instead */
-    if (ol && !ol.querySelector('.updated')) { var u = document.createElement('p'); u.className = 'updated'; u.textContent = el.textContent; u.title = el.title; ol.insertBefore(u, ol.firstChild); }
+    el.innerHTML = '<span>Updated</span> <span>' + el.textContent.slice(8) + '</span>';
+    fitUpd(); window.addEventListener('resize', fitUpd);
+
   }).catch(function () {});
-  window.addEventListener('resize', align);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
 })();
 
 /* Explore More: mark the cells that stand taller than wide (their photos crop differently) */

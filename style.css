@@ -2296,3 +2296,11 @@ p.dek:has(+ p)::after { display: none; }
 @media (max-width: 40rem) { .estack { width: auto; margin-right: var(--inset-tight); } }
 /* the month buttons over the months: 20px down to them, as from the months to the days */
 .cal-bar { margin: 0 var(--inset-tight) var(--s4); }
+/* the last update: always at the window's lower left, on every screen -- small grey sans on the page's ground */
+body > .updated, .site-foot .updated {
+  position: fixed; left: var(--gutter); bottom: var(--s4); z-index: 60; display: block;
+  font-family: var(--sans); font-size: var(--t-small); line-height: 1.5; color: var(--stone); white-space: nowrap;
+  background: var(--paper); pointer-events: none;
+}
+body > .updated.two > span { display: block; }
+.site-foot .updated.end { position: static; display: block; margin: var(--s4) var(--inset-tight) 0; background: none; color: var(--stone); }   /* where the margin cannot hold it: the page's last line, on the body's line */
