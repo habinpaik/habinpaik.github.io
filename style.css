@@ -2304,3 +2304,7 @@ body > .updated, .site-foot .updated {
 }
 body > .updated.two > span { display: block; }
 .site-foot .updated.end { position: static; display: block; margin: var(--s4) var(--inset-tight) 0; background: none; color: var(--stone); }   /* where the margin cannot hold it: the page's last line, on the body's line */
+/* every button's border in its own letters' colour (a pressed tag keeps its fill's edge) */
+.filter-btn:not([aria-pressed="true"]), .filter-btn:not([aria-pressed="true"]):hover,
+.shelf-more button, .shelf-more button:hover, .shelf-panel .shelf-more button, .shelf-panel .shelf-more button:hover,
+.print-tab, .print-tab:hover, .foot-btns a.filter-btn { border-color: currentColor; }
