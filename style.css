@@ -2276,3 +2276,8 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 .meet-form, .mf-row, .mf-mode, .mf-send { gap: 6px; }
 .meet-form input { height: calc(2 * var(--s2) + 2px + 0.7275 * var(--t-small)); padding: 0 var(--s2); line-height: normal; }
 .meet-form textarea { padding: var(--s1) var(--s2); }
+/* the time at the present-time line: small, crimson, steady (the line alone blinks), just over the line
+   at the column's right; under it while the line is near the top */
+.cd-now-t { position: absolute; right: 4px; transform: translateY(calc(-100% - 3px)); z-index: 9; pointer-events: none;
+  font: 600 0.75rem/1 var(--sans); color: var(--crimson); background: var(--paper); padding: 1px 2px; font-variant-numeric: tabular-nums; }
+.cd-now-t.below { transform: translateY(3px); }

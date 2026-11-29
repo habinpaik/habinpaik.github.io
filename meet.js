@@ -163,15 +163,26 @@
         col2.appendChild(b);
       });
       if (d === today && now > d + FIRST * H && now < d + LAST * H) {
-        var line = el('span', 'cd-now'); line.style.top = 'calc(var(--cal-row) * ' + ((now - d) / H - FIRST).toFixed(3) + ')';
-        col2.appendChild(line);
+        var line = el('span', 'cd-now'), lab = el('span', 'cd-now-t');
+        col2.appendChild(line); col2.appendChild(lab);
+        nowAt = { d: d, line: line, lab: lab }; placeNow(now);
       }
       body.appendChild(col2);
     }
     days.appendChild(body);
   }
 
-  function draw() { var now = wallNow(); drawMonths(now); drawDays(now); }
+  /* the present moment: the blinking line, and over it (under it in the first hour) the time, steady */
+  var nowAt = null;
+  function placeNow(now) {
+    if (!nowAt) return;
+    var x = f(now), top = 'calc(var(--cal-row) * ' + ((now - nowAt.d) / H - FIRST).toFixed(3) + ')';
+    nowAt.line.style.top = top; nowAt.lab.style.top = top;
+    nowAt.lab.textContent = x.h + ':' + pad(x.mi);
+    nowAt.lab.classList.toggle('below', (now - nowAt.d) / H - FIRST < 0.6);
+  }
+  setInterval(function () { var now = wallNow(); if (nowAt && now < nowAt.d + LAST * H) placeNow(now); }, 10000);
+  function draw() { var now = wallNow(); nowAt = null; drawMonths(now); drawDays(now); }
   function go() { draw(); load(); }
 
   /* controls */
