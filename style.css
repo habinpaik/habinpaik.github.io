@@ -59,7 +59,7 @@
   --dial-rim: var(--line); --dial-home: var(--line); --dial-city: #862633; --dial-pin: #1A1A1A; --dial-lab: var(--stone);   /* the dial's colours, by day */
   /* the section rhythm, in two numbers: the last line of text -> a section line (--sec-above), and the
      line's shade -> the next title's capitals (--sec-below, twice that) */
-  --sec-above: 2.25rem;   /* 36px (was 25) */
+  --sec-above: 4.5rem;    /* 72px: as much room over a section line (last baseline -> line) as under its shade (shade end -> capitals) */
   --sec-below: 4.5rem;    /* 72px (was 50) */
   --sec-gap: calc(var(--sec-above) - 0.5em);   /* above a section line: last baseline -> line = --sec-above (0.5em of the line sits under the baseline) */
   --inset: var(--s4);   /* box inset, edge -> letters on every side: the paragraph gap; a step less on phones */
@@ -2284,9 +2284,6 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 .site-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .15s ease; }
 .site-head.scrolled::after { opacity: 1; }
 .hero-on .site-head::after { opacity: 0; }
-/* the bar's letters in the middle of what reads as the bar -- its own ground plus the line and the shade
-   under it: as much room above the letters as the line and the shade add below them */
-.site-head:not(.two-row) .bar { padding-top: calc(var(--s2) + 1px + var(--s2)); }
 /* Meet: the months moved by words, one month at a time -- the arrows' grey, the Today button's letter */
 .cal-bar .rail-btn { display: block; font-family: var(--sans); font-size: var(--t-small); font-weight: 600; line-height: 1.5; text-box-trim: trim-both; text-box-edge: cap alphabetic; width: auto; padding: var(--s2); white-space: nowrap; }
 .cal-bar { gap: 6px; } .cal-bar .cal-today { margin: 0; }   /* 6px apart, as every row of buttons */
