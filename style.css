@@ -372,6 +372,7 @@ main > p:first-child { margin-bottom: var(--sec-gap); }
 .fact .years { color: var(--stone); font-size: var(--t-small); }
 .fact .nowrap { white-space: nowrap; }   /* a Korean name and its years stay together on one line */
 .contact-note a { white-space: nowrap; }
+.contact-note a[href="/meet"] { white-space: normal; }   /* the long sentence-link wraps like the text around it */
 
 /* ---------- Featured entries ---------- */
 .entry { margin-bottom: var(--s6); }
