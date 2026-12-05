@@ -2326,3 +2326,5 @@ figure.ph.wide figcaption { box-sizing: border-box; padding-inline: 0; margin-le
   figure.ph.overlay figcaption { padding-left: var(--s4); padding-right: var(--s4); }
   figure.ph:not(.wide):not(.full), .feat-photo { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); width: auto; }
 }
+/* the text always centred: where the left margin cannot hold the outline, the outline is not shown */
+html.no-outline .outline-rail { display: none !important; }

@@ -602,18 +602,11 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     var was = shift;
     if (nav.getClientRects().length) { var li = nav.querySelector('li'); if (li) words = nav.getBoundingClientRect().right - li.getBoundingClientRect().left; }
     root.style.removeProperty('--shift'); shift = 0;
-    if (nav.getClientRects().length && words) {
+    if (words) {
       var vw = document.documentElement.clientWidth, rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       var need = Math.min(3 * rem, Math.max(1.25 * rem, 0.04 * vw)) + words + gapPx('--s5');   /* the gutter, the words, and a gap */
-      if (textLeft() < need) {   /* no room beside the centred text: the text goes to the screen's right edge */
-        shift = Math.max(0, root.clientWidth - main.getBoundingClientRect().width);
-        if (shift) root.style.setProperty('--shift', shift + 'px');
-        for (var i = 0; i < 5; i++) {   /* and if it still meets the box, it narrows from the left */
-          var gap = need - textLeft(); if (gap <= 0.5) break;
-          shift += gap; root.style.setProperty('--shift', shift + 'px');
-        }
-      }
-      shift = Math.round(shift * 10) / 10; if (shift) root.style.setProperty('--shift', shift + 'px'); else root.style.removeProperty('--shift');
+      /* the text always stays in the middle; where the margin beside it cannot hold the box, the box steps aside */
+      root.classList.toggle('no-outline', textLeft() < need);
     }
     if (Math.abs(shift - was) > 0.5) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 0);   /* the rest of the page re-measures */
   }
