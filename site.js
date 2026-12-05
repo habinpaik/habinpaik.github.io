@@ -601,6 +601,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   function room() {
     var was = shift;
     if (nav.getClientRects().length) { var li = nav.querySelector('li'); if (li) words = nav.getBoundingClientRect().right - li.getBoundingClientRect().left; }
+    if (words) words = Math.max(words, 10 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));   /* one width for every page (the longest outline, Journalism's, fits in 10rem), so the outline comes and goes at the same screen width everywhere */
     root.style.removeProperty('--shift'); shift = 0;
     if (words) {
       var vw = document.documentElement.clientWidth, rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
