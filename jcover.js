@@ -96,43 +96,78 @@
     var a = ed[0][0], b = ed[N - 1][1];
     return ed.map(function (e) { return [(e[0] - a) / (b - a), (e[1] - a) / (b - a)]; });
   }
-  var SH = [[], []];
-  function strip(face, name, i, k) {
-    var run = N * F, r = ratios[name] || 4 / 3, sw, sh, x0, y0;
-    if (r > run / BH) { sh = BH; sw = BH * r; x0 = (sw - run) / 2; y0 = 0; }
-    else { sw = run; sh = run / r; x0 = 0; y0 = (sh - BH) / 2; }
-    var u = SH[k][i], kx = F / ((u[1] - u[0]) * run);   /* this face's share, stretched across its width */
-    face.style.backgroundImage = 'url(' + FULL + name + '.webp), url(' + DIR + 'grid/' + name + '.webp)';
-    face.style.backgroundSize = (sw * kx) + 'px ' + sh + 'px';
-    face.style.backgroundPosition = (-(x0 + u[0] * run) * kx) + 'px ' + (-y0) + 'px';
+  var SH = [[], []], UN = [];   /* each face's share of its photo: SH as seen from the end of the turn; UN even slices */
+  /* the photo cropped to fill the faces' run (N faces of width F) by BH, centred -- the same crop as a
+     card's object-fit: cover in a box of that shape */
+  function crop(name) {
+    var run = N * F, r = ratios[name] || 4 / 3;
+    return r > run / BH ? { sw: BH * r, sh: BH, x0: (BH * r - run) / 2, y0: 0 } : { sw: run, sh: run / r, x0: 0, y0: (run / r - BH) / 2 };
+  }
+  /* face j shows share u of the run, stretched across its width */
+  function paint(j, u) {
+    var f = faces[j], c = f._crop, run = N * F, kx = F / ((u[1] - u[0]) * run);
+    f.style.backgroundSize = (c.sw * kx) + 'px ' + c.sh + 'px';
+    f.style.backgroundPosition = (-(c.x0 + u[0] * run) * kx) + 'px ' + (-c.y0) + 'px';
   }
   function build() {
-    board.textContent = ''; faces = []; SH = [shares(0), shares(1)];
+    board.textContent = ''; faces = []; SH = [shares(0), shares(1)]; UN = [];
+    for (var i = 0; i < N; i++) UN.push([i / N, (i + 1) / N]);
     for (var i = 0; i < N; i++) {
       ['a', 'b'].forEach(function (s, k) {
         var f = document.createElement('div'); f.className = 'jc-face ' + s;
-        f.style.width = F + 'px'; f.style.height = BH + 'px';
-        strip(f, pair[k], i, k);
+        f.style.width = (F + 1) + 'px'; f.style.height = BH + 'px';   /* 1px over the next strip: no hairline of the ground between them */
+        f.style.backgroundImage = 'url(' + FULL + pair[k] + '.webp), url(' + DIR + 'grid/' + pair[k] + '.webp)';
+        f._crop = crop(pair[k]); f._i = i; f._k = k; f._m = -1;
         board.appendChild(f); faces.push(f);
       });
     }
+    faces.forEach(function (f, j) { paint(j, SH[f._k][f._i]); f._m = 1; });
     labA.textContent = cap(pair[0]); labB.textContent = cap(pair[1]);
+  }
+  /* the content of face j between even slices (m 0: the strips as cut from the photo) and the shares
+     for the turned board (m 1) */
+  function mixTo(j, m) {
+    var f = faces[j]; if (Math.abs(f._m - m) < 0.002) return;
+    var u0 = UN[f._i], u1 = SH[f._k][f._i];
+    paint(j, [u0[0] + (u1[0] - u0[0]) * m, u0[1] + (u1[1] - u0[1]) * m]); f._m = m;
+  }
+  function fitScale(w) { return Math.min(1, (W - 24) / w); }   /* never wider than the stage */
+  function cutGap() { return Math.max(2, F * 0.07); }
+  function flatScale() { return fitScale((2 * N * F + (2 * N - 1) * cutGap()) * 1.08); }   /* the flat board's size: room for the cuts and the strips' lift as they pass */
+  function light(j, worldAng) {   /* a face darkens as it turns away from you */
+    faces[j].style.setProperty('--dk', (0.42 * (1 - Math.max(0, Math.cos(worldAng * Math.PI / 180)))).toFixed(3));
+  }
+  /* the board flat, every strip where pos says (x of its left edge from the board's middle, z), facing you */
+  function layFlat(pos, S) {
+    for (var j = 0; j < faces.length; j++) {
+      faces[j].style.transform = 'translate3d(' + pos[j].x + 'px,0,' + pos[j].z + 'px)';
+      light(j, 0);
+    }
+    board.style.transform = 'scale3d(' + S + ',' + S + ',' + S + ')';
+  }
+  /* the board as a chain of creases: face j turned by ang[j] (the left-turned faces forward, the
+     right-turned ones back), the whole kept in the middle; turned by phi */
+  function layChain(ang, phi, sFn) {
+    var x = 0, z = 0, zs = [], xs = [], zmin = 0, zmax = 0;
+    for (var j = 0; j < faces.length; j++) {
+      xs.push(x); zs.push(z);
+      var t = ang[j] * Math.PI / 180;
+      x += F * Math.cos(t); z += (j % 2 ? -1 : 1) * F * Math.sin(t);
+      zmin = Math.min(zmin, z); zmax = Math.max(zmax, z);
+    }
+    var cx = x / 2, cz = (zmin + zmax) / 2;
+    for (var j = 0; j < faces.length; j++) {
+      var th = j % 2 ? ang[j] : -ang[j];
+      faces[j].style.transform = 'translate3d(' + (xs[j] - cx) + 'px,0,' + (zs[j] - cz) + 'px) rotateY(' + th + 'deg)';
+      light(j, phi + th);
+    }
+    var S = sFn ? sFn(x) : fitScale(x);
+    board.style.transform = 'rotateY(' + phi + 'deg) scale3d(' + S + ',' + S + ',' + S + ')';
   }
   /* fold the board to angle th (0 = flat, THETA = folded) and turn it by phi (deg; + = to the right) */
   function fold(th, phi) {
-    var t = th * Math.PI / 180, p = 2 * F * Math.cos(t), d = F * Math.sin(t), w = N * p;
-    for (var i = 0; i < N; i++) {
-      var x = i * p - w / 2;
-      faces[2 * i].style.transform = 'translate3d(' + x + 'px,0,' + (-d / 2) + 'px) rotateY(' + (-th) + 'deg)';
-      faces[2 * i + 1].style.transform = 'translate3d(' + (x + p / 2) + 'px,0,' + (d / 2) + 'px) rotateY(' + th + 'deg)';
-    }
-    /* held at the folded width throughout: flat, the faces would run twice as wide, past the screen's
-       left part, and shrink back as they fold */
-    board.style.transform = 'rotateY(' + phi + 'deg) scaleX(' + (BW / w).toFixed(4) + ')';
-    /* light: a face darkens as it turns away from you */
-    var la = Math.cos((phi - th) * Math.PI / 180), lb = Math.cos((phi + th) * Math.PI / 180);
-    board.style.setProperty('--da', (0.42 * (1 - Math.max(0, la))).toFixed(3));
-    board.style.setProperty('--db', (0.42 * (1 - Math.max(0, lb))).toFixed(3));
+    var ang = []; for (var j = 0; j < faces.length; j++) { ang.push(th); mixTo(j, 1); }
+    layChain(ang, phi);
     /* the name of the photo you are seeing more of, in ink; the other in grey */
     labA.classList.toggle('on', phi > 4); labB.classList.toggle('on', phi < -4);
   }
@@ -145,16 +180,22 @@
       var th = i * STEP, world = ((th + a) % 360 + 540) % 360 - 180;   /* -180..180, 0 = facing you */
       var isPair = NAMES[i] === pair[0] || NAMES[i] === pair[1];
       var z = R, op = 0.3 + 0.7 * Math.max(0, Math.cos(world * Math.PI / 180));
-      /* the pair comes toward you and slides together into one picture, grown to the board's size: the
-         first in front, the second behind it, fading -- so the board can take over from the first picture */
+      /* the pair comes toward you, turns to face you square, and is cropped to the board's shape: side by
+         side, each as tall as the board and as wide as its photo's run of strips -- exactly the two
+         halves the board is first cut from */
+      var dx = 0;
       if (liftK) {
         if (isPair) {
-          var first = NAMES[i] === pair[0], side = world < 0 ? -1 : 1;
-          z = R + liftK * (LIFTZ - (first ? 0 : 1)); op = first ? 1 - 0.5 * liftK : 1;   /* the first over the second, half see-through: the two blend into one */
+          var first = NAMES[i] === pair[0], side = world < 0 ? -1 : 1, Sf = flatScale();
+          var s1 = BW * Sf / CW, wEnd = N * F * CW / BW;   /* its final scale, and its final width before that scale */
+          z = R + liftK * PERSP * (1 - 1 / s1); op = 1;
           th += side * (STEP / 2) * (1 - liftK) - world;
+          dx = (first ? -1 : 1) * (wEnd / 2) * liftK;
+          var wNow = CW + (wEnd - CW) * liftK;
+          c.style.width = wNow + 'px'; c.style.left = (-wNow / 2) + 'px';
         } else op *= 1 - liftK;
       }
-      c.style.transform = 'rotateY(' + th + 'deg) translateZ(' + z + 'px)';
+      c.style.transform = 'rotateY(' + th + 'deg) translateZ(' + z + 'px)' + (dx ? ' translateX(' + dx + 'px)' : '');
       c.style.opacity = op.toFixed(3);
     });
   }
@@ -164,31 +205,82 @@
 
   function play() {
     mode = 'intro'; user = false;
-    stage.classList.remove('folded'); stage.classList.add('spinning');
-    stage.style.setProperty('--fo', '0'); stage.style.setProperty('--co', '1');
+    stage.classList.remove('folded', 'named'); stage.classList.add('spinning');
     measure(); build();
+    cards.forEach(function (c, i) {   /* the ring's cards back to their own size; the pair's pictures at full size */
+      c.style.width = ''; c.style.left = '';
+      var full = NAMES[i] === pair[0] || NAMES[i] === pair[1], src = (full ? FULL : DIR + 'grid/') + NAMES[i] + '.webp';
+      var pre = new Image();
+      pre.onload = function () {
+        if (c.firstChild.getAttribute('src') !== src) c.firstChild.src = src;
+        if (!full) return;
+        /* the full photo's own ratio for the strips' crop (the ring's small pictures are cut to fit) */
+        ratios[NAMES[i]] = pre.naturalWidth / pre.naturalHeight;
+        faces.forEach(function (f, j) { if (pair[f._k] === NAMES[i]) { f._crop = crop(NAMES[i]); var m = f._m; f._m = -1; mixTo(j, m < 0 ? 1 : m); } });
+      };
+      pre.src = src;
+    });
     var i0 = NAMES.indexOf(pair[0]);
     var stop = -(i0 * STEP + STEP / 2);                    /* the pair's middle in front */
     var start = ang, least = still ? 0 : 1.5 * 360;
     var end = stop; while (end > start - least) end -= 360;   /* whole turns only (the pair must land in front): always the same way, at least a turn and a half */
-    var SPIN = still ? 0 : 3400, LIFT = still ? 0 : 1100, XF = still ? 0 : 400, FOLD = still ? 0 : 1400, SWAY = still ? 0 : 2600;
+    var M = still ? 0 : 1;
+    var SPIN = 3400 * M, LIFT = 1300 * M, CUT = 450 * M, SHUF = 1500 * M, REST = 350 * M, FOLD = 2900 * M, SWAY = 2600 * M;
+    var n2 = 2 * N, GAP = cutGap(), ARC = BW * 0.06;
+    var Sf = flatScale();
+    /* where each strip lies: cut apart in two halves (the first photo on the left, the second on the
+       right, g between strips), or shuffled in turn, a strip of the first then of the second */
+    function slotX(k, g) { var tot = n2 * F + (n2 - 1) * g; return -tot / 2 + k * (F + g); }
+    function halfSlot(j) { return (j % 2 ? N : 0) + (j >> 1); }
+    var T1 = SPIN, T2 = T1 + LIFT, T3 = T2 + CUT, T4 = T3 + SHUF, T5 = T4 + REST, T6 = T5 + FOLD, T7 = T6 + SWAY;
     run(function (t) {
-      if (t < SPIN) { ang = start + (end - start) * easeOut(t / SPIN); placeRing(ang, 0); return; }
+      if (t < T1) { ang = start + (end - start) * easeOut(t / SPIN); placeRing(ang, 0); return; }
       ang = end;
-      if (t < SPIN + LIFT) { placeRing(ang, easeIO((t - SPIN) / LIFT)); return; }
-      /* the blended pair gives way to the flat board -- the two pictures in alternate strips, still unbent (.4s) ... */
+      if (t < T2) { placeRing(ang, easeIO((t - T1) / LIFT)); return; }
+      var pos = [], j;
       if (!stage.classList.contains('folded')) {
-        cards.forEach(function (c, i) { c.classList.toggle('lead', NAMES[i] === pair[0] || NAMES[i] === pair[1]); c.classList.toggle('half', NAMES[i] === pair[0]); });
+        /* the two pictures become the two halves of the board, strip for strip, in the same frame */
+        for (j = 0; j < n2; j++) { pos.push({ x: slotX(halfSlot(j), 0), z: 0 }); mixTo(j, 0); }
+        layFlat(pos, Sf); pos = [];
         stage.classList.remove('spinning'); stage.classList.add('folded');
       }
-      var k = XF ? clamp((t - SPIN - LIFT) / XF, 0, 1) : 1, f = easeIO(k);
-      stage.style.setProperty('--fo', f.toFixed(3)); stage.style.setProperty('--co', (1 - f).toFixed(3));
-      if (k < 1) { fold(0, 0); return; }
-      /* ... then it bends into its folds, facing you */
-      var k2 = FOLD ? clamp((t - SPIN - LIFT - XF) / FOLD, 0, 1) : 1;
-      if (k2 < 1) { fold(THETA * easeIO(k2), 0); return; }
+      /* 1. the cuts open: each picture comes apart into its strips */
+      if (t < T3) {
+        var g = GAP * easeIO((t - T2) / CUT);
+        for (j = 0; j < n2; j++) pos.push({ x: slotX(halfSlot(j), g), z: 0 });
+        layFlat(pos, Sf); return;
+      }
+      /* 2. the strips are shuffled together, each in its own time: those of the first picture lift a
+         little toward you, those of the second drop back, so they pass one another, and land in turn --
+         a strip of the first, a strip of the second -- closing up into one flat board */
+      if (t < T4) {
+        var q = (t - T3) / SHUF;
+        for (j = 0; j < n2; j++) {
+          var k0 = halfSlot(j), dist = Math.abs(k0 + 0.5 - N) / N;   /* the strips by the seam set off first */
+          var p = easeIO(clamp((q - dist * 0.28) / 0.72, 0, 1));
+          var gap = GAP * (1 - easeIO(clamp((q - 0.55) / 0.45, 0, 1)));
+          var x0 = slotX(k0, GAP), x1 = slotX(j, gap);
+          pos.push({ x: x0 + (x1 - x0) * p, z: (j % 2 ? -1 : 1) * ARC * Math.sin(Math.PI * p) });
+        }
+        layFlat(pos, Sf); return;
+      }
+      /* the flat board, a moment */
+      if (t < T5) { for (j = 0; j < n2; j++) pos.push({ x: slotX(j, 0), z: 0 }); layFlat(pos, Sf); return; }
+      /* 3. it is folded crease by crease, from the left: each strip turns in its turn, the folded part
+         drawing the flat part along, and as each one turns its picture settles into its share for the
+         turned board */
+      if (t < T6) {
+        var q2 = (t - T5) / FOLD, ONE = 0.22, angs = [];
+        for (j = 0; j < n2; j++) {
+          var pj = easeIO(clamp((q2 - j * (1 - ONE) / (n2 - 1)) / ONE, 0, 1));
+          angs.push(THETA * pj); mixTo(j, pj);
+        }
+        /* the board's scale eases from the flat board's to the folded one's as it narrows */
+        layChain(angs, 0, function (x) { var w0 = n2 * F, sp = clamp((w0 - x) / (w0 - BW), 0, 1); return Sf + (fitScale(BW) - Sf) * sp; }); return;
+      }
+      stage.classList.add('named');
       /* then it turns once to each side, so you see what it does, and hands over to the pointer */
-      var s = SWAY ? clamp((t - SPIN - LIFT - XF - FOLD) / SWAY, 0, 1) : 1;
+      var s = SWAY ? clamp((t - T6) / SWAY, 0, 1) : 1;
       if (!user && s < 1) { phi = 38 * Math.sin(2 * Math.PI * s) * (1 - s * 0.15); fold(THETA, phi); return; }
       if (!user) { phi = 0; fold(THETA, 0); }
       mode = 'live'; target = phi; return false;

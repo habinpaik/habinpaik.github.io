@@ -252,8 +252,7 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
 .jc-board { opacity: 0; transition: opacity .3s ease; cursor: pointer; }
 .j-cover.folded .jc-board { opacity: 1; }
 .jc-face { position: absolute; left: 0; top: calc(var(--bh) / -2); transform-origin: 0 50%; background-repeat: no-repeat; backface-visibility: hidden; }
-.jc-face::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--da, 0); pointer-events: none; }   /* turned away: darker */
-.jc-face.b::after { opacity: var(--db, 0); }
+.jc-face::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dk, 0); pointer-events: none; }   /* turned away: darker (jcover.js sets --dk per face) */
 /* the two names under the board: the one you are seeing more of in ink */
 .jc-labels {
   position: absolute; left: 50%; top: calc(50% - 14px + var(--bh) / 2 + 2rem); width: var(--bw); transform: translateX(-50%);
@@ -1292,7 +1291,7 @@ html.night .aclock .face, html.night .aclock line, .site-foot .aclock .face, .si
 /* from the bar over Explore More down, the page is night all the time; only what lies above it turns.
    The night colours are set again on these two, and every colour made from them is worked out again
    here (a custom property is resolved where it is declared, so :root's would stay day's) */
-.pre-foot, .site-foot, html.night {   /* one night palette: the page at night, and Explore More and the footer always */
+.pre-foot, .site-foot, html.night, .corner.on-dark {   /* one night palette: the page at night, and Explore More and the footer always */
   --paper: #1C1B19; --ink: #E6E3DD; --line: #3A3834; --stone: #E0DDD7; --brand-deep: #C9C6BF;
   --crimson: #C25466; --c-journalism: var(--crimson);
   --c-meche: #D08B4A; --c-phys: #6FA6D0; --c-math: #4DB585; --c-gensci: #4FA893; --c-classics: #A3B84E;
@@ -2025,11 +2024,9 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
    it, which threw a card out to the side for a frame. The two cards stay until the board is up over them */
 .jc-ring, .j-cover.folded .jc-ring, .jc-board, .j-cover.folded .jc-board { opacity: 1; transition: none; }
 .j-cover.folded .jc-ring { pointer-events: none; }
-.j-cover.folded .jc-card { opacity: 0 !important; transition: none; }
-.j-cover.folded .jc-card.lead { opacity: var(--co, 0) !important; }
-.j-cover.folded .jc-card.lead.half { opacity: calc(var(--co, 0) * .5) !important; }   /* the blended pair fades out as the flat board dissolves in (jcover.js sets --co, 1 -> 0) */
+.j-cover.folded .jc-card { opacity: 0 !important; transition: none; }   /* the pair's pictures hand over to the board's strips in one frame, exactly in place */
 .jc-face { opacity: 0; transition: none; }
-.j-cover.folded .jc-face { opacity: var(--fo, 1); }   /* ... and the board's faces fade in over them (--fo, 0 -> 1) */
+.j-cover.folded .jc-face { opacity: 1; }
 
 
 
@@ -2358,9 +2355,10 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 .corner .updated { display: block; font-family: var(--sans); font-size: var(--t-small); line-height: 1.5; color: var(--stone); white-space: nowrap; background: none; }
 
 /* the corner buttons over the always-dark Explore More and footer take the night palette too */
-.corner.on-dark { --paper: #1C1B19; --ink: #E6E3DD; --line: #3A3834; --stone: #E0DDD7; color-scheme: dark; }
 .j-cover { perspective-origin: 50% var(--bcy, 50%); }   /* seen from straight in front of the ring and the board, so a card coming forward grows in place, centred on the board */
 /* Home, under Contact: the same two buttons, side by side, 6px apart, on the body's line */
 .contact-btns { display: flex; flex-wrap: wrap; gap: 6px; padding-inline: var(--inset-tight); }
 .contact-btns a.filter-btn { --cat: var(--ink); display: inline-block; margin: 0; padding: var(--s2); color: var(--ink); border-color: currentColor;
   background: var(--paper); text-decoration: none; background-image: none; overflow: hidden; }
+/* the two names under the board come once it is folded */
+.j-cover.folded:not(.named) .jc-labels { opacity: 0; }
