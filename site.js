@@ -722,14 +722,16 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
 })();
 
-/* the line under the menu bar: hidden at the very top of a page, shown as soon as the page moves */
+/* the line and shade under the menu bar: only once the page's first words have begun to pass under
+   it -- not while the bar merely rests on the page's top or on the empty room above those words */
 (function () {
   var head = document.querySelector('.site-head'); if (!head) return;
-  /* Home's top is where the page meets the menu bar after the photo (its resting place), not 0 */
-  var sheet = document.querySelector('.snap-top ~ .sheet') || document.querySelector('.home .sheet');
+  var first = document.querySelector('.lead p, .jc-dek, main p, main h2');
+  var rng = document.createRange();
   function on() {
-    var top = sheet ? sheet.getBoundingClientRect().top + window.scrollY : 0;
-    head.classList.toggle('scrolled', window.scrollY > top + 1);
+    if (!first) { head.classList.toggle('scrolled', window.scrollY > 1); return; }
+    rng.selectNodeContents(first); var r = rng.getClientRects()[0] || first.getBoundingClientRect();
+    head.classList.toggle('scrolled', r.top < head.getBoundingClientRect().bottom);
   }
   on(); window.addEventListener('scroll', on, { passive: true });
 })();
