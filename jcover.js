@@ -240,7 +240,7 @@
     var end = stop; while (end > start - least) end -= 360;   /* whole turns only (the pair must land in front): always the same way, at least a turn and a half */
     var M = still ? 0 : 1;
     var SPIN = 3400 * M, FLY = 1900 * M, REST = 300 * M, FOLD = 2500 * M, SWAY = 2600 * M;
-    var n2 = 2 * N, ARC = BW * 0.06, Sf = flatScale(), AF = N * F / BH;
+    var n2 = 2 * N, ARC = BW * 0.015, Sf = flatScale(), AF = N * F / BH;
     function slotX(k) { return -n2 * F / 2 + k * F; }
     var T1 = SPIN, T2 = T1 + FLY, T3 = T2 + REST, T4 = T3 + FOLD;
     /* the pair, as two pictures leaving the ring (cp 0 -> 1): each turns square to you, comes forward and
@@ -267,14 +267,14 @@
          the board -- a strip of the first picture, a strip of the second -- the first's lifting a little
          toward you, the second's dropping back, so they pass; they land as one flat board */
       if (t < T2) {
-        var kf = (t - T1) / FLY, cp = easeIO(kf);
+        var kf = (t - T1) / FLY, cp = easeIO(clamp(kf / 0.62, 0, 1));   /* the pictures arrive first ... */
         placeRing(ang, cp);   /* the rest of the ring fades away */
         if (!stage.classList.contains('folded')) { stage.classList.remove('spinning'); stage.classList.add('folded'); board.style.transform = 'none'; }
         var C = [cardAt(0, cp), cardAt(1, cp)];
         for (j = 0; j < n2; j++) {
           var k = j % 2, i = j >> 1, c = C[k];
           var hs = k ? N + i : i, dist = Math.abs(hs + 0.5 - N) / N;
-          var q = easeIO(clamp((kf - 0.12 - 0.38 * dist) / 0.5, 0, 1));
+          var q = easeIO(clamp((kf - 0.42 - 0.14 * dist) / 0.44, 0, 1));   /* ... and come apart only as they settle, so the strips just slide sideways into place */
           var xa = c.dx - c.wNow / 2 + i * c.wNow / N, xf = slotX(j) * Sf;
           var sxa = (c.wNow / N) / F, sya = 0.75 * CW / BH;
           var tl = c.tilt * (1 - q), W = c.W * (1 - q), z = c.z + (R - c.z) * q + (k ? -1 : 1) * ARC * Math.sin(Math.PI * q);
