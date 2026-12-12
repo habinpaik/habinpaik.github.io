@@ -2328,3 +2328,6 @@ figure.ph.wide figcaption { box-sizing: border-box; padding-inline: 0; margin-le
 }
 /* the text always centred: where the left margin cannot hold the outline, the outline is not shown */
 html.no-outline .outline-rail { display: none !important; }
+/* the current page in the menu: the light shade over its name, as every other always-on shade on the site */
+.nav a[aria-current="page"]::after, .wordmark[aria-current="page"]::after { height: var(--s2); background: var(--shade-light); }
+.hero-on .nav a[aria-current="page"]::after, .hero-on .wordmark[aria-current="page"]::after { height: var(--s2); background: linear-gradient(to bottom, rgba(255,255,255,.10), transparent var(--s2)); }   /* on the photo: its light version */
