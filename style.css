@@ -2370,7 +2370,7 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 .wordmark .home-ico { display: none; }
 @media (max-width: 40rem) {
   .wordmark .nm, .wordmark .back-ico { display: none; }
-  .wordmark .home-ico { display: inline-block; width: 16px; height: 16px; vertical-align: -0.5px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; stroke-linejoin: miter; }   /* square corners like every box; the site's 1px line; its middle on the capitals' middle, as the menu's uprights */
+  .wordmark .home-ico { display: inline-block; width: 20px; height: 20px; vertical-align: -2.6px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; stroke-linejoin: miter; }   /* square corners like every box; the site's 1px line; its middle on the capitals' middle, as the menu's uprights */
   .wordmark { font-size: var(--t-body) !important; }
 }
 
