@@ -291,17 +291,15 @@
         for (j = 0; j < n2; j++) { pos.push({ x: slotX(j), z: 0 }); mixTo(j, 0); }
         layFlat(pos, Sf); return;
       }
-      /* 3. it folds, every crease together, and as it folds each strip's picture settles into its share
-         for the turned board */
-      /* 3. it folds, every crease together, and while it folds it turns once to each side -- right,
-         left, back to the middle -- so you see the two pictures as they appear; each strip's picture
-         settles into its share for the turned board as it folds */
+      /* 3. it folds, every crease together and quickly (done in the first 0.72s), while over the whole
+         2.4s it turns once to each side -- right, left, back to the middle -- so you see the two
+         pictures; each strip's picture settles into its share for the turned board as it folds */
       if (t < T4) {
-        var q2 = (t - T3) / FOLD, pk = easeIO(clamp(q2 / 0.5, 0, 1)), angs = [];
+        var q2 = (t - T3) / FOLD, pk = easeIO(clamp(q2 / 0.3, 0, 1)), angs = [];
         for (j = 0; j < n2; j++) { angs.push(THETA * pk); mixTo(j, pk); }
         phi = 38 * Math.sin(2 * Math.PI * easeIO(q2)) * (1 - 0.15 * q2);
         labA.classList.toggle('on', phi > 4); labB.classList.toggle('on', phi < -4);
-        if (q2 > 0.5) stage.classList.add('named');
+        if (q2 > 0.3) stage.classList.add('named');
         /* the board's scale eases from the flat board's to the folded one's as it narrows */
         layChain(angs, phi, function (x) { var w0 = n2 * F, sp = clamp((w0 - x) / (w0 - BW), 0, 1); return Sf + (fitScale(BW) - Sf) * sp; }); return;
       }
@@ -309,7 +307,11 @@
       phi = 0; fold(THETA, 0);
       /* then straight to the pointer, if it is over the cover -- no need to move it first */
       mode = 'live'; target = 0;
-      if (inside && px != null) { aim(px, py); follow(); }
+      if (px != null) {
+        var so = stage.getBoundingClientRect();
+        inside = px >= so.left && px <= so.right && py >= so.top && py <= so.bottom;   /* checked now, not when it last moved (the page may have scrolled) */
+        if (inside) { aim(px, py); follow(); }
+      }
       return false;
     });
   }
@@ -338,7 +340,11 @@
   var dragX = null, dragged = false;
   /* the mouse is followed over the whole stage, also where the opener or the time box lie on it */
   var inside = false;
+  /* where the mouse is, always -- also when it rests and the page moves under it (the browser then
+     sends mouseover), so the board can turn to it the moment the cover ends */
+  window.addEventListener('mouseover', function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
   window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; }
     if (e.pointerType === 'mouse') {
       var o = stage.getBoundingClientRect();
       var now = e.clientX >= o.left && e.clientX <= o.right && e.clientY >= o.top && e.clientY <= o.bottom;
@@ -364,7 +370,14 @@
     var ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
     var g = ang === 90 ? e.beta : ang === -90 || ang === 270 ? -e.beta : ang === 180 ? -e.gamma : e.gamma;   /* left-right tilt, whichever way the phone is held */
     target = clamp(g * 1.6, -MAX, MAX); user = true;
-    if (hint && Math.abs(g) > 8) { hint.classList.add('gone'); hint = null; }   /* tried it: the hint goes */
+    if (hint && Math.abs(g) > 8) {   /* tried it: the hint gives way to the next step -- scrolling on */
+      var h = hint; hint = null; h.classList.add('gone');
+      setTimeout(function () {
+        h.textContent = 'Scroll down'; h.classList.remove('gone');
+        function bye() { if (window.scrollY > 40) { h.classList.add('gone'); window.removeEventListener('scroll', bye); } }
+        window.addEventListener('scroll', bye, { passive: true }); bye();
+      }, 1400);
+    }
     if (performance.now() - tiltAt > 30) { tiltAt = performance.now(); follow(); }
   }
   var hint = null;

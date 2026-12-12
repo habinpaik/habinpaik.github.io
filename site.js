@@ -268,7 +268,16 @@
       /* the dial and its names keep within the paragraph: from the copyright's capitals to the
          address's last baseline (phones: to just above that long last line, which runs nearly across) */
       var ceil0 = capTop - hr.top;
-      floor0 = window.matchMedia('(max-width: 40rem)').matches ? relText(addrLast, 0).t - 4 : bl0(addrLast) - hr.top;
+      if (window.matchMedia('(max-width: 40rem)').matches) {
+        /* phones: the dial has a row of its own over the buttons and the copyright, centred, the dial and
+           its names together exactly as tall as that paragraph (the copyright's capitals to the last
+           line's baseline) */
+        var Hp = Math.round(bl0(addrLast) - capTop);
+        if (Math.abs(host.offsetHeight - Hp) > 0.5) host.style.height = Hp + 'px';
+        return { keep: [], top: 0, bot: Hp, ceil: 0, centre: true, mid: true, cy: Hp / 2, colR: hr.width, cx0: hr.width / 2 };
+      }
+      host.style.height = '';
+      floor0 = bl0(addrLast) - hr.top;
       /* the circle itself a little taller than the paragraph; the city names may stand above and below it */
       var room = window.__dialRoom || 22;
       if (!window.matchMedia('(max-width: 40rem)').matches) { ceil0 -= room; floor0 += room; }
@@ -314,6 +323,7 @@
          rightmost name, or the circle) on the column's right */
       var gR = Math.max.apply(null, rects.map(function (q) { return q.r; }));
       var X = A.colR - gR, Y = A.top + half;
+      if (A.mid) { var gL = Math.min.apply(null, rects.map(function (q) { return q.l; })); X = A.colR / 2 - (gL + gR) / 2; }   /* phones: the group in the middle */
       if (A.centre) {   /* sketch layout: the whole group centred in the footer's height, its own padding included */
         var gT = Math.min.apply(null, rects.map(function (q) { return q.t; })), gB = Math.max.apply(null, rects.map(function (q) { return q.b; }));
         Y = (A.ceil + A.bot) / 2 - (gT + gB) / 2;
@@ -573,7 +583,8 @@ document.addEventListener('touchstart', function () {}, { passive: true });
      end of the page's text, and sticks (css position: sticky) under the menu bar -- the browser moves it
      with the scroll itself, so it never trails or shakes */
   var rail = document.createElement('div'); rail.className = 'outline-rail';
-  nav.appendChild(ol);
+  var olab = document.createElement('p'); olab.className = 'outline-label'; olab.textContent = 'On this page';   /* a heading over the list */
+  nav.appendChild(olab); nav.appendChild(ol);
   rail.appendChild(nav); main.appendChild(rail);
   if (getComputedStyle(main).position === 'static') main.style.position = 'relative';
   var head = document.querySelector('.site-head'), cur = -1;
@@ -804,7 +815,10 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     if (corner.scrollWidth <= room) return;
     el.classList.add('two'); if (corner.scrollWidth <= room) return;
     el.classList.remove('two'); corner.classList.add('end');
-    var foot = document.querySelector('.site-foot .wrap'); if (foot && corner.parentNode !== foot) foot.appendChild(corner);
+    /* phones: between the dial and the copyright; wider: under the footer's paragraph */
+    var addr = document.querySelector('.site-foot .foot-contact');
+    if (addr && window.matchMedia('(max-width: 40rem)').matches) { if (addr.previousElementSibling !== corner) addr.parentNode.insertBefore(corner, addr); }
+    else { var foot = document.querySelector('.site-foot .wrap'); if (foot && corner.parentNode !== foot) foot.appendChild(corner); }
   }
   fitUpd(); window.addEventListener('resize', fitUpd);
   /* over the always-dark Explore More and footer, the corner takes the night palette */
