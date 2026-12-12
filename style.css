@@ -2026,7 +2026,8 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
 .jc-ring, .j-cover.folded .jc-ring, .jc-board, .j-cover.folded .jc-board { opacity: 1; transition: none; }
 .j-cover.folded .jc-ring { pointer-events: none; }
 .j-cover.folded .jc-card { opacity: 0 !important; transition: none; }
-.j-cover.folded .jc-card.lead { opacity: var(--co, 0) !important; }   /* the first picture fades out as the board dissolves in over it (jcover.js sets --co, 1 -> 0) */
+.j-cover.folded .jc-card.lead { opacity: var(--co, 0) !important; }
+.j-cover.folded .jc-card.lead.half { opacity: calc(var(--co, 0) * .5) !important; }   /* the blended pair fades out as the flat board dissolves in (jcover.js sets --co, 1 -> 0) */
 .jc-face { opacity: 0; transition: none; }
 .j-cover.folded .jc-face { opacity: var(--fo, 1); }   /* ... and the board's faces fade in over them (--fo, 0 -> 1) */
 
