@@ -2362,3 +2362,5 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
   background: var(--paper); text-decoration: none; background-image: none; overflow: hidden; }
 /* the two names under the board come once it is folded */
 .j-cover.folded:not(.named) .jc-labels { opacity: 0; }
+/* Make an Appointment: a box still empty has a grey border, as its placeholder words; once written in, the body colour */
+.meet-form input:placeholder-shown, .meet-form textarea:placeholder-shown { border-color: var(--stone); }
