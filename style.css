@@ -2025,9 +2025,10 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
    it, which threw a card out to the side for a frame. The two cards stay until the board is up over them */
 .jc-ring, .j-cover.folded .jc-ring, .jc-board, .j-cover.folded .jc-board { opacity: 1; transition: none; }
 .j-cover.folded .jc-ring { pointer-events: none; }
-.j-cover.folded .jc-card { opacity: 0 !important; transition: opacity .3s ease .3s; }
-.jc-face { opacity: 0; transition: opacity .3s ease; }
-.j-cover.folded .jc-face { opacity: 1; }
+.j-cover.folded .jc-card { opacity: 0 !important; transition: none; }
+.j-cover.folded .jc-card.lead { opacity: var(--co, 0) !important; }   /* the first picture fades out as the board dissolves in over it (jcover.js sets --co, 1 -> 0) */
+.jc-face { opacity: 0; transition: none; }
+.j-cover.folded .jc-face { opacity: var(--fo, 1); }   /* ... and the board's faces fade in over them (--fo, 0 -> 1) */
 
 
 
@@ -2357,3 +2358,4 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 
 /* the corner buttons over the always-dark Explore More and footer take the night palette too */
 .corner.on-dark { --paper: #1C1B19; --ink: #E6E3DD; --line: #3A3834; --stone: #E0DDD7; color-scheme: dark; }
+.j-cover { perspective-origin: 50% var(--bcy, 50%); }   /* seen from straight in front of the ring and the board, so a card coming forward grows in place, centred on the board */

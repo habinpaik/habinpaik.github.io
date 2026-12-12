@@ -66,7 +66,7 @@
     CW = Math.min(W * (portrait ? 0.36 : 0.19), 240, H * 0.3 * 4 / 3);   /* a card in the ring */
     R = CW / (2 * Math.tan(Math.PI / NAMES.length)) * 1.18;
     stage.style.setProperty('--cw', CW + 'px');
-    LIFTZ = Math.max(0, Math.min(1200, 1700 * (1 - CW / (0.5 * BW))));   /* each card then half the board's width */
+    LIFTZ = Math.max(0, PERSP * (1 - CW / BW));   /* how far a card comes forward to look as wide as the board */
     stage.style.setProperty('--bh', BH + 'px'); stage.style.setProperty('--bw', BW + 'px');
     /* the board in the middle of the screen under the menu bar, as if the opener weren't there (the
        opener stays at the top); only if they would touch is the board let down, never past its names */
@@ -144,16 +144,18 @@
     cards.forEach(function (c, i) {
       var th = i * STEP, world = ((th + a) % 360 + 540) % 360 - 180;   /* -180..180, 0 = facing you */
       var isPair = NAMES[i] === pair[0] || NAMES[i] === pair[1];
-      var z = R, op = 0.3 + 0.7 * Math.max(0, Math.cos(world * Math.PI / 180));
-      /* the pair comes toward you and closes up, side by side, until together they are as wide as the board */
+      var z = R, turn = 0, op = 0.3 + 0.7 * Math.max(0, Math.cos(world * Math.PI / 180));
+      /* the pair comes toward you and slides together into one picture, grown to the board's size: the
+         first in front, the second behind it, fading -- so the board can take over from the first picture */
       if (liftK) {
         if (isPair) {
-          z = R + liftK * LIFTZ; op = 1;
-          var al = Math.asin(Math.min(1, (CW / 2) / z)) * 180 / Math.PI, side = world < 0 ? -1 : 1;
-          th += (side * (STEP / 2 + (al - STEP / 2) * liftK)) - world;
+          var first = NAMES[i] === pair[0], side = world < 0 ? -1 : 1;
+          z = R + liftK * (LIFTZ - (first ? 0 : 40)); op = first ? 1 : 1 - liftK;
+          th += side * (STEP / 2) * (1 - liftK) - world;
+          turn = MAX * liftK;   /* and turns on the spot as the board will stand, so its outline is the board's */
         } else op *= 1 - liftK;
       }
-      c.style.transform = 'rotateY(' + th + 'deg) translateZ(' + z + 'px)';
+      c.style.transform = 'rotateY(' + th + 'deg) translateZ(' + z + 'px)' + (turn ? ' rotateY(' + turn + 'deg)' : '');
       c.style.opacity = op.toFixed(3);
     });
   }
@@ -164,23 +166,28 @@
   function play() {
     mode = 'intro'; user = false;
     stage.classList.remove('folded'); stage.classList.add('spinning');
+    stage.style.setProperty('--fo', '0'); stage.style.setProperty('--co', '1');
     measure(); build();
     var i0 = NAMES.indexOf(pair[0]);
     var stop = -(i0 * STEP + STEP / 2);                    /* the pair's middle in front */
     var start = ang, least = still ? 0 : 1.5 * 360;
     var end = stop; while (end > start - least) end -= 360;   /* whole turns only (the pair must land in front): always the same way, at least a turn and a half */
-    var SPIN = still ? 0 : 3400, LIFT = still ? 0 : 700, FOLD = still ? 0 : 1300, SWAY = still ? 0 : 2600;
+    var SPIN = still ? 0 : 3400, LIFT = still ? 0 : 1100, FOLD = still ? 0 : 900, SWAY = still ? 0 : 2800;
     run(function (t) {
       if (t < SPIN) { ang = start + (end - start) * easeOut(t / SPIN); placeRing(ang, 0); return; }
       ang = end;
       if (t < SPIN + LIFT) { placeRing(ang, easeIO((t - SPIN) / LIFT)); return; }
-      /* the board unfolds out of the two cards: flat (both pictures in fine stripes) -> folded */
-      if (!stage.classList.contains('folded')) { stage.classList.remove('spinning'); stage.classList.add('folded'); }
-      var k = FOLD ? clamp((t - SPIN - LIFT) / FOLD, 0, 1) : 1;
-      if (k < 1) { fold(THETA * easeIO(k), 0); return; }
-      /* then it turns once to each side, so you see what it does, and hands over to the pointer */
+      /* the board, already folded and turned to show the first picture, dissolves in over it (.9s) ... */
+      if (!stage.classList.contains('folded')) {
+        cards.forEach(function (c, i) { c.classList.toggle('lead', NAMES[i] === pair[0]); });
+        stage.classList.remove('spinning'); stage.classList.add('folded');
+      }
+      var k = FOLD ? clamp((t - SPIN - LIFT) / FOLD, 0, 1) : 1, f = easeIO(k);
+      stage.style.setProperty('--fo', f.toFixed(3)); stage.style.setProperty('--co', (1 - f).toFixed(3));
+      if (k < 1) { fold(THETA, MAX); return; }
+      /* ... then turns across to the second picture and back to the middle, in one easy swing */
       var s = SWAY ? clamp((t - SPIN - LIFT - FOLD) / SWAY, 0, 1) : 1;
-      if (!user && s < 1) { phi = 38 * Math.sin(2 * Math.PI * s) * (1 - s * 0.15); fold(THETA, phi); return; }
+      if (!user && s < 1) { phi = MAX * Math.cos(1.5 * Math.PI * easeIO(s)); fold(THETA, phi); return; }
       if (!user) { phi = 0; fold(THETA, 0); }
       mode = 'live'; target = phi; return false;
     });
