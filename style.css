@@ -2355,30 +2355,5 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 .site-foot .corner.end .updated { background: none; }
 .corner .updated { display: block; font-family: var(--sans); font-size: var(--t-small); line-height: 1.5; color: var(--stone); white-space: nowrap; background: none; }
 
-/* day <-> night: one smooth fade of the palette itself -- every colour on the page (ground, words, lines,
-   shades, subject colours, the dial) slides from its day value to its night value together, over .7s,
-   with the page's own small transitions held off meanwhile */
-@property --paper { syntax: "<color>"; inherits: true; initial-value: #FAF9F6; }
-@property --ink { syntax: "<color>"; inherits: true; initial-value: #1A1A1A; }
-@property --line { syntax: "<color>"; inherits: true; initial-value: #E0DDD7; }
-@property --stone { syntax: "<color>"; inherits: true; initial-value: #6A6967; }
-@property --brand-deep { syntax: "<color>"; inherits: true; initial-value: #424245; }
-@property --crimson { syntax: "<color>"; inherits: true; initial-value: #862633; }
-@property --c-journalism { syntax: "<color>"; inherits: true; initial-value: #862633; }
-@property --c-meche { syntax: "<color>"; inherits: true; initial-value: #a76118; }
-@property --c-phys { syntax: "<color>"; inherits: true; initial-value: #1d689c; }
-@property --c-math { syntax: "<color>"; inherits: true; initial-value: #00804c; }
-@property --c-gensci { syntax: "<color>"; inherits: true; initial-value: #004c3e; }
-@property --c-classics { syntax: "<color>"; inherits: true; initial-value: #637b0e; }
-@property --sh-strong { syntax: "<color>"; inherits: true; initial-value: #E0DDD7; }
-@property --sh-light { syntax: "<color>"; inherits: true; initial-value: #E0DDD7; }
-@property --dial-rim { syntax: "<color>"; inherits: true; initial-value: #E0DDD7; }
-@property --dial-home { syntax: "<color>"; inherits: true; initial-value: #E0DDD7; }
-@property --dial-city { syntax: "<color>"; inherits: true; initial-value: #862633; }
-@property --dial-pin { syntax: "<color>"; inherits: true; initial-value: #1A1A1A; }
-@property --dial-lab { syntax: "<color>"; inherits: true; initial-value: #6A6967; }
-@property --dial-fill { syntax: "<color>"; inherits: true; initial-value: #862633; }
-html { transition: --paper .7s ease-in-out, --ink .7s ease-in-out, --line .7s ease-in-out, --stone .7s ease-in-out, --brand-deep .7s ease-in-out, --crimson .7s ease-in-out, --c-journalism .7s ease-in-out, --c-meche .7s ease-in-out, --c-phys .7s ease-in-out, --c-math .7s ease-in-out, --c-gensci .7s ease-in-out, --c-classics .7s ease-in-out, --sh-strong .7s ease-in-out, --sh-light .7s ease-in-out, --dial-rim .7s ease-in-out, --dial-home .7s ease-in-out, --dial-city .7s ease-in-out, --dial-pin .7s ease-in-out, --dial-lab .7s ease-in-out, --dial-fill .7s ease-in-out; }
-html.night-switch .night-veil { display: none; }
 /* the corner buttons over the always-dark Explore More and footer take the night palette too */
 .corner.on-dark { --paper: #1C1B19; --ink: #E6E3DD; --line: #3A3834; --stone: #E0DDD7; color-scheme: dark; }

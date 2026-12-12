@@ -650,10 +650,21 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     var want = on ? ft < vh + 20 : ft <= vh;   /* on once the Portfolio cell is wholly in view; off once its foot has gone below the screen again */
     if (want === on) return;
     on = want;
-    /* the palette itself fades (.7s, see the css): the page's own little transitions wait it out */
+    /* the page switches at once underneath a veil of the old ground, which then fades away (.3s) --
+       one opacity fade on the compositor: every word, line and shade appears at the same pace, smooth,
+       and the page keeps scrolling */
+    var veil = document.createElement('div'); veil.className = 'night-veil';
+    veil.style.background = getComputedStyle(document.body).backgroundColor;
+    /* only over the part that turns -- the page above Explore More's bar; below it is night already.
+       It rides with the page (absolute), so its edge stays on the bar while the page scrolls */
+    var bar = document.querySelector('.pre-foot') || document.querySelector('.site-foot');
+    if (bar) veil.style.height = (bar.getBoundingClientRect().top + window.scrollY) + 'px';
+    document.body.appendChild(veil);
     root.classList.add('night-switch');
     root.classList.toggle('night', on);
-    clearTimeout(t); t = setTimeout(function () { root.classList.remove('night-switch'); }, 750);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { veil.classList.add('go'); }); });
+    clearTimeout(t); t = setTimeout(function () { root.classList.remove('night-switch'); }, 50);
+    setTimeout(function () { veil.remove(); }, 450);
   }
   window.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', check);
