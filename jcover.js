@@ -170,7 +170,7 @@
       light(j, phi + th);
     }
     var S = sFn ? sFn(x) : fitScale(x);
-    board.style.transform = 'rotateY(' + phi + 'deg) scale3d(' + S + ',' + S + ',' + S + ')';
+    board.style.transform = 'rotateX(' + psi + 'deg) rotateY(' + phi + 'deg) scale3d(' + S + ',' + S + ',' + S + ')';   /* psi: tipped up or down toward the pointer */
   }
   /* fold the board to angle th (0 = flat, THETA = folded) and turn it by phi (deg; + = to the right) */
   function fold(th, phi) {
@@ -213,11 +213,11 @@
     });
   }
 
-  var raf = 0, mode = 'intro', phi = 0, target = 0, last = 0, user = false;
+  var raf = 0, mode = 'intro', phi = 0, target = 0, last = 0, user = false, psi = 0, targetPsi = 0, PSI = 12, px = null, py = null;
   function run(fn) { cancelAnimationFrame(raf); var t0 = performance.now(); (function f(now) { if (fn(now - t0) !== false) raf = requestAnimationFrame(f); })(t0); }
 
   function play() {
-    mode = 'intro'; user = false;
+    mode = 'intro'; user = false; psi = 0; targetPsi = 0;
     stage.classList.remove('folded', 'named'); stage.classList.add('spinning');
     measure(); build();
     cards.forEach(function (c, i) {   /* the ring's cards back to their own size; the pair's pictures at full size */
@@ -236,10 +236,10 @@
     });
     var i0 = NAMES.indexOf(pair[0]);
     var stop = -(i0 * STEP + STEP / 2);                    /* the pair's middle in front */
-    var start = ang, least = still ? 0 : 1.5 * 360;
-    var end = stop; while (end > start - least) end -= 360;   /* whole turns only (the pair must land in front): always the same way, at least a turn and a half */
+    var start = ang, least = still ? 0 : 360;
+    var end = stop; while (end > start - least) end -= 360;   /* whole turns only (the pair must land in front): always the same way, at least one turn */
     var M = still ? 0 : 1;
-    var SPIN = 3400 * M, FLY = 1900 * M, REST = 300 * M, FOLD = 1400 * M, SWAY = 2600 * M;
+    var SPIN = 2200 * M, FLY = 1900 * M, REST = 250 * M, FOLD = 2400 * M;
     var n2 = 2 * N, ARC = BW * 0.015, Sf = flatScale(), AF = N * F / BH;
     function slotX(k) { return -n2 * F / 2 + k * F; }
     var T1 = SPIN, T2 = T1 + FLY, T3 = T2 + REST, T4 = T3 + FOLD;
@@ -293,18 +293,24 @@
       }
       /* 3. it folds, every crease together, and as it folds each strip's picture settles into its share
          for the turned board */
+      /* 3. it folds, every crease together, and while it folds it turns once to each side -- right,
+         left, back to the middle -- so you see the two pictures as they appear; each strip's picture
+         settles into its share for the turned board as it folds */
       if (t < T4) {
-        var pk = easeIO((t - T3) / FOLD), angs = [];
+        var q2 = (t - T3) / FOLD, pk = easeIO(clamp(q2 / 0.5, 0, 1)), angs = [];
         for (j = 0; j < n2; j++) { angs.push(THETA * pk); mixTo(j, pk); }
+        phi = 38 * Math.sin(2 * Math.PI * easeIO(q2)) * (1 - 0.15 * q2);
+        labA.classList.toggle('on', phi > 4); labB.classList.toggle('on', phi < -4);
+        if (q2 > 0.5) stage.classList.add('named');
         /* the board's scale eases from the flat board's to the folded one's as it narrows */
-        layChain(angs, 0, function (x) { var w0 = n2 * F, sp = clamp((w0 - x) / (w0 - BW), 0, 1); return Sf + (fitScale(BW) - Sf) * sp; }); return;
+        layChain(angs, phi, function (x) { var w0 = n2 * F, sp = clamp((w0 - x) / (w0 - BW), 0, 1); return Sf + (fitScale(BW) - Sf) * sp; }); return;
       }
       stage.classList.add('named');
-      /* then it turns once to each side, so you see what it does, and hands over to the pointer */
-      var s = SWAY ? clamp((t - T4) / SWAY, 0, 1) : 1;
-      if (!user && s < 1) { phi = 38 * Math.sin(2 * Math.PI * s) * (1 - s * 0.15); fold(THETA, phi); return; }
-      if (!user) { phi = 0; fold(THETA, 0); }
-      mode = 'live'; target = phi; return false;
+      phi = 0; fold(THETA, 0);
+      /* then straight to the pointer, if it is over the cover -- no need to move it first */
+      mode = 'live'; target = 0;
+      if (inside && px != null) { aim(px, py); follow(); }
+      return false;
     });
   }
 
@@ -313,15 +319,21 @@
     cancelAnimationFrame(raf); last = 0;
     raf = requestAnimationFrame(function f(now) {
       var dt = last ? now - last : 16; last = now;
-      phi += (target - phi) * (1 - Math.exp(-dt / 60));   /* catches up quicker */
+      var e = 1 - Math.exp(-dt / 60);   /* catches up quicker */
+      phi += (target - phi) * e; psi += (targetPsi - psi) * e;
       if (Math.abs(target - phi) < 0.05) phi = target;
+      if (Math.abs(targetPsi - psi) < 0.05) psi = targetPsi;
       fold(THETA, phi);
-      if (phi !== target) raf = requestAnimationFrame(f);
+      if (phi !== target || psi !== targetPsi) raf = requestAnimationFrame(f);
     });
   }
-  function aim(x) {
+  function aim(x, y) {
     var o = stage.getBoundingClientRect();
     target = clamp(((x - o.left) / o.width * 2 - 1) * MAX * 2, -MAX, MAX);   /* the full turn halfway to the stage's edge */
+    if (y != null) {   /* and tipped toward it: up when the pointer is above the board's middle, down below */
+      var b = board.getBoundingClientRect(), cy = b.top + b.height / 2;
+      targetPsi = clamp((cy - y) / (o.height / 2) * PSI * 1.6, -PSI, PSI);
+    }
   }
   var dragX = null, dragged = false;
   /* the mouse is followed over the whole stage, also where the opener or the time box lie on it */
@@ -330,10 +342,10 @@
     if (e.pointerType === 'mouse') {
       var o = stage.getBoundingClientRect();
       var now = e.clientX >= o.left && e.clientX <= o.right && e.clientY >= o.top && e.clientY <= o.bottom;
-      if (!now) { if (inside && mode === 'live') { target = 0; follow(); } inside = false; return; }
-      inside = true; user = true;
+      if (!now) { if (inside && mode === 'live') { target = 0; targetPsi = 0; follow(); } inside = false; return; }
+      inside = true; user = true; px = e.clientX; py = e.clientY;   /* remembered while the cover still plays */
       if (mode !== 'live') return;
-      aim(e.clientX); follow();
+      aim(e.clientX, e.clientY); follow();
     } else if (dragX != null) {
       if (Math.abs(e.clientX - dragX) > 4) dragged = true;
       user = true; if (mode !== 'live') { dragX = e.clientX; return; }
