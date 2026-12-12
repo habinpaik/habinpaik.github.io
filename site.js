@@ -901,3 +901,17 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   });
   document.documentElement.classList.add('frost-on');
 })();
+
+/* the menu's uprights on whole device pixels: a 1px line half-way between two words would otherwise
+   fall across two pixels and look thicker and greyer than the site's other lines */
+(function () {
+  function snap() {
+    var d = window.devicePixelRatio || 1;
+    [].forEach.call(document.querySelectorAll('.nav a + a'), function (a) {
+      var p = a.previousElementSibling, r = a.getBoundingClientRect().left, x = (p.getBoundingClientRect().right + r) / 2 - 0.5;
+      a.style.setProperty('--sx', (Math.round(x * d) / d - r) + 'px');
+    });
+  }
+  snap(); window.addEventListener('resize', snap); window.addEventListener('load', snap);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
+})();

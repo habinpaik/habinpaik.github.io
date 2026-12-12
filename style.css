@@ -1435,8 +1435,8 @@ figure.ph.overlay figcaption::before, .overlay-card .cap::before {
 
 /* a small, light upright between the menu's words, in the middle of the gap */
 .nav a + a::before {
-  content: ""; position: absolute; left: calc(var(--nav-gap) / -2); top: 50%; width: 1px; height: 0.7em;
-  transform: translate(-50%, -62%); background: var(--line); pointer-events: none;   /* centred on the capitals, not on the line box */
+  content: ""; position: absolute; left: var(--sx, calc(var(--nav-gap) / -2 - 0.5px)); top: 50%; width: 1px; height: 0.7em;
+  transform: translateY(-62%);   /* --sx (site.js) puts it on whole device pixels, so it is a crisp 1px line like every other */ background: var(--line); pointer-events: none;   /* centred on the capitals, not on the line box */
 }
 
 /* card-news rails: the same arrow buttons as the Research desk's; phones swipe instead */
@@ -2370,12 +2370,12 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 .wordmark .home-ico { display: none; }
 @media (max-width: 40rem) {
   .wordmark .nm, .wordmark .back-ico { display: none; }
-  .wordmark .home-ico { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: 0; fill: none; stroke: currentColor; stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .wordmark .home-ico { display: inline-block; width: 16px; height: 16px; vertical-align: -0.5px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; stroke-linejoin: miter; }   /* square corners like every box; the site's 1px line; its middle on the capitals' middle, as the menu's uprights */
   .wordmark { font-size: var(--t-body) !important; }
 }
 
 /* the outline's heading: what the list is, in the list's grey, above its top line */
-.outline .outline-label { order: 0; margin: 0 0 0 var(--gutter); padding: 0 0 var(--s2); font-family: var(--sans); font-size: var(--t-small); font-weight: 400; line-height: 1.4; color: var(--stone); }
+.outline .outline-label { order: 0; margin: 0 0 0 var(--gutter); padding: 0 0 var(--s2); font-family: var(--sans); font-size: var(--t-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
 
 /* Journalism cover, phones: "Tilt your phone" (then "Scroll down") at the body's size, in the sans,
    on the names' line */
@@ -2392,12 +2392,18 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
   figure.ph:not(.wide):not(.full):not(.overlay) figcaption { padding-inline: var(--gutter); }
 }
 
-/* phones, the footer: the dial in its own row, then the two buttons side by side and the date, then
-   the copyright and the address -- a paragraph's gap between each */
+/* phones, the footer: the two buttons side by side and the date, then the copyright and the address */
 @media (max-width: 40rem) {
-  .site-foot .foot-main { padding-top: var(--s4); }   /* Portfolio's cell -> the dial: a paragraph's gap, not a section's */
-  .site-foot .foot-side > .clocks { grid-column: 1; grid-row: 1; margin: 0; }
-  .site-foot .corner.end { grid-column: 1; grid-row: 2; margin: var(--s4) var(--inset-tight); }
+  .site-foot .foot-side > .clocks { display: none; }   /* no dial on phones */
+  .site-foot .corner.end { grid-column: 1; grid-row: 2; margin: 0 var(--inset-tight) var(--s4); }   /* Portfolio's cell -> the buttons: the section gap (the footer's own top room) */
   .site-foot .corner.end .foot-btns { flex-direction: row; flex-wrap: wrap; }
   .site-foot .foot-side > .foot-contact { grid-row: 3; margin-top: 0; }
 }
+
+/* Journalism: no line or shade under the opener over the cover */
+p.dek.jc-dek { border-bottom-color: transparent; }
+p.dek.jc-dek::after { display: none; }
+
+/* the outline's lines in the grey of its unchosen items */
+.outline ol { border-top-color: var(--stone); border-bottom-color: var(--stone); }
+.outline li + li { border-top-color: var(--stone); }
