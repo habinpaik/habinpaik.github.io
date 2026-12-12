@@ -2339,3 +2339,10 @@ p.dek:has(+ figure.lead-img), main > p.dek:first-child:has(+ figure.lead-img) { 
 p.dek:has(+ figure.lead-img)::after { display: none; }
 figure.ph.lead-img { margin-bottom: var(--sec-above); } figure.ph.lead-img + section { margin-top: 0 !important; }   /* the picture to the next section line: 72px, as from the last line of text */
 p:has(+ figure.lead-img) { margin-bottom: var(--s4) !important; }   /* the opening words to their picture: the same gap on every page */
+/* Home: the opening (words and picture) closes with a section line, its light shade, before the
+   introduction -- the same line, widths and gaps as every section's (72px above, 72px shade-end to letters) */
+.lead:has(figure.lead-img) + main { padding-top: 0; }
+.lead:has(figure.lead-img) + main > .bio-row::before {
+  content: ""; display: block; margin: 0 var(--inset-tight);
+  height: calc(var(--s2) + var(--sec-below) - 0.37em); border-top: 1px solid var(--line); background: var(--shade-light) no-repeat;
+}
