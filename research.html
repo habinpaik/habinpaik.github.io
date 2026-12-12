@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261212p">
+<link rel="stylesheet" href="style.css?v=20261212q">
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png?v=5" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
@@ -565,14 +565,13 @@ f(); window.addEventListener('resize',f);})();
       var cat = getComputedStyle(a).getPropertyValue('--cat').trim();   /* the tip in the book's subject colour */
       tip.style.background = cat || '';
     }
+    /* as the link tip: the box's corner at the pointer's very tip, opening up and to the right;
+       near the right edge it opens to the left, near the top downward */
     function move(e) {
-      var pad = 14, tw = tip.offsetWidth, th = tip.offsetHeight;
-      var x = e.clientX + pad, y = e.clientY + pad;
-      if (x + tw > window.innerWidth - 8) x = e.clientX - tw - pad;
-      if (y + th > window.innerHeight - 8) y = e.clientY - th - pad;
-      x = Math.max(8, Math.min(x, window.innerWidth - tw - 8));   // 화면 밖으로 안 나가게
-      y = Math.max(8, Math.min(y, window.innerHeight - th - 8));
-      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      var tw = tip.offsetWidth, th = tip.offsetHeight, x = e.clientX, y = e.clientY - th;
+      if (x + tw > window.innerWidth - 8) x = e.clientX - tw;
+      if (y < 8) y = e.clientY;
+      tip.style.left = Math.max(0, x) + 'px'; tip.style.top = y + 'px';
     }
     var canHover = window.matchMedia('(hover: hover)').matches;
     var openFor = null;

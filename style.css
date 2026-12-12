@@ -2360,3 +2360,7 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 /* the corner buttons over the always-dark Explore More and footer take the night palette too */
 .corner.on-dark { --paper: #1C1B19; --ink: #E6E3DD; --line: #3A3834; --stone: #E0DDD7; color-scheme: dark; }
 .j-cover { perspective-origin: 50% var(--bcy, 50%); }   /* seen from straight in front of the ring and the board, so a card coming forward grows in place, centred on the board */
+/* Home, under Contact: the same two buttons, side by side, 6px apart, on the body's line */
+.contact-btns { display: flex; flex-wrap: wrap; gap: 6px; padding-inline: var(--inset-tight); }
+.contact-btns a.filter-btn { --cat: var(--ink); display: inline-block; margin: 0; padding: var(--s2); color: var(--ink); border-color: currentColor;
+  background: var(--paper); text-decoration: none; background-image: none; overflow: hidden; }

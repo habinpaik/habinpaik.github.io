@@ -223,11 +223,11 @@
     setTimeout(function () { (form.name.value ? form.message : form.name).focus({ preventScroll: true }); }, 500);
   });
   /* an event's details, as the book tip: by the pointer (tapped, on phones) */
-  function placeTip(e) {
-    var pad = 14, tw = tip.offsetWidth, th = tip.offsetHeight, x = e.clientX + pad, y = e.clientY + pad;
-    if (x + tw > window.innerWidth - 8) x = e.clientX - tw - pad;
-    if (y + th > window.innerHeight - 8) y = e.clientY - th - pad;
-    tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+  function placeTip(e) {   /* as the link tip: its corner at the pointer's tip, opening up and to the right */
+    var tw = tip.offsetWidth, th = tip.offsetHeight, x = e.clientX, y = e.clientY - th;
+    if (x + tw > window.innerWidth - 8) x = e.clientX - tw;
+    if (y < 8) y = e.clientY;
+    tip.style.left = Math.max(0, x) + 'px'; tip.style.top = y + 'px';
   }
   var tipFor = null, tipT = 0;
   main.addEventListener('mouseover', function (e) {
