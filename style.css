@@ -2346,3 +2346,11 @@ p:has(+ figure.lead-img) { margin-bottom: var(--s4) !important; }   /* the openi
   content: ""; display: block; margin: 0 var(--inset-tight);
   height: calc(var(--s2) + var(--sec-below) - 0.37em); border-top: 1px solid var(--line); background: var(--shade-light) no-repeat;
 }
+/* the window's lower left: See My Schedule & Book over Send Email, 6px apart, and the update right under
+   them; where the margin cannot hold them, they close the page under the footer, on the body's line */
+.corner { position: fixed; left: var(--gutter); bottom: var(--s4); z-index: 60; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.corner .foot-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; }
+body > .corner .updated, .site-foot .corner .updated { position: static; left: auto; bottom: auto; margin: 0; }
+.site-foot .corner.end { position: static; margin: var(--s4) var(--inset-tight) 0; }
+.site-foot .corner.end .updated { background: none; }
+.corner .updated { display: block; font-family: var(--sans); font-size: var(--t-small); line-height: 1.5; color: var(--stone); white-space: nowrap; background: none; }

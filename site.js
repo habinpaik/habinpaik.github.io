@@ -788,19 +788,23 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   var head = document.querySelector('.site-head'), nav = head && head.querySelector('.nav');
   if (!head || !nav || !window.fetch) return;
   var el = document.createElement('span'); el.className = 'updated'; el.setAttribute('aria-label', 'Last updated');
-  document.body.appendChild(el);   /* always at the window's lower left */
+  /* the window's lower left: the footer's two buttons, one over the other, and the update right under them */
+  var corner = document.createElement('div'); corner.className = 'corner';
+  var btns = document.querySelector('.foot-btns'); if (btns) corner.appendChild(btns);
+  corner.appendChild(el); document.body.appendChild(corner);
   /* it stays in the margin beside the column: on one line where the margin holds it, on two where only
      that fits; where even two lines would run into the text (phones), it closes the page under the footer */
   function fitUpd() {
     var col = document.querySelector('main') || document.body, cs = getComputedStyle(col);
-    var room = col.getBoundingClientRect().left + (parseFloat(cs.paddingLeft) || 0) - el.getBoundingClientRect().left - 28;
-    el.classList.remove('two', 'end');
-    if (el.parentNode !== document.body) { document.body.appendChild(el); room = col.getBoundingClientRect().left + (parseFloat(cs.paddingLeft) || 0) - el.getBoundingClientRect().left - 28; }
-    if (el.scrollWidth <= room) return;
-    el.classList.add('two'); if (el.scrollWidth <= room) return;
-    el.classList.remove('two'); el.classList.add('end');
-    var foot = document.querySelector('.site-foot .wrap'); if (foot && el.parentNode !== foot) foot.appendChild(el);
+    el.classList.remove('two'); corner.classList.remove('end');
+    if (corner.parentNode !== document.body) document.body.appendChild(corner);
+    var room = col.getBoundingClientRect().left + (parseFloat(cs.paddingLeft) || 0) - corner.getBoundingClientRect().left - 28;
+    if (corner.scrollWidth <= room) return;
+    el.classList.add('two'); if (corner.scrollWidth <= room) return;
+    el.classList.remove('two'); corner.classList.add('end');
+    var foot = document.querySelector('.site-foot .wrap'); if (foot && corner.parentNode !== foot) foot.appendChild(corner);
   }
+  fitUpd(); window.addEventListener('resize', fitUpd);
   function base(n) { var z = document.createElement('span'); z.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; n.appendChild(z); var y = z.getBoundingClientRect().top; z.remove(); return y; }
   function align() {   /* on the menu's baseline */
     if (!el.textContent || !el.offsetParent) return;
@@ -815,8 +819,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     el.textContent = 'Updated ' + f({ month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + f({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     el.title = 'Seoul time';
     el.innerHTML = '<span>Updated</span> <span>' + el.textContent.slice(8) + '</span>';
-    fitUpd(); window.addEventListener('resize', fitUpd);
-
+    fitUpd();
   }).catch(function () {});
 })();
 
