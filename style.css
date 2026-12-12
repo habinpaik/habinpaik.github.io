@@ -76,7 +76,7 @@
   --serif-ko: "Noto Serif KR", Georgia, serif;
   --sans:  "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
-  --bw: 1.5px;   /* every line, border and divider: one weight (the links' underline stays 2px) */
+  --bw: 1px;   /* every line, border and divider: one weight (the links' underline stays 2px). Chrome paints any border as whole CSS pixels (1.5px shows as 1px), so this is 1px until lines are drawn another way */
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.875rem; --s4: 1.25rem;
   --s5: 1.75rem; --s6: 2.5rem; --s7: 3.5rem;
 
@@ -2405,3 +2405,12 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 p.dek.jc-dek { border-bottom-color: transparent; }
 p.dek.jc-dek::after { display: none; }
 
+
+/* the outline: its first and last lines (under "On this page", under the last item) in the darker grey;
+   the item being read keeps the light shade under its line, not only the black words */
+.outline ol { border-top-color: var(--stone); border-bottom-color: var(--stone); }
+.outline li a.cur::before { opacity: 1; }
+
+/* the menu bar's shade lies over whatever scrolls under it, photos too: a see-through darkening (on the
+   paper it gives exactly the lines' grey), never the opaque grey that lightened a dark photo */
+.site-head::after { background: linear-gradient(to bottom, color-mix(in srgb, var(--ink) 12.5%, transparent), transparent var(--s2)); }
