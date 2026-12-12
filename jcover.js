@@ -131,6 +131,14 @@
     var u0 = UN[f._i], u1 = SH[f._k][f._i];
     paint(j, [u0[0] + (u1[0] - u0[0]) * m, u0[1] + (u1[1] - u0[1]) * m]); f._m = m;
   }
+  /* face j as strip i of its photo seen through a window of aspect A (the photo cover-cropped to it),
+     drawn on the face's own F x BH (scaled to the window's strip by the face's transform) */
+  function paintWin(j, A) {
+    var f = faces[j], r = ratios[pair[f._k]] || 4 / 3, wn = r > A ? A / r : 1, hn = r > A ? 1 : r / A;
+    var bw = F * N / wn, bh = BH / hn, x0 = (0.5 - wn / 2 + f._i / N * wn) * bw, y0 = (0.5 - hn / 2) * bh;
+    f.style.backgroundSize = bw + 'px ' + bh + 'px';
+    f.style.backgroundPosition = (-x0) + 'px ' + (-y0) + 'px'; f._m = -1;
+  }
   function fitScale(w) { return Math.min(1, (W - 24) / w); }   /* never wider than the stage */
   function cutGap() { return Math.max(2, F * 0.07); }
   function flatScale() { return fitScale((2 * N * F + (2 * N - 1) * cutGap()) * 1.08); }   /* the flat board's size: room for the cuts and the strips' lift as they pass */
@@ -138,12 +146,12 @@
     faces[j].style.setProperty('--dk', (0.42 * (1 - Math.max(0, Math.cos(worldAng * Math.PI / 180)))).toFixed(3));
   }
   /* the board flat, every strip where pos says (x of its left edge from the board's middle, z), facing you */
-  function layFlat(pos, S) {
+  function layFlat(pos, S) {   /* written as the strips' flight is, so the landing and the rest are the same picture */
     for (var j = 0; j < faces.length; j++) {
-      faces[j].style.transform = 'translate3d(' + pos[j].x + 'px,0,' + pos[j].z + 'px)';
+      faces[j].style.transform = 'translateZ(' + (-R) + 'px) rotateX(0deg) rotateY(0deg) translateZ(' + (R + pos[j].z * S) + 'px) translateX(' + (pos[j].x * S) + 'px) scale(' + S + ',' + S + ')';
       light(j, 0);
     }
-    board.style.transform = 'scale3d(' + S + ',' + S + ',' + S + ')';
+    board.style.transform = 'none';
   }
   /* the board as a chain of creases: face j turned by ang[j] (the left-turned faces forward, the
      right-turned ones back), the whole kept in the middle; turned by phi */
@@ -215,6 +223,7 @@
     cards.forEach(function (c, i) {   /* the ring's cards back to their own size; the pair's pictures at full size */
       c.style.width = ''; c.style.left = '';
       var full = NAMES[i] === pair[0] || NAMES[i] === pair[1], src = (full ? FULL : DIR + 'grid/') + NAMES[i] + '.webp';
+      c.classList.toggle('lead', full);
       var pre = new Image();
       pre.onload = function () {
         if (c.firstChild.getAttribute('src') !== src) c.firstChild.src = src;
@@ -230,52 +239,63 @@
     var start = ang, least = still ? 0 : 1.5 * 360;
     var end = stop; while (end > start - least) end -= 360;   /* whole turns only (the pair must land in front): always the same way, at least a turn and a half */
     var M = still ? 0 : 1;
-    var SPIN = 3400 * M, LIFT = 1300 * M, CUT = 450 * M, SHUF = 1500 * M, REST = 350 * M, FOLD = 2900 * M, SWAY = 2600 * M;
-    var n2 = 2 * N, GAP = cutGap(), ARC = BW * 0.06;
-    var Sf = flatScale();
-    /* where each strip lies: cut apart in two halves (the first photo on the left, the second on the
-       right, g between strips), or shuffled in turn, a strip of the first then of the second */
-    function slotX(k, g) { var tot = n2 * F + (n2 - 1) * g; return -tot / 2 + k * (F + g); }
-    function halfSlot(j) { return (j % 2 ? N : 0) + (j >> 1); }
-    var T1 = SPIN, T2 = T1 + LIFT, T3 = T2 + CUT, T4 = T3 + SHUF, T5 = T4 + REST, T6 = T5 + FOLD, T7 = T6 + SWAY;
+    var SPIN = 3400 * M, FLY = 1900 * M, REST = 300 * M, FOLD = 2500 * M, SWAY = 2600 * M;
+    var n2 = 2 * N, ARC = BW * 0.06, Sf = flatScale(), AF = N * F / BH;
+    function slotX(k) { return -n2 * F / 2 + k * F; }
+    var T1 = SPIN, T2 = T1 + FLY, T3 = T2 + REST, T4 = T3 + FOLD;
+    /* the pair, as two pictures leaving the ring (cp 0 -> 1): each turns square to you, comes forward and
+       grows to the board's height, cropped to the board's shape; their inner edges close in steadily on
+       the middle (never apart), the outer ones run outward as they grow */
+    var s1 = BW * Sf / CW, wEnd = N * F * CW / BW, LZ = PERSP * (1 - 1 / s1);
+    function cardAt(k, cp) {
+      var side = k ? 1 : -1, w0 = side * STEP / 2, wr = w0 * Math.PI / 180;
+      var z = R + cp * LZ, W = w0 * (1 - cp), wq = W * Math.PI / 180;
+      var wNow = CW + (wEnd - CW) * cp;
+      var sc0 = PERSP / (PERSP - (R * Math.cos(wr) - R)), xs0 = R * Math.sin(wr) * sc0;
+      var inner0 = xs0 - side * CW * sc0 / 2;            /* its inner edge on screen, in the ring */
+      var sc = PERSP / (PERSP - (z - R)), inner = inner0 * (1 - cp);
+      var xs = inner + side * wNow * sc / 2;
+      var dx = (PERSP * z * Math.sin(wq) - xs * (PERSP + R - z * Math.cos(wq))) / (xs * Math.sin(wq) - PERSP * Math.cos(wq));
+      return { tilt: -9 * (1 - cp), W: W, z: z, dx: dx, wNow: wNow };
+    }
     run(function (t) {
       if (t < T1) { ang = start + (end - start) * easeOut(t / SPIN); placeRing(ang, 0); return; }
       ang = end;
-      if (t < T2) { placeRing(ang, easeIO((t - T1) / LIFT)); return; }
-      var pos = [], j;
-      if (!stage.classList.contains('folded')) {
-        /* the two pictures become the two halves of the board, strip for strip, in the same frame */
-        for (j = 0; j < n2; j++) { pos.push({ x: slotX(halfSlot(j), 0), z: 0 }); mixTo(j, 0); }
-        layFlat(pos, Sf); pos = [];
-        stage.classList.remove('spinning'); stage.classList.add('folded');
-      }
-      /* 1. the cuts open: each picture comes apart into its strips */
-      if (t < T3) {
-        var g = GAP * easeIO((t - T2) / CUT);
-        for (j = 0; j < n2; j++) pos.push({ x: slotX(halfSlot(j), g), z: 0 });
-        layFlat(pos, Sf); return;
-      }
-      /* 2. the strips are shuffled together, each in its own time: those of the first picture lift a
-         little toward you, those of the second drop back, so they pass one another, and land in turn --
-         a strip of the first, a strip of the second -- closing up into one flat board */
-      if (t < T4) {
-        var q = (t - T3) / SHUF;
+      var j;
+      /* 1. the two pictures fly out of the ring and, on the way, come apart into their strips: each
+         strip leaves its picture in its turn (those by the seam first) and flies on to its own place in
+         the board -- a strip of the first picture, a strip of the second -- the first's lifting a little
+         toward you, the second's dropping back, so they pass; they land as one flat board */
+      if (t < T2) {
+        var kf = (t - T1) / FLY, cp = easeIO(kf);
+        placeRing(ang, cp);   /* the rest of the ring fades away */
+        if (!stage.classList.contains('folded')) { stage.classList.remove('spinning'); stage.classList.add('folded'); board.style.transform = 'none'; }
+        var C = [cardAt(0, cp), cardAt(1, cp)];
         for (j = 0; j < n2; j++) {
-          var k0 = halfSlot(j), dist = Math.abs(k0 + 0.5 - N) / N;   /* the strips by the seam set off first */
-          var p = easeIO(clamp((q - dist * 0.28) / 0.72, 0, 1));
-          var gap = GAP * (1 - easeIO(clamp((q - 0.55) / 0.45, 0, 1)));
-          var x0 = slotX(k0, GAP), x1 = slotX(j, gap);
-          pos.push({ x: x0 + (x1 - x0) * p, z: (j % 2 ? -1 : 1) * ARC * Math.sin(Math.PI * p) });
+          var k = j % 2, i = j >> 1, c = C[k];
+          var hs = k ? N + i : i, dist = Math.abs(hs + 0.5 - N) / N;
+          var q = easeIO(clamp((kf - 0.12 - 0.38 * dist) / 0.5, 0, 1));
+          var xa = c.dx - c.wNow / 2 + i * c.wNow / N, xf = slotX(j) * Sf;
+          var sxa = (c.wNow / N) / F, sya = 0.75 * CW / BH;
+          var tl = c.tilt * (1 - q), W = c.W * (1 - q), z = c.z + (R - c.z) * q + (k ? -1 : 1) * ARC * Math.sin(Math.PI * q);
+          var x = xa + (xf - xa) * q, sx = sxa + (Sf - sxa) * q, sy = sya + (Sf - sya) * q;
+          faces[j].style.transform = 'translateZ(' + (-R) + 'px) rotateX(' + tl + 'deg) rotateY(' + W + 'deg) translateZ(' + z + 'px) translateX(' + x + 'px) scale(' + sx + ',' + sy + ')';
+          faces[j].style.setProperty('--dk', '0');
+          paintWin(j, (c.wNow / (0.75 * CW)) + (AF - c.wNow / (0.75 * CW)) * q);
         }
+        return;
+      }
+      var pos = [];
+      /* 2. the flat board, a moment */
+      if (t < T3) {
+        for (j = 0; j < n2; j++) { pos.push({ x: slotX(j), z: 0 }); mixTo(j, 0); }
         layFlat(pos, Sf); return;
       }
-      /* the flat board, a moment */
-      if (t < T5) { for (j = 0; j < n2; j++) pos.push({ x: slotX(j, 0), z: 0 }); layFlat(pos, Sf); return; }
       /* 3. it is folded crease by crease, from the left: each strip turns in its turn, the folded part
          drawing the flat part along, and as each one turns its picture settles into its share for the
          turned board */
-      if (t < T6) {
-        var q2 = (t - T5) / FOLD, ONE = 0.22, angs = [];
+      if (t < T4) {
+        var q2 = (t - T3) / FOLD, ONE = 0.22, angs = [];
         for (j = 0; j < n2; j++) {
           var pj = easeIO(clamp((q2 - j * (1 - ONE) / (n2 - 1)) / ONE, 0, 1));
           angs.push(THETA * pj); mixTo(j, pj);
@@ -285,7 +305,7 @@
       }
       stage.classList.add('named');
       /* then it turns once to each side, so you see what it does, and hands over to the pointer */
-      var s = SWAY ? clamp((t - T6) / SWAY, 0, 1) : 1;
+      var s = SWAY ? clamp((t - T4) / SWAY, 0, 1) : 1;
       if (!user && s < 1) { phi = 38 * Math.sin(2 * Math.PI * s) * (1 - s * 0.15); fold(THETA, phi); return; }
       if (!user) { phi = 0; fold(THETA, 0); }
       mode = 'live'; target = phi; return false;
