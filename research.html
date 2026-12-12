@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261212y">
+<link rel="stylesheet" href="style.css?v=20261212z">
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png?v=5" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
@@ -346,6 +346,19 @@ f(); window.addEventListener('resize',f);})();
       if (usesRow1) {   /* the next row's ledge too, so those covers stand on something */
         var ln = document.createElement('span'); ln.className = 'pline'; ln.style.top = line1 + 'px'; peek.appendChild(ln);
       }
+      /* the next row shows whole and fades out smoothly over its own height, down to its ledge -- not
+         cut off at the note's foot; it stays inside its section (above the next section's line) */
+      var mask = '';
+      if (usesRow1) {
+        var sec = shelf.closest('section'), peekTop = sR.top - shelf.offsetTop + top;   /* the glimpse's top on screen */
+        var nx = sec && (sec.nextElementSibling || document.querySelector('.pre-foot'));   /* the next section: its line stays clear */
+        var secEnd = nx ? nx.getBoundingClientRect().top - peekTop - 8 : H;
+        var rowTop1 = line1 - coverH;
+        var H0 = H; H = Math.max(H, Math.min(line1 + 8, secEnd));
+        [].forEach.call(peek.querySelectorAll('img'), function (im) { im.style.bottom = (parseFloat(im.style.bottom) + H - H0) + 'px'; });   /* placed from the bottom: keep them where they were */
+        mask = 'linear-gradient(rgba(0,0,0,.8) ' + Math.round(rowTop1) + 'px, transparent ' + Math.round(H) + 'px)';
+      }
+      peek.style.webkitMaskImage = peek.style.maskImage = mask;
       peek.style.left = shelf.offsetLeft + 'px'; peek.style.width = shelf.offsetWidth + 'px';
       peek.style.top = top + 'px'; peek.style.height = H + 'px';
       peek.style.display = '';
@@ -679,6 +692,6 @@ f(); window.addEventListener('resize',f);})();
   drawBoards();
 })();
 </script>
-<script src="site.js?v=20261212f"></script>
+<script src="site.js?v=20261212g"></script>
 </body>
 </html>

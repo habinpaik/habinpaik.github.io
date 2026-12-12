@@ -76,6 +76,7 @@
   --serif-ko: "Noto Serif KR", Georgia, serif;
   --sans:  "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
+  --bw: 1.5px;   /* every line, border and divider: one weight (the links' underline stays 2px) */
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.875rem; --s4: 1.25rem;
   --s5: 1.75rem; --s6: 2.5rem; --s7: 3.5rem;
 
@@ -141,7 +142,7 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
 .site-head {
   position: sticky; top: 0; z-index: 50;
   background: var(--paper);
-  border-bottom: 1px solid transparent;   /* at the very top of a page: no line under the bar */
+  border-bottom: var(--bw) solid transparent;   /* at the very top of a page: no line under the bar */
   transition: background .25s ease, border-color .25s ease;
 }
    /* the page has moved: the line shows */
@@ -326,10 +327,10 @@ p.dek {
      shade, then 50px from the shade's end to the next line's capitals, as under a section title
      (0.3em of a body line sits above its capitals) */
   position: relative;
-  padding-bottom: var(--sec-gap); border-bottom: 1px solid var(--line);
+  padding-bottom: var(--sec-gap); border-bottom: var(--bw) solid var(--line);
 }
 p.dek, main > p.dek:first-child { margin: 0 0 calc(var(--s2) + var(--sec-below) - 0.265 * var(--t-body)); }
-p.dek::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1px);   /* under the line, not over it */ height: var(--s2); background: var(--shade-light); pointer-events: none; }
+p.dek::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + var(--bw));   /* under the line, not over it */ height: var(--s2); background: var(--shade-light); pointer-events: none; }
 
 h2.section-title {
   font-family: var(--sans);
@@ -340,7 +341,7 @@ h2.section-title {
      Text above -> line = 25px (--sec-gap); from the shade's end (--s2) down to the title's capitals is
      twice that, 50px; 0.37em is the space above the capitals in the title's line */
   padding-top: calc(var(--s2) + var(--sec-below) - 0.37em);
-  border-top: 1px solid var(--line);
+  border-top: var(--bw) solid var(--line);
   background: var(--shade-light) no-repeat;
 }
 section { margin-top: var(--sec-gap); }
@@ -437,13 +438,13 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
   /* the floor, as the site draws any top edge: a hairline and the light shade under it, on the page */
   height: 8px; border-radius: 0;
   background: var(--shade-light);
-  border-top: 1px solid var(--line);
+  border-top: var(--bw) solid var(--line);
 }
 /* 더미: 아래부터 위로 쌓임 */
 .pile { display: flex; flex-direction: column-reverse; align-items: center; flex: 0 0 auto; padding-inline: 8px; }   /* centred, so every book bears the ones above it; 8px room for the jitter */
 .pile > .spine:last-child, .pile > .pair:last-child { margin-top: 0; }
 /* two books side by side in one layer of a pile */
-.pair { display: flex; gap: 6px; position: relative; margin-top: -1px; }
+.pair { display: flex; gap: 6px; position: relative; margin-top: calc(-1 * var(--bw)); }
 .pair > .spine { margin-top: 0; }   /* 맨 위 책은 올리지 않음 → 위쪽 경계에 안 잘림 */
 /* 눕힌 책: 옆면(책등)이 보이는 띠. 채움 없이 테두리와 글자만 */
 .spine {
@@ -451,9 +452,9 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
   display: flex; align-items: center; box-sizing: border-box;
   position: relative; z-index: 1;
   background: var(--paper);           /* every spine the page's own colour ... */
-  border: 1px solid var(--cat);       /* ... the subject only in its outline */
+  border: var(--bw) solid var(--cat);       /* ... the subject only in its outline */
   border-radius: 0;
-  margin-top: -1px;               /* 위아래 책 테두리가 한 줄로 겹침 (두 겹으로 두꺼워지지 않게) */
+  margin-top: calc(-1 * var(--bw));               /* 위아래 책 테두리가 한 줄로 겹침 (두 겹으로 두꺼워지지 않게) */
   padding: 0 6px;   /* letters 6px from the side lines, as in the book tip */
   transition: transform 0s ease;
 }
@@ -480,7 +481,7 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
 .spine-nav { display: flex; justify-content: center; gap: var(--s2); margin-top: var(--s4); }
 .spine-nav button, .rail-btn {
   display: flex; align-items: center; justify-content: center;
-  padding: var(--s2) var(--s4); border: 1px solid var(--line); border-radius: 0;
+  padding: var(--s2) var(--s4); border: var(--bw) solid var(--line); border-radius: 0;
   color: var(--ink); cursor: pointer; line-height: 1;
   background: linear-gradient(var(--crimson), var(--crimson)) no-repeat 0 100% / 100% 0;
   transition: background-size 0s ease, color 0s ease, border-color 0s ease;
@@ -529,7 +530,7 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
 .shelf-boards .board { z-index: 0; }
 /* the ledge's front lip, at the covers' feet: the light shade falls from there, drawn over the covers'
    bottom edges (so where the two edges meet, the shade wins); the titles sit above it */
-.shelf-boards .board::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--s2); border-top: 1px solid var(--line); background: var(--shade-light) no-repeat; background-origin: padding-box; z-index: 2; }
+.shelf-boards .board::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--s2); border-top: var(--bw) solid var(--line); background: var(--shade-light) no-repeat; background-origin: padding-box; z-index: 2; }
 .shelf-boards .board {
   position: absolute; left: -20px; right: -20px;
   /* no band of its own: just the floor at the covers' feet (::after), as under the desk */
@@ -549,7 +550,7 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
 .book[data-subject="General Sci"] { --cat: var(--c-gensci); }
 .book .face { flex: 0 0 auto; align-self: flex-start; position: relative; display: block; }
 
-.book img { width: 100%; height: auto; display: block; outline: 1px solid var(--cat, var(--line)); outline-offset: -1px; }   /* the subject in a hairline round the cover, as on the spines */
+.book img { width: 100%; height: auto; display: block; outline: var(--bw) solid var(--cat, var(--line)); outline-offset: calc(-1 * var(--bw)); }   /* the subject in a hairline round the cover, as on the spines */
 .book .t { position: relative; z-index: 3; display: block; margin-top: var(--s2); color: var(--stone); font-size: var(--t-small); line-height: 1.6; font-family: var(--sans); }
 
 /* books past the first row start hidden; revealed downward by 더보기 */
@@ -559,7 +560,7 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
 .shelf-more button {
   font-family: var(--sans); font-size: var(--t-small); font-weight: 600;
   color: var(--ink); background: transparent;
-  border: 1px solid var(--line); border-radius: 0;
+  border: var(--bw) solid var(--line); border-radius: 0;
   padding: var(--s2) var(--s4); cursor: pointer; transition: background 0s ease;
 }
 /* hover: crimson rises from the bottom and fills the button, the words turning white -- as on links */
@@ -730,7 +731,7 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
 .feat-photo { z-index: 3; }
 .tuck-story, .print-tab {
   position: relative; display: block; box-sizing: border-box; margin: calc(-1 * var(--s2)) auto 0;
-  border: 1px solid var(--line); background-color: var(--paper);
+  border: var(--bw) solid var(--line); background-color: var(--paper);
   background-image: var(--shade-light) !important;
   background-repeat: no-repeat; background-position: 0 calc(var(--s2) - 1px);
   background-origin: padding-box;
@@ -758,9 +759,9 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
 
 .side-head.sm { font-size: var(--t-body); }   /* a smaller side story: the box headlines' size */
 .en .date, .en .dash, .feat .en .date + .dash { font-size: inherit; color: inherit; }   /* date leads the English head */
-.side-head { grid-column: 1 / 3; grid-row: 1; position: relative; z-index: 1; padding: calc(var(--inset) + 0.13em) var(--inset) var(--inset); text-box-trim: trim-both; text-box-edge: cap alphabetic; background: var(--paper); border: 1px solid var(--line); color: var(--ink); text-decoration: none; background-image: var(--shade-light); background-repeat: no-repeat; background-origin: padding-box; }
+.side-head { grid-column: 1 / 3; grid-row: 1; position: relative; z-index: 1; padding: calc(var(--inset) + 0.13em) var(--inset) var(--inset); text-box-trim: trim-both; text-box-edge: cap alphabetic; background: var(--paper); border: var(--bw) solid var(--line); color: var(--ink); text-decoration: none; background-image: var(--shade-light); background-repeat: no-repeat; background-origin: padding-box; }
 .side-head .en { color: var(--stone); transition: color 0s ease; }
-.side-photo { grid-column: 2 / 4; grid-row: 1; display: block; overflow: hidden; background: var(--line); border: 1px solid var(--line); }   /* same hairline as the box: a pale photo or chart still has an edge */
+.side-photo { grid-column: 2 / 4; grid-row: 1; display: block; overflow: hidden; background: var(--line); border: var(--bw) solid var(--line); }   /* same hairline as the box: a pale photo or chart still has an edge */
 .side-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: grayscale(1); }
 
 @media (max-width: 34rem) {
@@ -798,7 +799,7 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
 .site-foot {
   margin-top: 0;
   background: var(--paper); color: var(--stone);   /* no ground of its own: set apart by the line and shade alone; every word grey */
-  border-top: 1px solid var(--line);             /* a line to set it apart from the page above */
+  border-top: var(--bw) solid var(--line);             /* a line to set it apart from the page above */
   background-image: var(--shade-light); background-repeat: no-repeat;   /* and the light shade just under it, as every other edge below a page's top */
 }
 /* Footer spacing uses exactly two sizes, measured on what you see (letters and the pill's edge):
@@ -921,7 +922,7 @@ main.shelf-end { padding-bottom: 0; }
   font-family: var(--sans); font-size: var(--t-small); line-height: 1.6;
   padding: 2px 12px; border-radius: 0; cursor: pointer;
   background: var(--paper); color: var(--cat, var(--stone));
-  border: 1px solid color-mix(in srgb, var(--cat, var(--stone)) 45%, transparent);
+  border: var(--bw) solid color-mix(in srgb, var(--cat, var(--stone)) 45%, transparent);
   transition: background 0s ease, color 0s ease, border-color 0s ease;
 }
 /* (tags: hovering deepens the shade inside the top, the border stays as it is -- see the end) */
@@ -957,7 +958,7 @@ main.shelf-end { padding-bottom: 0; }
   display: flex; flex-direction: column;
   scroll-snap-align: start;
   color: var(--ink); text-decoration: none;
-  background: var(--paper); border: 1px solid var(--line);   /* a box as the others: hairline, the page inside */
+  background: var(--paper); border: var(--bw) solid var(--line);   /* a box as the others: hairline, the page inside */
 }
 .card-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--line); }
 .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
@@ -1043,10 +1044,10 @@ main.shelf-end { padding-bottom: 0; }
 .estack { float: left; width: 46%; margin: 0 var(--s5) var(--s3) 0; }
 .ebox {
   position: relative; width: calc(100% - 2 * var(--inset)); padding: calc(var(--inset) + 0.1 * var(--t-small)) var(--inset) calc(var(--inset) + 0.1 * var(--t-body)); text-box-trim: trim-both; text-box-edge: cap alphabetic;   /* first line the race (small sans), last the headline -- to the foot of its Hangul, which sits a little under the baseline */
-  border: 1px solid var(--line); background-color: var(--paper);
+  border: var(--bw) solid var(--line); background-color: var(--paper);
   background-image: var(--shade-light); background-repeat: no-repeat; background-origin: padding-box;
   /* an empty box of the same size just behind, a few pixels down and to the right -- a small stack */
-  box-shadow: 5px 5px 0 -1px var(--paper), 5px 5px 0 0 var(--line);
+  box-shadow: 5px 5px 0 calc(-1 * var(--bw)) var(--paper), 5px 5px 0 0 var(--line);
 }
 .ebox + .ebox { margin-top: calc(-1 * var(--s2)); }   /* overlaps the box above -- by 8px, so the "Pledge analysis" line above stays clear */
 .ebox:nth-child(2) { margin-left: var(--s4); z-index: 1; }
@@ -1122,7 +1123,7 @@ main.shelf-end { padding-bottom: 0; }
 .shelf-panel .shelf-more button, .shelf-more button {
   font-family: var(--sans); font-size: var(--t-small); font-weight: 400; color: var(--stone);
   padding: var(--inset); text-box-trim: trim-both; text-box-edge: cap alphabetic; line-height: 1.5;
-  border: 1px solid var(--line); background: var(--paper) var(--shade-light) no-repeat;
+  border: var(--bw) solid var(--line); background: var(--paper) var(--shade-light) no-repeat;
   background-image: var(--shade-light); background-size: auto; background-origin: padding-box;
 }
 
@@ -1147,7 +1148,7 @@ main.shelf-end { padding-bottom: 0; }
 .spine-nav button:active::before, .shelf-more button:active::before, .rail-btn:active::before { opacity: 1; transition-duration: 0s; }
 
 /* "Pledge analysis" strips: the light shade under their top line, as every top edge */
-.ebox.split .go { display: block; margin: 0; border-top: 1px solid var(--line); padding: var(--inset); text-box-trim: trim-both; text-box-edge: cap alphabetic; position: relative; }
+.ebox.split .go { display: block; margin: 0; border-top: var(--bw) solid var(--line); padding: var(--inset); text-box-trim: trim-both; text-box-edge: cap alphabetic; position: relative; }
 .ebox.split .go::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--s2); background: var(--shade-light); pointer-events: none; }
 
 /* Magnet (front page): between the photo and the page there is no resting place -- the browser's own
@@ -1212,7 +1213,7 @@ main.shelf-end { padding-bottom: 0; }
 }
 .shelf-peek.in { opacity: .5; }
 .shelf-peek img { position: absolute; display: block; height: auto; }
-.shelf-peek .pline { position: absolute; left: 0; right: 0; height: var(--s2); border-top: 1px solid var(--line); background: var(--shade-light) no-repeat; }
+.shelf-peek .pline { position: absolute; left: 0; right: 0; height: var(--s2); border-top: var(--bw) solid var(--line); background: var(--shade-light) no-repeat; }
 .shelf-wrap { isolation: isolate; }
 .shelf-wrap > .shelf { z-index: 1; }   /* the real shelf, its ledges included, above the glimpse */
 .shelf-more, .shelf-note { position: relative; z-index: 1; }
@@ -1226,9 +1227,9 @@ main.shelf-end { padding-bottom: 0; }
    view. Click or drag on it to move the desk. Hidden where the tags leave no room. */
 .shelf-filter { margin-top: var(--s3); position: relative; }
 .desk-map { position: absolute; right: 0; bottom: 0; width: 7.5rem; height: 1.6rem; cursor: pointer; touch-action: none; }
-.desk-map .floor { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--line); }
+.desk-map .floor { position: absolute; left: 0; right: 0; bottom: 0; border-top: var(--bw) solid var(--line); }
 .desk-map .mp { position: absolute; bottom: 1px; background: var(--line); }
-.desk-map .view { position: absolute; top: 0; bottom: 0; border: 1px solid var(--stone); transition: border-color 0s ease; }
+.desk-map .view { position: absolute; top: 0; bottom: 0; border: var(--bw) solid var(--stone); transition: border-color 0s ease; }
 
 .desk-map[hidden] { display: none; }
 /* arrows: the stem weight of Pretendard SemiBold at the button size (0.125em -- 1.8px on desktop), square ends and sharp corners, as the letters */
@@ -1257,7 +1258,7 @@ main.shelf-end { padding-bottom: 0; }
    menu bar, it fades in at the first section and out at the footer. Wide screens only. */
 .outline-rail { position: absolute; bottom: 0; width: max-content; max-width: 12rem; z-index: 1; pointer-events: none; }   /* as wide as its longest item: its right edge on the same line as the time box's below (--s6 off the column) */
 .outline { position: sticky; width: max-content; max-width: 12rem; font-family: var(--sans); font-size: var(--t-small); line-height: 1.4; pointer-events: auto; }
-.outline ol { list-style: none; margin: 0; padding: 0; position: relative; border-left: 1px solid var(--line); }
+.outline ol { list-style: none; margin: 0; padding: 0; position: relative; border-left: var(--bw) solid var(--line); }
 
 .outline a { display: block; padding: 2px 0 2px var(--s3); color: var(--stone); text-decoration: none; background: none; transition: color 0s ease; }
 .outline a:hover, .outline a.cur { color: var(--ink); }
@@ -1384,7 +1385,7 @@ html.night-switch .night-veil { transition: opacity .3s ease !important; }
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; background: var(--shade-strong);
   opacity: 0; pointer-events: none; transition: opacity 0s ease;
 }
-.tuck-story::before, .print-tab::before { top: calc(var(--s2) - 1px); }
+.tuck-story::before, .print-tab::before { top: calc(var(--s2) - var(--bw)); }
 .card-txt { position: relative; }
 @media (hover: hover) {
   .tuck-story:hover::before, .print-tab:hover::before, .side-head:hover::before,
@@ -1435,7 +1436,7 @@ figure.ph.overlay figcaption::before, .overlay-card .cap::before {
 
 /* a small, light upright between the menu's words, in the middle of the gap */
 .nav a + a::before {
-  content: ""; position: absolute; left: var(--sx, calc(var(--nav-gap) / -2 - 0.5px)); top: 50%; width: 1px; height: 0.7em;
+  content: ""; position: absolute; left: var(--sx, calc(var(--nav-gap) / -2 - var(--bw) / 2)); top: 50%; width: var(--bw); height: 0.7em;
   transform: translateY(-62%);   /* --sx (site.js) puts it on whole device pixels, so it is a crisp 1px line like every other */ background: var(--line); pointer-events: none;   /* centred on the capitals, not on the line box */
 }
 
@@ -1611,7 +1612,7 @@ figure.ph.overlay figcaption::before, .overlay-card .cap::before {
    the buttons and the pieces */
 .spine-nav button, .blur-rail .rail-btn { margin-block: 3px 0; }
 /* the arrows in the frames' dark grey (a spent arrow stays faint) */
-.spine-nav button:not(:disabled), .spine-nav button:not(:disabled):hover, .rail-btn:not(:disabled), .rail-btn:not(:disabled):hover { color: color-mix(in srgb, var(--stone) 65%, var(--paper)); }
+.spine-nav button:not(:disabled), .spine-nav button:not(:disabled):hover, .rail-btn:not(:disabled), .rail-btn:not(:disabled):hover { color: var(--stone); }
 
 /* Journalism cover: the board's centre where jcover.js puts it -- the opener and the board centred as one */
 .jc-ring, .jc-board { top: var(--bcy, calc(var(--res, 0px) + (100% - var(--res, 0px)) / 2 - 14px)); }
@@ -1778,8 +1779,8 @@ figure.ph.overlay figcaption::before, .overlay-card .cap::before {
    (there the line is the story box's own bottom edge; under a photo there is none, so it draws one) */
 .tuck-story {
   background-image: linear-gradient(var(--line), var(--line)), var(--shade-light) !important;
-  background-size: 100% 1px, auto; background-repeat: no-repeat;
-  background-position: 0 calc(var(--s2) - 1px), 0 var(--s2);
+  background-size: 100% var(--bw), auto; background-repeat: no-repeat;
+  background-position: 0 calc(var(--s2) - var(--bw)), 0 var(--s2);
 }
 .tuck-story::before { top: var(--s2); }
 
@@ -1856,8 +1857,8 @@ html.selecting a:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, 
 /* the outline: no crimson box -- the section being read is simply black, the others grey */
 .outline a.cur, .outline a.cur:hover { background: none; color: var(--ink); }
 /* the arrows drawn with the box's own line weight: 1px */
-.spine-nav svg, .rail-btn svg { stroke-width: 1px; vector-effect: non-scaling-stroke; }
-.spine-nav svg path, .rail-btn svg path { stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.spine-nav svg, .rail-btn svg { stroke-width: var(--bw); vector-effect: non-scaling-stroke; }
+.spine-nav svg path, .rail-btn svg path { stroke-width: var(--bw); vector-effect: non-scaling-stroke; }
 /* a photo's headline ends on its last baseline, --inset above the photo's foot (as the photo cards) */
 .feat-head { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
 .feat-head .en { text-box-trim: trim-end; text-box-edge: cap alphabetic; }
@@ -1908,7 +1909,7 @@ html.selecting a:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, 
 
 /* the section outline, always afloat on the left: a thin line between its items, one more line after
    the last, and under it the time and the mail (moved in by site.js) in the outline's own letter */
-.outline li + li { margin-top: 0; border-top: 1px solid var(--line); }
+.outline li + li { margin-top: 0; border-top: var(--bw) solid var(--line); }
 
 .outline, .outline-rail { max-width: none; }   /* as wide as its widest line -- the mail address */
 
@@ -1916,9 +1917,9 @@ html.selecting a:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, 
    too; its words start on the menu bar's left edge (the gutter); the last update above its first item,
    in a thin weight; the time and "Always open" lighter than the mail; pointing at a row brings the
    light shade under its top line */
-.outline { position: fixed; left: 0; border-block: 1px solid var(--line); }
+.outline { position: fixed; left: 0; border-block: var(--bw) solid var(--line); }
 .outline .updated {
-  display: block; padding: var(--s2) var(--s2) var(--s2) var(--gutter); border-bottom: 1px solid var(--line);
+  display: block; padding: var(--s2) var(--s2) var(--s2) var(--gutter); border-bottom: var(--bw) solid var(--line);
   font-weight: 400; color: var(--stone); white-space: nowrap;
 }
 
@@ -1957,8 +1958,8 @@ html.night .outline { --stone: color-mix(in srgb, var(--ink) var(--stone-mix), v
 /* lines: short above the last update (from the first letter), long below it; short between the sections;
    long above the time and at the bottom */
 .outline { border-top: 0; }
-.outline .updated { border-top: 1px solid var(--line); border-bottom: 0; }
-.outline ol { border-block: 1px solid var(--line); }
+.outline .updated { border-top: var(--bw) solid var(--line); border-bottom: 0; }
+.outline ol { border-block: var(--bw) solid var(--line); }
 
 /* every hover eases in and out over 0s, and the highlighter is one colour by its ground: on paper the
    lines' grey, on a photo the photos' grey -- Explore More's cells are photos, so theirs is the card news' */
@@ -2076,26 +2077,26 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 .cd-day b { font-weight: 600; }
 .cd-day.sel { color: var(--ink); }
 .cd-day.today { color: var(--crimson); }
-.cd-allday { display: block; box-sizing: border-box; border: 1px solid transparent; padding: 0 4px; max-width: calc(100% - 4px); height: calc(1.4em + 2px); line-height: 1.4; font-size: 0.75rem; color: var(--ink); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cd-allday { display: block; box-sizing: border-box; border: var(--bw) solid transparent; padding: 0 4px; max-width: calc(100% - 4px); height: calc(1.4em + 2 * var(--bw)); line-height: 1.4; font-size: 0.75rem; color: var(--ink); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .cd-allday:not(:empty) { border-color: var(--ink); cursor: default; }
 .cd-body { padding-top: 0.5em; }
 .cd-hours { position: relative; height: calc(var(--cal-row) * 16); }
 .cd-hours span { position: absolute; right: 6px; transform: translateY(-50%); line-height: 1; font-size: 0.75rem; color: var(--stone); white-space: nowrap; }
-.cd-col { position: relative; border-left: 1px solid var(--line); }
-.cd-col:last-child { border-right: 1px solid var(--line); }
-.cd-slot { display: block; width: 100%; height: var(--cal-row); margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; cursor: pointer; transition: background-color 0s ease; }
-.cd-slot:last-of-type { box-shadow: inset 0 -1px 0 var(--line); }
+.cd-col { position: relative; border-left: var(--bw) solid var(--line); }
+.cd-col:last-child { border-right: var(--bw) solid var(--line); }
+.cd-slot { display: block; width: 100%; height: var(--cal-row); margin: 0; padding: 0; border: 0; border-top: var(--bw) solid var(--line); background: none; cursor: pointer; transition: background-color 0s ease; }
+.cd-slot:last-of-type { box-shadow: inset 0 calc(-1 * var(--bw)) 0 var(--line); }
 .cd-slot.noon { border-top-color: var(--ink); }
 .cd-slot.past { cursor: default; background: color-mix(in srgb, var(--line) 35%, transparent); }
 @media (hover: hover) { .cd-slot:not(.past):hover { background: color-mix(in srgb, var(--crimson) 12%, transparent); } }
 .cd-slot.picked { background: color-mix(in srgb, var(--crimson) 22%, transparent); }
 .cd-ev {
   position: absolute; box-sizing: border-box; padding: 2px 4px; overflow: hidden;
-  background: var(--paper); border: 1px solid var(--ink); border-left-width: 3px;
+  background: var(--paper); border: var(--bw) solid var(--ink); border-left-width: 3px;
   font-size: 0.75rem; font-weight: 600; line-height: 1.25; word-break: keep-all; cursor: default;
   transition: opacity 0s ease;
 }
-.cd-now { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--crimson); pointer-events: none; z-index: 9; }
+.cd-now { position: absolute; left: 0; right: 0; height: 0; border-top: var(--bw) solid var(--crimson); pointer-events: none; z-index: 9; }
 
 /* the form: no labels -- each box names itself, all of one size and one letter, as the buttons */
 .meet-form { display: flex; flex-direction: column; gap: var(--s3); font-family: var(--sans); font-size: var(--t-small); }
@@ -2105,7 +2106,7 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 .mf-mode { display: flex; gap: var(--s2); }
 .meet-form input, .meet-form textarea {
   font: 400 var(--t-small)/1.6 var(--sans); color: var(--ink); background: var(--paper);
-  border: 1px solid var(--line); border-radius: 0; padding: 2px var(--s2); width: 100%; box-sizing: border-box; margin: 0;
+  border: var(--bw) solid var(--line); border-radius: 0; padding: 2px var(--s2); width: 100%; box-sizing: border-box; margin: 0;
   transition: border-color 0s ease;
 }
 .meet-form ::placeholder { color: var(--stone); opacity: 1; }
@@ -2197,7 +2198,7 @@ html.frost-on .overlay-card .cap::before, html.frost-on .card-txt::after, html.f
    left edge of the box headlines' first letters. Photos and boxes keep the column's full width */
 main p:not([class]), main .fact, main .contact-note { padding-inline: var(--inset-tight); }
 /* boxes with a border: the border counts in the inset, so their words start on the same line */
-.ebox:not(.split), .ebox.split .eup, .ebox.split .go, .side-head { padding-left: calc(var(--inset) - 1px); padding-right: calc(var(--inset) - 1px); }
+.ebox:not(.split), .ebox.split .eup, .ebox.split .go, .side-head { padding-left: calc(var(--inset) - var(--bw)); padding-right: calc(var(--inset) - var(--bw)); }
 /* the photo with text laid over it: its words on the body's line too */
 figure.ph.overlay figcaption { padding-left: calc(var(--s4) + var(--inset-tight)); padding-right: calc(var(--s4) + var(--inset-tight)); }
 
@@ -2262,7 +2263,7 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 /* Make an Appointment, spaced as Messy Desk's tags: every gap between boxes 6px, across and down; every
    one-line box as tall as a tag (8px from its 1px border to the letters, above and below) */
 .meet-form, .mf-row, .mf-mode, .mf-send { gap: 6px; }
-.meet-form input { height: calc(2 * var(--s2) + 2px + 0.7275 * var(--t-small)); padding: 0 var(--s2); line-height: normal; }
+.meet-form input { height: calc(2 * var(--s2) + 2 * var(--bw) + 0.7275 * var(--t-small)); padding: 0 var(--s2); line-height: normal; }
 .meet-form textarea { padding: var(--s1) var(--s2); }
 /* the time at the present-time line: small, crimson, steady (the line alone blinks), just over the line
    at the column's right; under it while the line is near the top */
@@ -2281,7 +2282,7 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 .foot-btns a.filter-btn:hover { color: var(--ink); text-decoration: none; background-image: none; }
 /* the menu bar: the light shade under it whenever its line shows (the page has moved), as under every line
    on the site; never over the home photo */
-.site-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity 0s ease; }
+.site-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + var(--bw)); height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity 0s ease; }
 .site-head.scrolled::after { opacity: 1; }
 .hero-on .site-head::after { opacity: 0; }
 /* Meet: the months moved by words, one month at a time -- the arrows' grey, the Today button's letter */
@@ -2315,7 +2316,7 @@ figure.ph.wide figcaption { box-sizing: border-box; padding-inline: 0; margin-le
   width: calc(min(46rem, 100vw - var(--sbw, 0px) - var(--shift, 0px)) - 2 * var(--gutter) - 2 * var(--inset-tight)); }
 /* the Print Edition tab, padded as the Pledge analysis strip: 13px + its 1px line to the letters on every side
    (its top 8px still tucked under the box above) */
-.print-tab { padding: calc(var(--s2) + var(--inset) - 1px) calc(var(--inset) - 1px) calc(var(--inset) - 1px); }
+.print-tab { padding: calc(var(--s2) + var(--inset) - var(--bw)) calc(var(--inset) - var(--bw)) calc(var(--inset) - var(--bw)); }
 
 /* ---- phones: the text back on the column's full width (no 10px inset either side), and the photos from
    one edge of the screen to the other ---- */
@@ -2343,7 +2344,7 @@ p:has(+ figure.lead-img) { margin-bottom: var(--s4) !important; }   /* the openi
 .lead:has(figure.lead-img) + main { padding-top: 0; }
 .lead:has(figure.lead-img) + main > .bio-row::before {
   content: ""; display: block; margin: 0 var(--inset-tight);
-  height: calc(var(--s2) + var(--sec-below) - 0.37em); border-top: 1px solid var(--line); background: var(--shade-light) no-repeat;
+  height: calc(var(--s2) + var(--sec-below) - 0.37em); border-top: var(--bw) solid var(--line); background: var(--shade-light) no-repeat;
 }
 /* the window's lower left: See My Schedule & Book over Send Email, 6px apart, and the update right under
    them; where the margin cannot hold them, they close the page under the footer, on the body's line */
@@ -2370,7 +2371,7 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 .wordmark .home-ico { display: none; }
 @media (max-width: 40rem) {
   .wordmark .nm, .wordmark .back-ico { display: none; }
-  .wordmark .home-ico { display: inline-block; width: 20px; height: 20px; vertical-align: -2.6px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; stroke-linejoin: miter; }   /* square corners like every box; the site's 1px line; its middle on the capitals' middle, as the menu's uprights */
+  .wordmark .home-ico { display: inline-block; width: 20px; height: 20px; vertical-align: -2.6px; overflow: visible; fill: none; stroke: currentColor; stroke-width: var(--bw); vector-effect: non-scaling-stroke; stroke-linecap: butt; stroke-linejoin: miter; }   /* square corners like every box; the site's line weight; its middle on the capitals' middle, as the menu's uprights */
   .wordmark { font-size: var(--t-body) !important; }
 }
 
@@ -2404,6 +2405,3 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 p.dek.jc-dek { border-bottom-color: transparent; }
 p.dek.jc-dek::after { display: none; }
 
-/* the outline's lines in the grey of its unchosen items */
-.outline ol { border-top-color: var(--stone); border-bottom-color: var(--stone); }
-.outline li + li { border-top-color: var(--stone); }

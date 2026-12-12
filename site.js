@@ -908,7 +908,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   function snap() {
     var d = window.devicePixelRatio || 1;
     [].forEach.call(document.querySelectorAll('.nav a + a'), function (a) {
-      var p = a.previousElementSibling, r = a.getBoundingClientRect().left, x = (p.getBoundingClientRect().right + r) / 2 - 0.5;
+      var p = a.previousElementSibling, r = a.getBoundingClientRect().left, bw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bw')) || 1, x = (p.getBoundingClientRect().right + r) / 2 - bw / 2;
       a.style.setProperty('--sx', (Math.round(x * d) / d - r) + 'px');
     });
   }
