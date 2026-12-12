@@ -650,21 +650,10 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     var want = on ? ft < vh + 20 : ft <= vh;   /* on once the Portfolio cell is wholly in view; off once its foot has gone below the screen again */
     if (want === on) return;
     on = want;
-    /* the page switches at once underneath a veil of the old ground, which then fades away (.3s) --
-       one opacity fade on the compositor: every word, line and shade appears at the same pace, smooth,
-       and the page keeps scrolling */
-    var veil = document.createElement('div'); veil.className = 'night-veil';
-    veil.style.background = getComputedStyle(document.body).backgroundColor;
-    /* only over the part that turns -- the page above Explore More's bar; below it is night already.
-       It rides with the page (absolute), so its edge stays on the bar while the page scrolls */
-    var bar = document.querySelector('.pre-foot') || document.querySelector('.site-foot');
-    if (bar) veil.style.height = (bar.getBoundingClientRect().top + window.scrollY) + 'px';
-    document.body.appendChild(veil);
+    /* the palette itself fades (.7s, see the css): the page's own little transitions wait it out */
     root.classList.add('night-switch');
     root.classList.toggle('night', on);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { veil.classList.add('go'); }); });
-    clearTimeout(t); t = setTimeout(function () { root.classList.remove('night-switch'); }, 50);
-    setTimeout(function () { veil.remove(); }, 450);
+    clearTimeout(t); t = setTimeout(function () { root.classList.remove('night-switch'); }, 750);
   }
   window.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', check);
@@ -805,6 +794,13 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     var foot = document.querySelector('.site-foot .wrap'); if (foot && corner.parentNode !== foot) foot.appendChild(corner);
   }
   fitUpd(); window.addEventListener('resize', fitUpd);
+  /* over the always-dark Explore More and footer, the corner takes the night palette */
+  function shade() {
+    var dark = document.querySelector('.pre-foot') || document.querySelector('.site-foot'); if (!dark) return;
+    var r = corner.getBoundingClientRect();
+    corner.classList.toggle('on-dark', corner.parentNode === document.body && dark.getBoundingClientRect().top < r.top + r.height / 2);
+  }
+  shade(); window.addEventListener('scroll', shade, { passive: true }); window.addEventListener('resize', shade);
   function base(n) { var z = document.createElement('span'); z.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; n.appendChild(z); var y = z.getBoundingClientRect().top; z.remove(); return y; }
   function align() {   /* on the menu's baseline */
     if (!el.textContent || !el.offsetParent) return;
