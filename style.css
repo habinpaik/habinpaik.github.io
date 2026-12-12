@@ -157,7 +157,7 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
   position: relative;
   font-family: var(--serif); font-size: var(--t-body); font-weight: 400; letter-spacing: -0.01em;
   color: var(--stone); text-decoration: none;
-  transition: opacity .25s ease, visibility .25s, color .15s ease;
+  transition: opacity .25s ease, visibility .25s, color .06s ease;
 }
 .wordmark[aria-current="page"] { color: var(--ink); }
 /* back arrow on Research / Journalism / Portfolio: part of the same name link */
@@ -166,7 +166,7 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
   fill: none; stroke: currentColor; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round;   /* every icon line 2px on screen */
 }
 .nav { --nav-gap: var(--s4); display: flex; gap: var(--nav-gap); font-size: var(--t-body); }
-.nav a { position: relative; color: var(--stone); text-decoration: none; font-weight: 400; font-size: var(--t-body); transition: color .15s ease; }
+.nav a { position: relative; color: var(--stone); text-decoration: none; font-weight: 400; font-size: var(--t-body); transition: color .06s ease; }
 .nav a[aria-current="page"] { color: var(--ink); }
 /* the current page and the hovered item: no bar under the word -- a shade inside the top of the menu
    bar, over the word's width, from the bar's top edge down (--up: word top to that edge, set by site.js).
@@ -274,7 +274,7 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
 }
 /* while the cover is in view: no bar at all, white text straight on the picture.
    Once the page has filled the screen, the bar turns into the usual blurred one. */
-.j-page .site-head { transition: background .15s ease, border-color .15s ease; }
+.j-page .site-head { transition: background .06s ease, border-color .06s ease; }
 
 /* the page: its first --head-h is see-through (the menu bar sits there over the photo) */
 .sheet {
@@ -285,17 +285,17 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
 
 /* once the bar reaches the top and turns blurred, the see-through band behind it
    gets a gradient -- clear at the top, page colour at the bottom -- fading in at the
-   same speed as the menu text turns dark (.15s), so the photo melts into the page */
+   same speed as the menu text turns dark (.06s), so the photo melts into the page */
 .home .sheet::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--head-h, 3rem);
   background: linear-gradient(to bottom, transparent, var(--paper));
   opacity: 0; pointer-events: none;
-  transition: opacity .15s ease;
+  transition: opacity .06s ease;
 }
 .home:not(.hero-on) .sheet::before { opacity: 1; }
 
 /* menu bar on Home: the line shows the moment the bar leaves the photo (no fade) */
-.home .site-head { transition: background .15s ease; }
+.home .site-head { transition: background .06s ease; }
 .hero-on .site-head,
 .hero-on .site-head.scrolled {
   background: transparent;
@@ -456,7 +456,7 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
   border-radius: 0;
   margin-top: -1px;               /* 위아래 책 테두리가 한 줄로 겹침 (두 겹으로 두꺼워지지 않게) */
   padding: 0 6px;   /* letters 6px from the side lines, as in the book tip */
-  transition: transform .15s ease;
+  transition: transform .06s ease;
 }
 .spine:hover { transform: translateX(6px); z-index: 2; }   /* 살짝 빼내는 느낌 */
 .spine .t {
@@ -484,7 +484,7 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
   padding: var(--s2) var(--s4); border: 1px solid var(--line); border-radius: 0;
   color: var(--ink); cursor: pointer; line-height: 1;
   background: linear-gradient(var(--crimson), var(--crimson)) no-repeat 0 100% / 100% 0;
-  transition: background-size .15s ease, color .15s ease, border-color .15s ease;
+  transition: background-size .06s ease, color .06s ease, border-color .06s ease;
 }
 .spine-nav button:hover, .rail-btn:hover { background-size: 100% 100%; color: var(--on-fill); border-color: var(--crimson); }
 .spine-nav button, .rail-btn { font-size: var(--t-small); }
@@ -497,7 +497,7 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
   max-width: 16rem; padding: var(--s2) var(--s3);
   background: var(--crimson); color: var(--on-fill); border-radius: 0;
   font-family: var(--sans); font-size: var(--t-small); line-height: 1.4;
-  opacity: 0; transition: opacity .15s ease;
+  opacity: 0; transition: opacity .06s ease;
 }
 .spine-tip.show { opacity: 1; }
 .spine-tip i { font-style: italic; }   /* one line of reference, one colour and weight; only a Latin-script title in italics */
@@ -561,13 +561,13 @@ main > p.dek:first-child + section { margin-top: 0; }   /* the opener is larger:
   font-family: var(--sans); font-size: var(--t-small); font-weight: 600;
   color: var(--ink); background: transparent;
   border: 1px solid var(--line); border-radius: 0;
-  padding: var(--s2) var(--s4); cursor: pointer; transition: background .15s ease;
+  padding: var(--s2) var(--s4); cursor: pointer; transition: background .06s ease;
 }
 /* hover: crimson rises from the bottom and fills the button, the words turning white -- as on links */
 .shelf-more button {
   background-image: linear-gradient(var(--crimson), var(--crimson)); background-repeat: no-repeat;
   background-position: 0 100%; background-size: 100% 0;
-  transition: background-size .15s ease, color .15s ease, border-color .15s ease;
+  transition: background-size .06s ease, color .06s ease, border-color .06s ease;
 }
 .shelf-more button:hover, .shelf-panel .shelf-more button:hover { background-size: 100% 100%; color: var(--on-fill); border-color: var(--crimson); }
 .shelf-more button[hidden] { display: none; }
@@ -640,7 +640,7 @@ figure.ph.overlay figcaption {
   display: block;
   font-family: var(--serif-ko); font-size: var(--t-body); font-weight: 400;   /* the Portfolio card-title size */
   line-height: 1.3; letter-spacing: -0.02em; word-break: keep-all;
-  transition: color .15s ease;
+  transition: color .06s ease;
 }
 .overlay-card .cap .meta {
   display: block; margin-top: var(--s2); text-box-trim: trim-end; text-box-edge: cap alphabetic;
@@ -699,7 +699,7 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
 
 .feat-head, .side-head {
   font-family: var(--serif-ko); font-size: var(--t-title); font-weight: 600; line-height: 1.3;
-  letter-spacing: -0.0125em; word-break: keep-all; transition: color .15s ease;
+  letter-spacing: -0.0125em; word-break: keep-all; transition: color .06s ease;
 }
 .feat-head .en, .side-head .en {   /* small English title under the Korean one, in the sans */
   display: block; margin-top: var(--s2);
@@ -736,7 +736,7 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
   background-repeat: no-repeat; background-position: 0 calc(var(--s2) - 1px);
   background-origin: padding-box;
   text-decoration: none; text-align: center;
-  transition: background-size .15s ease, border-color .15s ease;
+  transition: background-size .06s ease, border-color .06s ease;
 }
 .tuck-story { z-index: 2; width: 75%; padding: calc(var(--s2) + var(--inset) + 0.15 * var(--t-body)) var(--inset) var(--inset); text-box-trim: trim-both; text-box-edge: cap alphabetic; }   /* --s2 of it hides behind the photo */
 .print-tab {
@@ -746,11 +746,11 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
 .tuck-story + .print-tab { width: 45%; }   /* under the companion story: narrower again */
 .tuck-head {
   display: block; font-family: var(--serif-ko); font-size: var(--t-body); font-weight: 600; line-height: 1.3;
-  letter-spacing: -0.0125em; word-break: keep-all; text-wrap: balance; color: var(--ink); transition: color .15s ease;
+  letter-spacing: -0.0125em; word-break: keep-all; text-wrap: balance; color: var(--ink); transition: color .06s ease;
 }
 .tuck-story .en {
   display: block; margin-top: var(--s2); font-family: var(--sans); font-size: var(--t-small); line-height: 1.5;
-  color: var(--stone); transition: color .15s ease;
+  color: var(--stone); transition: color .06s ease;
 }
 @media (max-width: 34rem) { .tuck-story { width: 85%; } .tuck-story + .print-tab { width: 60%; } }
 
@@ -760,7 +760,7 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
 .side-head.sm { font-size: var(--t-body); }   /* a smaller side story: the box headlines' size */
 .en .date, .en .dash, .feat .en .date + .dash { font-size: inherit; color: inherit; }   /* date leads the English head */
 .side-head { grid-column: 1 / 3; grid-row: 1; position: relative; z-index: 1; padding: calc(var(--inset) + 0.13em) var(--inset) var(--inset); text-box-trim: trim-both; text-box-edge: cap alphabetic; background: var(--paper); border: 1px solid var(--line); color: var(--ink); text-decoration: none; background-image: var(--shade-light); background-repeat: no-repeat; background-origin: padding-box; }
-.side-head .en { color: var(--stone); transition: color .15s ease; }
+.side-head .en { color: var(--stone); transition: color .06s ease; }
 .side-photo { grid-column: 2 / 4; grid-row: 1; display: block; overflow: hidden; background: var(--line); border: 1px solid var(--line); }   /* same hairline as the box: a pale photo or chart still has an edge */
 .side-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: grayscale(1); }
 
@@ -789,7 +789,7 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
   color: var(--on-fill); background: var(--crimson);
   padding: 6px; border-radius: 0; text-box-trim: trim-both; text-box-edge: cap alphabetic;
   white-space: nowrap; max-width: 60vw; overflow: hidden; text-overflow: ellipsis;
-  opacity: 0; transition: opacity .15s ease;
+  opacity: 0; transition: opacity .06s ease;
 }
 .link-tip.on { opacity: 1; }
 
@@ -825,10 +825,10 @@ figure.ph.margin-left, figure.ph.margin-right { width: 12rem; margin: var(--s4) 
 @media (max-width: 40rem) { .clocks .aclock .lab { font-size: 0.75rem; } }   /* phones: names a size down, to leave the dial room */
 .aclock svg { display: block; position: relative; width: 100%; height: 100%; overflow: visible; }
 /* hover: the face fills with crimson in step with the seconds (drawn by site.js); it fades in and out */
-.aclock-fill { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .15s ease; }
+.aclock-fill { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .06s ease; }
 .aclock.live .aclock-fill { opacity: 1; }
-.aclock .face, .aclock .tick, .aclock .pin { transition: stroke .15s ease, fill .15s ease; }
-.aclock .hand { transition: stroke .15s ease; }
+.aclock .face, .aclock .tick, .aclock .pin { transition: stroke .06s ease, fill .06s ease; }
+.aclock .hand { transition: stroke .06s ease; }
 /* while the face is part pale, part crimson, the hands go dark so they read on both */
 @media (hover: hover) {   /* not on touch screens, where a tap would leave the hands dark */
   .aclock:hover .hand.city { stroke: var(--ink); }
@@ -923,7 +923,7 @@ main.shelf-end { padding-bottom: 0; }
   padding: 2px 12px; border-radius: 0; cursor: pointer;
   background: var(--paper); color: var(--cat, var(--stone));
   border: 1px solid color-mix(in srgb, var(--cat, var(--stone)) 45%, transparent);
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
+  transition: background .06s ease, color .06s ease, border-color .06s ease;
 }
 /* (tags: hovering deepens the shade inside the top, the border stays as it is -- see the end) */
 .filter-btn[aria-pressed="true"] { background: var(--cat, var(--ink)); color: var(--on-fill); border-color: var(--cat, var(--ink)); }
@@ -1027,7 +1027,7 @@ main.shelf-end { padding-bottom: 0; }
 .blur-card .cap .title {   /* body size, in the serif (myeongjo) at the headline weight */
   display: block;
   font-family: var(--serif-ko); font-size: var(--t-body); font-weight: 600; line-height: 1.3;
-  letter-spacing: -0.0125em; word-break: keep-all; transition: color .15s ease;
+  letter-spacing: -0.0125em; word-break: keep-all; transition: color .06s ease;
 }
 /* the English headline under the Korean one: room for up to three lines */
 .blur-card .cap .en {
@@ -1052,10 +1052,10 @@ main.shelf-end { padding-bottom: 0; }
 .ebox + .ebox { margin-top: calc(-1 * var(--s2)); }   /* overlaps the box above -- by 8px, so the "Pledge analysis" line above stays clear */
 .ebox:nth-child(2) { margin-left: var(--s4); z-index: 1; }
 .ebox:nth-child(3) { margin-left: calc(2 * var(--s4)); z-index: 2; }
-.ebox .ekick { display: block; margin-bottom: var(--s1); font-family: var(--sans); font-size: var(--t-small); color: var(--crimson); transition: color .15s ease; }   /* which race, small, above the headline */
+.ebox .ekick { display: block; margin-bottom: var(--s1); font-family: var(--sans); font-size: var(--t-small); color: var(--crimson); transition: color .06s ease; }   /* which race, small, above the headline */
 .ebox h3 { margin: 0; font-family: var(--serif-ko); font-size: var(--t-body); font-weight: 600; line-height: 1.3; letter-spacing: -0.0125em; word-break: keep-all; }
-.ebox h3 a { color: var(--ink); transition: color .15s ease; }
-.ebox .go { display: inline-block; margin-top: var(--s1); font-family: var(--sans); font-size: var(--t-small); color: var(--stone); transition: color .15s ease; }
+.ebox h3 a { color: var(--ink); transition: color .06s ease; }
+.ebox .go { display: inline-block; margin-top: var(--s1); font-family: var(--sans); font-size: var(--t-small); color: var(--stone); transition: color .06s ease; }
 .ebox h3 a, .ebox .go { background-image: none !important; padding: 0; margin-inline: 0; }   /* the box does the hover */
 /* A box with a pledge analysis is split by a hairline: the top (race + headline) opens the interview,
    the strip below opens the analysis */
@@ -1079,7 +1079,7 @@ main.shelf-end { padding-bottom: 0; }
 
 .epair .ebox + .ebox { margin: var(--s5) 0 0 calc(-1 * var(--s4)); z-index: 1; }
 .epair.big .ebox h3 { font-size: var(--t-title); }   /* at the side-story headline size */
-.ebox .en { display: block; margin-top: var(--s2); font-family: var(--sans); font-size: var(--t-small); line-height: 1.5; color: var(--stone); transition: color .15s ease; }   /* English title, as under the side headlines */
+.ebox .en { display: block; margin-top: var(--s2); font-family: var(--sans); font-size: var(--t-small); line-height: 1.5; color: var(--stone); transition: color .06s ease; }   /* English title, as under the side headlines */
 @media (max-width: 34rem) {   /* still side by side on phones, with tighter padding and overlap */
   .epair .ebox + .ebox { margin: var(--s4) 0 0 calc(-1 * var(--s3)); }
 }
@@ -1102,7 +1102,7 @@ main.shelf-end { padding-bottom: 0; }
   /* the fill is a band 1.22em tall from the bottom of each line's box -- never the full font box, which
      in the Korean serif runs taller than the line and so reached up over the line above */
   background: linear-gradient(to top, var(--crimson) 1.22em, transparent 1.22em) no-repeat 0 100% / 100% 0;
-  transition: background-size .15s ease, color .15s ease;
+  transition: background-size .06s ease, color .06s ease;
 }
 /* every story box and photo story already answers a hover -- its shade deepens or its photo enlarges --
    so the headline itself stays as it is: no crimson fill there (it is kept for plain text links) */
@@ -1143,7 +1143,7 @@ main.shelf-end { padding-bottom: 0; }
 
 .spine-nav button::before, .shelf-more button::before, .rail-btn::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; background: var(--shade-strong);
-  opacity: 0; pointer-events: none; transition: opacity .15s ease;
+  opacity: 0; pointer-events: none; transition: opacity .06s ease;
 }
 .spine-nav button:active::before, .shelf-more button:active::before, .rail-btn:active::before { opacity: 1; transition-duration: .06s; }
 
@@ -1165,14 +1165,14 @@ main.shelf-end { padding-bottom: 0; }
 @media (hover: hover) {
   .spine-nav button:not(:disabled):hover::before, .shelf-more button:hover::before, .rail-btn:not(:disabled):hover::before { opacity: 1; }
 }
-.spine-nav button, .shelf-more button, .rail-btn { transition: color .15s ease; }
+.spine-nav button, .shelf-more button, .rail-btn { transition: color .06s ease; }
 .spine-nav button:not(:disabled):active, .shelf-panel .shelf-more button:active, .shelf-more button:active, .rail-btn:not(:disabled):active { color: var(--ink); transition-duration: .06s; }
 
 /* "A prime more" pressed: it swells downward into a crimson block with a big "+n" (white), the shelf
    opens beneath the covers carrying it down, the new books fade in; then it settles back */
 .shelf-more button .big { display: none; }
 .shelf-more button { white-space: nowrap; box-sizing: border-box; }
-.shelf-more button { transition: color .15s ease, height .38s cubic-bezier(.3,0,.2,1), background-color .25s ease, border-color .25s ease; overflow: hidden; vertical-align: top; }
+.shelf-more button { transition: color .06s ease, height .38s cubic-bezier(.3,0,.2,1), background-color .25s ease, border-color .25s ease; overflow: hidden; vertical-align: top; }
 .shelf-panel .shelf-more button.burst, .shelf-more button.burst { background: var(--crimson); border-color: var(--crimson); color: var(--on-fill); }
 .shelf-more button.burst::before { opacity: 0 !important; }
 .shelf-more button.burst .kh { display: none; }
@@ -1229,7 +1229,7 @@ main.shelf-end { padding-bottom: 0; }
 .desk-map { position: absolute; right: 0; bottom: 0; width: 7.5rem; height: 1.6rem; cursor: pointer; touch-action: none; }
 .desk-map .floor { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--line); }
 .desk-map .mp { position: absolute; bottom: 1px; background: var(--line); }
-.desk-map .view { position: absolute; top: 0; bottom: 0; border: 1px solid var(--stone); transition: border-color .15s ease; }
+.desk-map .view { position: absolute; top: 0; bottom: 0; border: 1px solid var(--stone); transition: border-color .06s ease; }
 
 .desk-map[hidden] { display: none; }
 /* arrows: the stem weight of Pretendard SemiBold at the button size (0.125em -- 1.8px on desktop), square ends and sharp corners, as the letters */
@@ -1245,11 +1245,11 @@ main.shelf-end { padding-bottom: 0; }
 }
 
 /* subject tags: hovering only deepens the shade inside the top (to the strong one); the border never changes */
-.filter-btn::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; background: var(--shade-strong); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.filter-btn::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; background: var(--shade-strong); opacity: 0; pointer-events: none; transition: opacity .06s ease; }
 @media (hover: hover) { .filter-btn:hover::before { opacity: 1; } }
 
 /* arrows pressed: like the other buttons when on -- a dark ground and a white arrow for a moment, then back */
-.spine-nav button { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
+.spine-nav button { transition: color .06s ease, background-color .06s ease, border-color .06s ease; }
 .spine-nav button:not(:disabled):active, .rail-btn:not(:disabled):active { background-color: var(--ink); border-color: var(--ink); color: var(--on-fill); transition-duration: .06s; }
 .spine-nav button:not(:disabled):active::before, .rail-btn:not(:disabled):active::before { opacity: 0; }
 
@@ -1260,7 +1260,7 @@ main.shelf-end { padding-bottom: 0; }
 .outline { position: sticky; width: max-content; max-width: 12rem; font-family: var(--sans); font-size: var(--t-small); line-height: 1.4; pointer-events: auto; }
 .outline ol { list-style: none; margin: 0; padding: 0; position: relative; border-left: 1px solid var(--line); }
 
-.outline a { display: block; padding: 2px 0 2px var(--s3); color: var(--stone); text-decoration: none; background: none; transition: color .15s ease; }
+.outline a { display: block; padding: 2px 0 2px var(--s3); color: var(--stone); text-decoration: none; background: none; transition: color .06s ease; }
 .outline a:hover, .outline a.cur { color: var(--ink); }
 @media (max-width: 68.75rem) { .outline-rail { display: none; } }
 h2.section-title { scroll-margin-top: calc(var(--head-h, 4rem) + var(--s5)); }
@@ -1328,7 +1328,7 @@ html.night .aclock .face, html.night .aclock line, .site-foot .aclock .face, .si
 .pre-foot li:has(a[aria-current="page"])::before { width: 20px; background: linear-gradient(to right, var(--sh-strong), transparent); }   /* the page you are on: the strong shade, as well as its words */
 .pre-foot a::after {   /* hover: the strong shade along the cell's top */
   content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 20px; background: linear-gradient(to right, var(--sh-strong), transparent);
-  opacity: 0; transition: opacity .15s ease; pointer-events: none;   /* hover: the strong shade on the left side */
+  opacity: 0; transition: opacity .06s ease; pointer-events: none;   /* hover: the strong shade on the left side */
 }
 @media (hover: hover) { .pre-foot a:hover::after { opacity: 1; } }
 
@@ -1383,7 +1383,7 @@ html.night-switch .night-veil { transition: opacity .3s ease !important; }
    as the time box and the research buttons do; the tucked boxes' shade starts where the box above ends */
 .tuck-story::before, .print-tab::before, .side-head::before, .ebox::before, .ebox.split .go::before, .card-txt::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; background: var(--shade-strong);
-  opacity: 0; pointer-events: none; transition: opacity .15s ease;
+  opacity: 0; pointer-events: none; transition: opacity .06s ease;
 }
 .tuck-story::before, .print-tab::before { top: calc(var(--s2) - 1px); }
 .card-txt { position: relative; }
@@ -1713,7 +1713,7 @@ figure.ph.overlay figcaption::before, .overlay-card .cap::before {
   .pre-foot a:hover::before { transform: none; }
   .pre-foot li:hover:not(:has(a[aria-current="page"])) { margin-right: calc(-1 * var(--s4)); }
 }
-.pre-foot li { transition: margin-right .15s ease; }   /* the widening eases out, and back */
+.pre-foot li { transition: margin-right .06s ease; }   /* the widening eases out, and back */
 /* phones: no "Always open" line under the time */
 @media (max-width: 40rem) { .site-foot .clock-main { display: none; } }   /* phones: no time line and no mail -- the dial alone, beside the copyright */
 @media (max-width: 40rem) {   /* phones: the copyright, then the address, the dial beside them (as on wide screens) */
@@ -1767,7 +1767,7 @@ figure.ph.overlay figcaption::before, .overlay-card .cap::before {
 .pre-foot li:has(a[aria-current="page"])::after { display: block; content: "You are here"; position: absolute; top: 50%; bottom: auto; width: auto; transform: translateY(-50%); z-index: 2; pointer-events: none; backdrop-filter: none; -webkit-backdrop-filter: none; -webkit-mask-image: none; mask-image: none; font-family: var(--sans); font-size: var(--t-small); line-height: 1; color: #1C1B19; white-space: nowrap; left: calc(100% - var(--yah, 5rem) - var(--yah-ink, 0px)); right: auto; }
 @media (max-width: 40rem) { .pre-foot li:has(a[aria-current="page"]) { margin-right: calc(-1 * var(--yah, 5rem)); } }
 /* the headlines' highlighter fades in and out, as the link's address does */
-.kh, .kh:is(*) { text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; transition: text-decoration-color .15s ease; }
+.kh, .kh:is(*) { text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; transition: text-decoration-color .06s ease; }
 
 /* pointing at a highlighted link: the words turn crimson and the highlighter black -- no crimson fill */
 
@@ -1961,12 +1961,12 @@ html.night .outline { --stone: color-mix(in srgb, var(--ink) var(--stone-mix), v
 .outline .updated { border-top: 1px solid var(--line); border-bottom: 0; }
 .outline ol { border-block: 1px solid var(--line); }
 
-/* every hover eases in and out over .15s, and the highlighter is one colour by its ground: on paper the
+/* every hover eases in and out over .06s, and the highlighter is one colour by its ground: on paper the
    lines' grey, on a photo the photos' grey -- Explore More's cells are photos, so theirs is the card news' */
-.pre-foot .pf-name { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; transition: text-decoration-color .15s ease; }
+.pre-foot .pf-name { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; transition: text-decoration-color .06s ease; }
 @media (hover: hover) { .pre-foot ul li a:hover .pf-name { text-decoration-color: var(--hl-photo); } }
-.pre-foot a::after { transition: opacity .15s ease !important; }
-.outline li a, .outline li a:hover, .outline li a.cur{ transition: color .15s ease, background-size .15s ease; }
+.pre-foot a::after { transition: opacity .06s ease !important; }
+.outline li a, .outline li a:hover, .outline li a.cur{ transition: color .06s ease, background-size .06s ease; }
 
 /* ---- text links, in one place ----
    The first selector is every link but the navigation, wordmark, book, photo and story boxes; the second
@@ -1997,7 +1997,7 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
   text-decoration-skip-ink: auto;
-  transition: color .15s ease, text-decoration-color .15s ease;
+  transition: color .06s ease, text-decoration-color .06s ease;
 }
 a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-head, .side-photo, .blur-card, .card, .print-tab, .tuck-story, .entry h3 a, .table .cell .th a, .work .th a, .foot-contact a, :has(.kh))):hover {
   color: var(--crimson);
@@ -2060,7 +2060,7 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 .mc-name { margin: 0 0 var(--s2); font-weight: 600; color: var(--stone); }
 .mc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .mc-dow { text-align: center; color: var(--stone); font-size: 0.75rem; padding-bottom: var(--s2); }
-.mc-day { position: relative; height: 2.25rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.mc-day { position: relative; height: 2.25rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; transition: background-color .06s ease, color .06s ease; }
 .mc-day.past { color: var(--stone); }
 .mc-day.today { color: var(--crimson); font-weight: 600; }
 .mc-day.has::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; background: currentColor; }
@@ -2084,7 +2084,7 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 .cd-hours span { position: absolute; right: 6px; transform: translateY(-50%); line-height: 1; font-size: 0.75rem; color: var(--stone); white-space: nowrap; }
 .cd-col { position: relative; border-left: 1px solid var(--line); }
 .cd-col:last-child { border-right: 1px solid var(--line); }
-.cd-slot { display: block; width: 100%; height: var(--cal-row); margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; cursor: pointer; transition: background-color .15s ease; }
+.cd-slot { display: block; width: 100%; height: var(--cal-row); margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; cursor: pointer; transition: background-color .06s ease; }
 .cd-slot:last-of-type { box-shadow: inset 0 -1px 0 var(--line); }
 .cd-slot.noon { border-top-color: var(--ink); }
 .cd-slot.past { cursor: default; background: color-mix(in srgb, var(--line) 35%, transparent); }
@@ -2094,7 +2094,7 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
   position: absolute; box-sizing: border-box; padding: 2px 4px; overflow: hidden;
   background: var(--paper); border: 1px solid var(--ink); border-left-width: 3px;
   font-size: 0.75rem; font-weight: 600; line-height: 1.25; word-break: keep-all; cursor: default;
-  transition: opacity .15s ease;
+  transition: opacity .06s ease;
 }
 .cd-now { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--crimson); pointer-events: none; z-index: 9; }
 
@@ -2107,7 +2107,7 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 .meet-form input, .meet-form textarea {
   font: 400 var(--t-small)/1.6 var(--sans); color: var(--ink); background: var(--paper);
   border: 1px solid var(--line); border-radius: 0; padding: 2px var(--s2); width: 100%; box-sizing: border-box; margin: 0;
-  transition: border-color .15s ease;
+  transition: border-color .06s ease;
 }
 .meet-form ::placeholder { color: var(--stone); opacity: 1; }
 .meet-form input:focus, .meet-form textarea:focus { outline: none; border-color: var(--ink); }
@@ -2205,15 +2205,15 @@ figure.ph.overlay figcaption { padding-left: calc(var(--s4) + var(--inset-tight)
 /* section titles on the body's line: the hairline and shade under it as wide as the body text, 14px in from each side (10 on phones) */
 h2.section-title { margin-left: var(--inset-tight); margin-right: var(--inset-tight); padding-left: 0; }
 .pre-foot { --inset: var(--inset-tight); }   /* Explore More's cell names on that line too, phones included */
-/* ---- every hover at one pace: .15s ease, the shades fading in rather than appearing or sliding ---- */
+/* ---- every hover at one pace: .06s ease, the shades fading in rather than appearing or sliding ---- */
 .nav a:not([aria-current="page"])::after, .wordmark:not([aria-current="page"])::after {
   content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--up, var(--s2)));
-  height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .15s ease;
+  height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .06s ease;
 }
 .hero-on .nav a:not([aria-current="page"])::after, .hero-on .wordmark:not([aria-current="page"])::after { background: linear-gradient(to bottom, rgba(255,255,255,.10), transparent var(--s2)); }
 @media (hover: hover) { .nav a:not([aria-current="page"]):hover::after, .wordmark:not([aria-current="page"]):hover::after { opacity: 1; } }
 .outline li a, .outline li a:hover, .outline li a.cur, .outline li a.cur:hover { position: relative; background: none !important; }
-.outline li a::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .15s ease; }
+.outline li a::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .06s ease; }
 @media (hover: hover) { .outline li a:hover::before { opacity: 1; } }
 
 /* ---- the body's width, everywhere: what holds words or stands in the text sits 14px in from each side
@@ -2282,7 +2282,7 @@ figure.ph.overlay figcaption { padding-left: var(--inset-tight); padding-right: 
 .foot-btns a.filter-btn:hover { color: var(--ink); text-decoration: none; background-image: none; }
 /* the menu bar: the light shade under it whenever its line shows (the page has moved), as under every line
    on the site; never over the home photo */
-.site-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .15s ease; }
+.site-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0; transition: opacity .06s ease; }
 .site-head.scrolled::after { opacity: 1; }
 .hero-on .site-head::after { opacity: 0; }
 /* Meet: the months moved by words, one month at a time -- the arrows' grey, the Today button's letter */
