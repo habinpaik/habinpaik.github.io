@@ -189,8 +189,13 @@
           var first = NAMES[i] === pair[0], side = world < 0 ? -1 : 1, Sf = flatScale();
           var s1 = BW * Sf / CW, wEnd = N * F * CW / BW;   /* its final scale, and its final width before that scale */
           z = R + liftK * PERSP * (1 - 1 / s1); op = 1;
-          th += side * (STEP / 2) * (1 - liftK) - world;
-          dx = (first ? -1 : 1) * (wEnd / 2) * liftK;
+          var w0 = side * STEP / 2, wk = w0 * (1 - liftK);
+          th += wk - world;
+          /* its middle travels straight from where it stood in the ring to its place beside the other,
+             on screen, never out and back: dx is solved for that point at this depth and angle */
+          var wr = w0 * Math.PI / 180, xs0 = R * Math.sin(wr) * PERSP / (PERSP - (R * Math.cos(wr) - R));
+          var xs1 = (first ? -1 : 1) * N * F * Sf / 2, xs = xs0 + (xs1 - xs0) * liftK, wq = wk * Math.PI / 180;
+          dx = (PERSP * z * Math.sin(wq) - xs * (PERSP + R - z * Math.cos(wq))) / (xs * Math.sin(wq) - PERSP * Math.cos(wq));
           var wNow = CW + (wEnd - CW) * liftK;
           c.style.width = wNow + 'px'; c.style.left = (-wNow / 2) + 'px';
         } else op *= 1 - liftK;
