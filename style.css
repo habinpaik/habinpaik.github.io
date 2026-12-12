@@ -2331,3 +2331,11 @@ html.no-outline .outline-rail { display: none !important; }
 /* the current page in the menu: the light shade over its name, as every other always-on shade on the site */
 .nav a[aria-current="page"]::after, .wordmark[aria-current="page"]::after { height: var(--s2); background: var(--shade-light); }
 .hero-on .nav a[aria-current="page"]::after, .hero-on .wordmark[aria-current="page"]::after { height: var(--s2); background: linear-gradient(to bottom, rgba(255,255,255,.10), transparent var(--s2)); }   /* on the photo: its light version */
+/* under every page's opening words: a 3:2 picture, the column's width (edge to edge on phones);
+   an empty one shows as a grey block until its image goes in (an <img> inside) */
+figure.ph.lead-img { aspect-ratio: 3 / 2; background: var(--line); overflow: hidden; }
+figure.ph.lead-img img { width: 100%; height: 100%; object-fit: cover; }
+p.dek:has(+ figure.lead-img), main > p.dek:first-child:has(+ figure.lead-img) { padding-bottom: 0; border-bottom: 0; margin-bottom: var(--s4); }
+p.dek:has(+ figure.lead-img)::after { display: none; }
+figure.ph.lead-img { margin-bottom: var(--sec-above); } figure.ph.lead-img + section { margin-top: 0 !important; }   /* the picture to the next section line: 72px, as from the last line of text */
+p:has(+ figure.lead-img) { margin-bottom: var(--s4) !important; }   /* the opening words to their picture: the same gap on every page */
