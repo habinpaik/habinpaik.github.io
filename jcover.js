@@ -223,7 +223,7 @@
     cards.forEach(function (c, i) {   /* the ring's cards back to their own size; the pair's pictures at full size */
       c.style.width = ''; c.style.left = '';
       var full = NAMES[i] === pair[0] || NAMES[i] === pair[1], src = (full ? FULL : DIR + 'grid/') + NAMES[i] + '.webp';
-      c.classList.toggle('lead', full);
+      c.classList.toggle('jc-pair', full);
       var pre = new Image();
       pre.onload = function () {
         if (c.firstChild.getAttribute('src') !== src) c.firstChild.src = src;
@@ -239,7 +239,7 @@
     var start = ang, least = still ? 0 : 1.5 * 360;
     var end = stop; while (end > start - least) end -= 360;   /* whole turns only (the pair must land in front): always the same way, at least a turn and a half */
     var M = still ? 0 : 1;
-    var SPIN = 3400 * M, FLY = 1900 * M, REST = 300 * M, FOLD = 2500 * M, SWAY = 2600 * M;
+    var SPIN = 3400 * M, FLY = 1900 * M, REST = 300 * M, FOLD = 1400 * M, SWAY = 2600 * M;
     var n2 = 2 * N, ARC = BW * 0.015, Sf = flatScale(), AF = N * F / BH;
     function slotX(k) { return -n2 * F / 2 + k * F; }
     var T1 = SPIN, T2 = T1 + FLY, T3 = T2 + REST, T4 = T3 + FOLD;
@@ -291,15 +291,11 @@
         for (j = 0; j < n2; j++) { pos.push({ x: slotX(j), z: 0 }); mixTo(j, 0); }
         layFlat(pos, Sf); return;
       }
-      /* 3. it is folded crease by crease, from the left: each strip turns in its turn, the folded part
-         drawing the flat part along, and as each one turns its picture settles into its share for the
-         turned board */
+      /* 3. it folds, every crease together, and as it folds each strip's picture settles into its share
+         for the turned board */
       if (t < T4) {
-        var q2 = (t - T3) / FOLD, ONE = 0.22, angs = [];
-        for (j = 0; j < n2; j++) {
-          var pj = easeIO(clamp((q2 - j * (1 - ONE) / (n2 - 1)) / ONE, 0, 1));
-          angs.push(THETA * pj); mixTo(j, pj);
-        }
+        var pk = easeIO((t - T3) / FOLD), angs = [];
+        for (j = 0; j < n2; j++) { angs.push(THETA * pk); mixTo(j, pk); }
         /* the board's scale eases from the flat board's to the folded one's as it narrows */
         layChain(angs, 0, function (x) { var w0 = n2 * F, sp = clamp((w0 - x) / (w0 - BW), 0, 1); return Sf + (fitScale(BW) - Sf) * sp; }); return;
       }

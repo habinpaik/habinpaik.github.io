@@ -2024,7 +2024,7 @@ a:where(:not(.nav a, .wordmark, .bk, .book, .overlay-card, .feat-photo, .side-he
    it, which threw a card out to the side for a frame. The two cards stay until the board is up over them */
 .jc-ring, .j-cover.folded .jc-ring, .jc-board, .j-cover.folded .jc-board { opacity: 1; transition: none; }
 .j-cover.folded .jc-ring { pointer-events: none; }
-.j-cover.folded .jc-card.lead { opacity: 0 !important; transition: none; }   /* the pair's pictures hand over to their strips in one frame, exactly in place; the rest of the ring fades on its own */
+.j-cover.folded .jc-card.jc-pair { opacity: 0 !important; transition: none; }   /* the pair's pictures hand over to their strips in one frame, exactly in place; the rest of the ring fades on its own */
 .jc-face { opacity: 0; transition: none; }
 .j-cover.folded .jc-face { opacity: 1; }
 
