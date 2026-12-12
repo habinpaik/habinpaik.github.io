@@ -76,7 +76,7 @@
   --serif-ko: "Noto Serif KR", Georgia, serif;
   --sans:  "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
-  --bw: 1px;   /* every line, border and divider: one weight (the links' underline stays 2px). Chrome paints any border as whole CSS pixels (1.5px shows as 1px), so this is 1px until lines are drawn another way */
+  --bw: 2px;   /* every line, border and divider: one weight, the same as the links' underline (Chrome paints borders in whole pixels, so 1.5px would show as 1px) */
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.875rem; --s4: 1.25rem;
   --s5: 1.75rem; --s6: 2.5rem; --s7: 3.5rem;
 
