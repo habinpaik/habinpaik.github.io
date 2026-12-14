@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261213d">
+<link rel="stylesheet" href="style.css?v=20261214a">
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png?v=5" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
@@ -577,6 +577,13 @@ f(); window.addEventListener('resize',f);})();
       tip.innerHTML = parts.join(', ') + (tail.length ? ' (' + tail.join(', ') + ')' : '');
       var cat = getComputedStyle(a).getPropertyValue('--cat').trim();   /* the tip in the book's subject colour */
       tip.style.background = cat || '';
+      /* the box as wide as its longest line, so the right margin matches the other three */
+      tip.style.width = '';
+      var rg = document.createRange(); rg.selectNodeContents(tip);
+      var rs = [].slice.call(rg.getClientRects()), L = Infinity, R = -Infinity;
+      rs.forEach(function (q) { if (q.width) { L = Math.min(L, q.left); R = Math.max(R, q.right); } });
+      if (R > L) { var cs = getComputedStyle(tip), pd = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+        tip.style.width = Math.ceil(R - L + pd + (cs.boxSizing === 'border-box' ? 0 : -pd)) + 'px'; }
     }
     /* as the link tip: the box's corner at the pointer's very tip, opening up and to the right;
        near the right edge it opens to the left, near the top downward */

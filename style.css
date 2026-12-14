@@ -2414,3 +2414,17 @@ p.dek.jc-dek::after { display: none; }
 /* the menu bar's shade lies over whatever scrolls under it, photos too: a see-through darkening (on the
    paper it gives exactly the lines' grey), never the opaque grey that lightened a dark photo */
 .site-head::after { background: linear-gradient(to bottom, color-mix(in srgb, var(--ink) 12.5%, transparent), transparent var(--s2)); }
+
+/* the paragraph gap, as the eye sees it: from one text's baseline to the next text's capitals is 33px
+   (20px between the line boxes); a box's edge counts as text's ink. So:
+   text -> box: baseline to the box's top 33px; box -> text: the box's foot to the capitals 33px */
+.contact-note:has(+ .contact-btns) { margin-bottom: 24px; }                /* last baseline sits 9px above the paragraph's foot */
+.feat:has(+ p) { margin-bottom: 29px; }                                     /* body capitals sit 4px under their line's top */
+.shelf-more { margin-top: 25.5px; }                                          /* a title's baseline sits 7.5px above its line's foot */
+.shelf-panel .book .t { min-height: 0; }                                     /* no empty second line under a one-line title */
+.shelf-panel .shelf { row-gap: 18.5px; }                                     /* baseline -> the next row's tallest cover: 7.5 + 16.5 + 9 */
+.spine-wrap { margin-top: 3px; }   /* the buttons -> the tallest pile the desk can hold: 33px */
+
+/* the outline's rows as tall as a button: the button's line and padding, its top line counted as the
+   button's border */
+.outline li a, .outline li a:hover, .outline li a.cur { display: flex; align-items: center; box-sizing: border-box; height: calc(2 * var(--s2) + var(--bw) + 0.7275 * var(--t-small)); padding-block: 0; line-height: 1; }
