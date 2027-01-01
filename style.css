@@ -2439,11 +2439,13 @@ p.dek.jc-dek::after { display: none; }
 /* ---- the essay in two languages (Journalism): each paragraph and caption is written twice, marked
    data-l="ko" and data-l="en"; <html data-lang> says which one shows, Korean unless English is chosen ---- */
 html[data-lang="en"] [data-l="ko"], html:not([data-lang="en"]) [data-l="en"] { display: none; }
-/* the essay's hangul: Chosunilbo Myungjo (free of charge from the Chosun Ilbo, served as it is); letters and
-   figures stay in Newsreader, as in the English text, and the headlines in Noto Serif KR */
+/* the Korean side is set in Chosunilbo Myungjo (free of charge from the Chosun Ilbo, served as it is): not only
+   the hangul but everything in the body there -- figures, letters, quotation marks, captions. The English
+   side keeps Newsreader, and the headlines are Noto Serif KR on both */
 @font-face { font-family: "Chosunilbo Myungjo"; font-style: normal; font-weight: 400; font-display: swap;
   src: url(https://cdn.jsdelivr.net/npm/@noonnu/chosunilbo-myungjo@0.1.0/fonts/chosunilbomyungjo-normal.woff) format("woff"); }
-[data-l="ko"] { font-family: "Newsreader", "Chosunilbo Myungjo", "Noto Serif KR", Georgia, serif; }
+html:not([data-lang="en"]) .j-page main { --serif: "Chosunilbo Myungjo", "Noto Serif KR", Georgia, serif; font-family: var(--serif); }
+[data-l="ko"] { font-family: var(--serif); }
 main p[data-l="ko"] { line-height: 1.7; }   /* hangul fills its square: a little more air between lines than the Latin */
 .lang-filter { margin-bottom: var(--s4); }
 .lang-filter .filter-btn { --cat: var(--ink); }
