@@ -1,4 +1,4 @@
-/* Journalism cover: a ring of photos -> one pair folded into a two-way picture (an agamograph).
+/* Portfolio cover: a ring of photos -> one pair folded into a two-way picture (an agamograph).
    The 12 photos turn in a ring on the page's own ground, slow down and stop with this visit's pair
    in front; the pair steps out, and the two pictures become one zigzag-folded board: every fold has
    a face turned left (the first photo, cut into strips) and a face turned right (the second photo).
@@ -45,7 +45,7 @@
   var PERSP = 1700, MAX = THETA - 3;   /* the stage's perspective; the furthest the board turns (just short of edge-on) */
   /* the size of everything, from the stage */
   var W = 0, H = 0, CW = 0, R = 0, LIFTZ = 0;
-  /* the opener ("Covering the campus...") sits over the top of the stage, where it would be without
+  /* the opener ("All is uncertain...") sits over the top of the stage, where it would be without
      the photos; the ring and the board take the room under it */
   var dek = document.querySelector('main > p.dek');
   function measure() {
@@ -60,6 +60,7 @@
     H = H - RES;
     var Hs0 = H + RES;   /* the whole stage: the board is centred in it, so it must clear the opener above and its names below */
     BW = Math.min(W * (portrait ? 0.94 : 0.8), (H - 96) * 4 / 3, (Hs0 - 112) * 4 / 3, 960);   /* the folded board, 4:3 -- large: let down under the opener where it must be */
+    if (W >= 1200) BW = Math.min(BW, W - 526);   /* the corner's buttons stand in the left margin there (48px + 191px wide): the board and its names keep 24px clear of them */
     BH = BW * 3 / 4;
     N = BW >= 560 ? 20 : BW >= 380 ? 14 : 10;                          /* folds */
     F = BW / (N * 2 * Math.cos(THETA * Math.PI / 180));                   /* one face's width */

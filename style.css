@@ -236,7 +236,7 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
 .hero-name .alt { display: block; font-family: var(--serif), "Noto Serif Devanagari", "Noto Naskh Arabic", serif; }   /* serif in every script */
 .hero-name .ko { display: block; }
 
-/* ---------- Journalism: cover (JOURNALISM ONLY) ----------
+/* ---------- Portfolio: cover (PORTFOLIO ONLY) ----------
    The first screen, under the menu bar, on the page's own ground: a ring of the 12 photos turns and
    stops with one pair in front; the pair folds into one zigzag board (an agamograph) that turns with
    the pointer. Moved frame by frame by jcover.js. */
@@ -1614,7 +1614,7 @@ figure.ph.overlay figcaption::before, .overlay-card .cap::before {
 /* the arrows in the frames' dark grey (a spent arrow stays faint) */
 .spine-nav button:not(:disabled), .spine-nav button:not(:disabled):hover, .rail-btn:not(:disabled), .rail-btn:not(:disabled):hover { color: var(--stone); }
 
-/* Journalism cover: the board's centre where jcover.js puts it -- the opener and the board centred as one */
+/* Portfolio cover: the board's centre where jcover.js puts it -- the opener and the board centred as one */
 .jc-ring, .jc-board { top: var(--bcy, calc(var(--res, 0px) + (100% - var(--res, 0px)) / 2 - 14px)); }
 .jc-labels { top: calc(var(--bcy, 50%) + var(--bh) / 2 + 2rem); }
 
@@ -2378,7 +2378,7 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 /* the outline's heading: what the list is, in the list's grey, above its top line */
 .outline .outline-label { order: 0; margin: 0 0 0 var(--gutter); padding: 0 0 var(--s2); font-family: var(--sans); font-size: var(--t-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
 
-/* Journalism cover, phones: "Tilt your phone" (then "Scroll down") at the body's size, in the sans,
+/* Portfolio cover, phones: "Tilt your phone" (then "Scroll down") at the body's size, in the sans,
    on the names' line */
 .jc-labels { align-items: baseline; }
 .jc-hint { font-family: var(--sans); font-size: var(--t-body); line-height: 1; }
@@ -2401,7 +2401,7 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
   .site-foot .foot-side > .foot-contact { grid-row: 3; margin-top: 0; }
 }
 
-/* Journalism: no line or shade under the opener over the cover */
+/* Portfolio: no line or shade under the opener over the cover */
 p.dek.jc-dek { border-bottom-color: transparent; }
 p.dek.jc-dek::after { display: none; }
 

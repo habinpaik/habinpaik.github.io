@@ -8,7 +8,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261215a">
+<link rel="stylesheet" href="style.css?v=20270102d">
+<script>
+/* Portfolio cover, decided before anything else loads: which pair to show, and which size of
+   photo this screen needs -- so those downloads start first, at the top of the page. */
+(function () {
+  var G = [['morning', 'night'], ['one', 'embracing'], ['inside', 'outside'],
+           ['sunny', 'rain'], ['summer', 'winter'], ['black', 'color']];
+  var pair = G[Math.floor(Math.random() * G.length)];
+  var W = window.innerWidth, H = window.innerHeight, best = null, bestD = 1e9;
+  [[6, 2], [4, 3], [3, 4], [2, 6]].forEach(function (cr) {   /* the same grid choice the cover makes */
+    var d = Math.abs(Math.log((W / cr[0]) / (H / cr[1]) / 1.25));
+    if (d < bestD) { bestD = d; best = cr; }
+  });
+  /* a photo is at most as wide as the screen (side by side) or as tall (stacked) */
+  var need = (best[0] % 2 ? H : W) * (window.devicePixelRatio || 1);
+  var full = 'images/journalism/' + (need <= 1200 ? '1200/' : need <= 1800 ? '1800/' : '');
+  window.JC = { groups: G, pair: pair, full: full };
+  function pre(href, high) {
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = href;
+    if (high) l.setAttribute('fetchpriority', 'high');
+    document.head.appendChild(l);
+  }
+  pair.forEach(function (n) { pre('images/journalism/grid/' + n + '.webp', true); });   /* first: the pair, small */
+  G.forEach(function (g) { g.forEach(function (n) { if (pair.indexOf(n) < 0) pre('images/journalism/grid/' + n + '.webp'); }); });
+  pair.forEach(function (n) { pre(full + n + '.webp'); });                               /* then the pair, full size */
+})();
+</script>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png?v=5" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
@@ -40,13 +66,26 @@ f(); window.addEventListener('resize',f);})();
     </nav>
   </div>
 </header>
+<script>
+/* menu bar height -> --head-h, so the photo can start right at the top, behind the bar */
+(function () {
+  var head = document.querySelector('.site-head'), root = document.documentElement;
+  function set() { root.style.setProperty('--head-h', head.getBoundingClientRect().height + 'px'); }
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(head);
+  else window.addEventListener('resize', set);
+})();
+</script>
+
+<!-- Portfolio only: the first screen. A ring of the 12 photos turns, stops with one pair in front,
+     and the pair folds into a two-way picture that turns with the pointer. Built by jcover.js. -->
+<div class="jc-hold"><div class="j-cover" aria-label="Two photos folded into one picture: move the pointer left or right to see each" role="img"></div></div>
 
 <main class="wrap">
 
   <p class="dek">All is uncertain, all is possible.</p>
 
   <p>Projects and other work I'm glad to have made — described a little more fully than a list would allow.</p>
-  <figure class="ph lead-img" aria-hidden="true"></figure>
 
 
   <section>
@@ -207,6 +246,7 @@ f(); window.addEventListener('resize',f);})();
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
 </script>
+<script src="jcover.js?v=33"></script>
 <script src="site.js?v=20261212g"></script>
 </body>
 </html>
