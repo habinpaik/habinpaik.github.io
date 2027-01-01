@@ -2335,7 +2335,7 @@ html.no-outline .outline-rail { display: none !important; }
    an empty one shows as a grey block until its image goes in (an <img> inside) */
 figure.ph.lead-img { aspect-ratio: 3 / 2; background: var(--line); overflow: hidden; }
 figure.ph.lead-img img { width: 100%; height: 100%; object-fit: cover; }
-figure.ph.lead-img.square { aspect-ratio: 1; }   /* Journalism's desk photo */
+figure.ph.lead-img.desk { aspect-ratio: 4 / 3; }   /* Journalism's desk photo */
 p.dek:has(+ figure.lead-img), main > p.dek:first-child:has(+ figure.lead-img) { padding-bottom: 0; border-bottom: 0; margin-bottom: var(--s4); }
 p.dek:has(+ figure.lead-img)::after { display: none; }
 figure.ph.lead-img { margin-bottom: var(--sec-above); } figure.ph.lead-img + section { margin-top: 0 !important; }   /* the picture to the next section line: 72px, as from the last line of text */
@@ -2447,7 +2447,8 @@ html[data-lang="en"] [data-l="ko"], html:not([data-lang="en"]) [data-l="en"] { d
 /* hangul fills its square, so it is set a step smaller than the Latin (17px beside 18), closer, and with a little more air
    between lines; the free font is a thin one: a hairline round the letters gives it the weight of the newspaper's own page */
 main p[data-l="ko"] { font-family: "Chosunilbo Myungjo", "Noto Serif KR", Georgia, serif; font-size: 1.0625rem; line-height: 1.7;
-  letter-spacing: -0.0277em; word-spacing: -0.05em; -webkit-text-stroke: 0.0235em currentColor; }
+  letter-spacing: -0.0277em; word-spacing: -0.05em; -webkit-text-stroke: 0.0235em currentColor;
+  word-break: normal; line-break: strict; text-align: justify; }   /* set as in a newspaper's column: lines broken between syllables, both edges even */
 .j-page figure.ph figcaption, .j-page p.feat-credit { font-family: var(--sans); line-height: 1.5; }
 /* a photo in the column: its caption on the body's line, under the words and not under the picture's edge (on phones it is there already) */
 @media (min-width: 40.01rem) {
