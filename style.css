@@ -2443,7 +2443,10 @@ html[data-lang="en"] [data-l="ko"], html:not([data-lang="en"]) [data-l="en"] { d
    as it is), figures and letters too; English words, wherever they stand, keep Newsreader. Captions are in the sans */
 @font-face { font-family: "Chosunilbo Myungjo"; font-style: normal; font-weight: 400; font-display: swap;
   src: url(https://cdn.jsdelivr.net/npm/@noonnu/chosunilbo-myungjo@0.1.0/fonts/chosunilbomyungjo-normal.woff) format("woff"); }
-main p[data-l="ko"] { font-family: "Chosunilbo Myungjo", "Noto Serif KR", Georgia, serif; line-height: 1.7; }   /* hangul fills its square: a little more air between lines than the Latin */
+/* hangul fills its square, so it is set a step smaller than the Latin (17px beside 18), closer, and with a little more air
+   between lines; the free font is a thin one: a hairline round the letters gives it the weight of the newspaper's own page */
+main p[data-l="ko"] { font-family: "Chosunilbo Myungjo", "Noto Serif KR", Georgia, serif; font-size: 1.0625rem; line-height: 1.7;
+  letter-spacing: -0.0277em; word-spacing: -0.05em; -webkit-text-stroke: 0.0235em currentColor; }
 .j-page figure.ph figcaption, .j-page p.feat-credit { font-family: var(--sans); line-height: 1.5; }
 /* a photo in the column: its caption on the body's line, under the words and not under the picture's edge (on phones it is there already) */
 @media (min-width: 40.01rem) {
