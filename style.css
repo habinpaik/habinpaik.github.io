@@ -2335,7 +2335,7 @@ html.no-outline .outline-rail { display: none !important; }
    an empty one shows as a grey block until its image goes in (an <img> inside) */
 figure.ph.lead-img { aspect-ratio: 3 / 2; background: var(--line); overflow: hidden; }
 figure.ph.lead-img img { width: 100%; height: 100%; object-fit: cover; }
-figure.ph.lead-img.desk { aspect-ratio: 4 / 3; }   /* Journalism's desk photo */
+figure.ph.lead-img.desk { aspect-ratio: 12 / 11; }   /* Journalism's desk photo */
 p.dek:has(+ figure.lead-img), main > p.dek:first-child:has(+ figure.lead-img) { padding-bottom: 0; border-bottom: 0; margin-bottom: var(--s4); }
 p.dek:has(+ figure.lead-img)::after { display: none; }
 figure.ph.lead-img { margin-bottom: var(--sec-above); } figure.ph.lead-img + section { margin-top: 0 !important; }   /* the picture to the next section line: 72px, as from the last line of text */
