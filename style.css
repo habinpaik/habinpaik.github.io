@@ -2434,3 +2434,27 @@ p.dek.jc-dek::after { display: none; }
   .wordmark { position: relative; }
   .wordmark::before { content: ""; position: absolute; left: -12px; right: -12px; top: 50%; height: 48px; transform: translateY(-50%); }
 }
+
+
+/* ---- the essay in two languages (Journalism): each paragraph and caption is written twice, marked
+   data-l="ko" and data-l="en"; <html data-lang> says which one shows, Korean unless English is chosen ---- */
+html[data-lang="en"] [data-l="ko"], html:not([data-lang="en"]) [data-l="en"] { display: none; }
+/* the essay's hangul: Chosunilbo Myungjo (free of charge from the Chosun Ilbo, served as it is); letters and
+   figures stay in Newsreader, as in the English text, and the headlines in Noto Serif KR */
+@font-face { font-family: "Chosunilbo Myungjo"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(https://cdn.jsdelivr.net/npm/@noonnu/chosunilbo-myungjo@0.1.0/fonts/chosunilbomyungjo-normal.woff) format("woff"); }
+[data-l="ko"] { font-family: "Newsreader", "Chosunilbo Myungjo", "Noto Serif KR", Georgia, serif; }
+main p[data-l="ko"] { line-height: 1.7; }   /* hangul fills its square: a little more air between lines than the Latin */
+.lang-filter { margin-bottom: var(--s4); }
+.lang-filter .filter-btn { --cat: var(--ink); }
+
+/* photos in their own colours (the rest of the site's stay grey): figure.ph.color, .feat.color */
+figure.ph.color img { height: auto; }   /* the size in the page only holds the room while it loads */
+figure.ph.color img, .feat.color img { filter: none; }
+/* whose photo it is, under a story whose picture carries no caption: as a figure's caption, in its place */
+.feat:has(+ .feat-credit) { margin-bottom: 0; }
+p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color: var(--stone); }
+
+/* two boxes side by side: the second lies 20px (phones 14) over the first, so the first keeps its words that much further in */
+.epair .ebox:has(+ .ebox) { padding-right: calc(var(--inset) - var(--bw) + var(--s4)); }
+@media (max-width: 40rem) { .epair .ebox:has(+ .ebox) { padding-right: calc(var(--inset) - var(--bw) + var(--s3)); } }
