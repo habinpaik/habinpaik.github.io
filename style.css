@@ -2439,14 +2439,15 @@ p.dek.jc-dek::after { display: none; }
 /* ---- the essay in two languages (Journalism): each paragraph and caption is written twice, marked
    data-l="ko" and data-l="en"; <html data-lang> says which one shows, Korean unless English is chosen ---- */
 html[data-lang="en"] [data-l="ko"], html:not([data-lang="en"]) [data-l="en"] { display: none; }
-/* the Korean side is set in Chosunilbo Myungjo (free of charge from the Chosun Ilbo, served as it is): not only
-   the hangul but everything in the body there -- figures, letters, quotation marks, captions. The English
-   side keeps Newsreader, and the headlines are Noto Serif KR on both */
+/* the essay's Korean paragraphs are set wholly in Chosunilbo Myungjo (free of charge from the Chosun Ilbo, served
+   as it is), figures and letters too; English words, wherever they stand, keep Newsreader. Captions are in the sans */
 @font-face { font-family: "Chosunilbo Myungjo"; font-style: normal; font-weight: 400; font-display: swap;
   src: url(https://cdn.jsdelivr.net/npm/@noonnu/chosunilbo-myungjo@0.1.0/fonts/chosunilbomyungjo-normal.woff) format("woff"); }
-html:not([data-lang="en"]) .j-page main { --serif: "Chosunilbo Myungjo", "Noto Serif KR", Georgia, serif; font-family: var(--serif); }
-[data-l="ko"] { font-family: var(--serif); }
-main p[data-l="ko"] { line-height: 1.7; }   /* hangul fills its square: a little more air between lines than the Latin */
+main p[data-l="ko"] { font-family: "Chosunilbo Myungjo", "Noto Serif KR", Georgia, serif; line-height: 1.7; }   /* hangul fills its square: a little more air between lines than the Latin */
+.j-page figure.ph figcaption, .j-page p.feat-credit { font-family: var(--sans); line-height: 1.5; }
+/* the wide photo's caption starts at the photo's own left edge, as the other photos' do; once the photo runs to the edge of the window, it keeps the page's margin */
+.j-page figure.ph.wide figcaption { width: auto; margin-inline: 0;
+  padding-inline: max(0px, var(--gutter) - (100vw - var(--sbw, 0px) - var(--shift, 0px) - var(--wide)) / 2); }
 .lang-filter { margin-bottom: var(--s4); }
 .lang-filter .filter-btn { --cat: var(--ink); }
 
