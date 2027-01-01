@@ -2470,3 +2470,17 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 /* two boxes side by side: the second lies 20px (phones 14) over the first, so the first keeps its words that much further in */
 .epair .ebox:has(+ .ebox) { padding-right: calc(var(--inset) - var(--bw) + var(--s4)); }
 @media (max-width: 40rem) { .epair .ebox:has(+ .ebox) { padding-right: calc(var(--inset) - var(--bw) + var(--s3)); } }
+
+/* a photo that plays (Journalism's reservoir): the film lies over the photo and shows only once it runs.
+   Its mark, a triangle and the length, starts on the caption's line and stands as far from the photo's
+   foot as from its side: 14px, on phones 20 */
+.film-btn { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--on-dark); font: 600 var(--t-small)/1 var(--sans); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.film-btn video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.film.on .film-btn video { opacity: 1; }
+.film-mark { --in: var(--inset-tight); position: absolute; left: var(--in); bottom: var(--in); display: flex; align-items: center; gap: 6px; font-variant-numeric: lining-nums tabular-nums; filter: drop-shadow(0 0 3px rgba(0,0,0,.65)); }   /* the soft dark edge: for a stop on a bright picture */
+.film-mark span { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+.film-mark svg { display: block; height: 1cap; width: auto; fill: currentColor; }
+.film.wait .film-mark { opacity: .5; }
+.film.run .film-mark { visibility: hidden; }
+.film-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 40rem) { .film-mark { --in: var(--s4); } }
