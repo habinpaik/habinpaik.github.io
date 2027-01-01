@@ -2445,7 +2445,11 @@ html[data-lang="en"] [data-l="ko"], html:not([data-lang="en"]) [data-l="en"] { d
   src: url(https://cdn.jsdelivr.net/npm/@noonnu/chosunilbo-myungjo@0.1.0/fonts/chosunilbomyungjo-normal.woff) format("woff"); }
 main p[data-l="ko"] { font-family: "Chosunilbo Myungjo", "Noto Serif KR", Georgia, serif; line-height: 1.7; }   /* hangul fills its square: a little more air between lines than the Latin */
 .j-page figure.ph figcaption, .j-page p.feat-credit { font-family: var(--sans); line-height: 1.5; }
-/* the wide photo's caption starts at the photo's own left edge, as the other photos' do; once the photo runs to the edge of the window, it keeps the page's margin */
+/* a photo in the column: its caption on the body's line, under the words and not under the picture's edge (on phones it is there already) */
+@media (min-width: 40.01rem) {
+  .j-page figure.ph:not(.wide):not(.full):not(.overlay) figcaption, .j-page p.feat-credit { padding-inline: var(--inset-tight); }
+}
+/* only the photo wider than the column has its caption at its own left edge; once it runs to the edge of the window, the caption keeps the page's margin */
 .j-page figure.ph.wide figcaption { width: auto; margin-inline: 0;
   padding-inline: max(0px, var(--gutter) - (100vw - var(--sbw, 0px) - var(--shift, 0px) - var(--wide)) / 2); }
 .lang-filter { margin-bottom: var(--s4); }
