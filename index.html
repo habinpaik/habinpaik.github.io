@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400&family=Noto+Naskh+Arabic:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20270102zs">
+<link rel="stylesheet" href="style.css?v=20270103b">
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png?v=5" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
@@ -109,13 +109,13 @@ f(); window.addEventListener('resize',f);})();
   <div class="home-top">
     <div>
       <section>
-        <h2 class="section-title">Education</h2>
+        <h2 class="section-title" id="sec-education">Education</h2>
         <p class="fact"><span class="primary">B.S. Mechanical Engineering, <a href="https://www.korea.ac.kr/" target="_blank" rel="noopener">Korea University</a></span> <span class="nowrap sub"><span class="years" lang="ko">고려대</span> <span class="years">2024–present</span></span></p>
         <p class="fact"><span class="primary"><a href="https://sasa.sjeduhs.kr/" target="_blank" rel="noopener">Sejong Academy of Science and Arts</a></span> <span class="nowrap sub"><span class="years" lang="ko">세종과학예술영재학교</span> <span class="years">2021–2024</span></span></p>
       </section>
 
       <section>
-        <h2 class="section-title">Scholarships</h2>
+        <h2 class="section-title" id="sec-scholarships">Scholarships</h2>
         <p class="fact"><span class="primary"><a href="https://www.hyunsong.kr/" target="_blank" rel="noopener">Hyunsong</a> ₩30,000,000</span> <span class="years">2025, 2026, 2029</span></p>
         <p class="fact"><span class="primary"><a href="https://woonhaefoundation.org" target="_blank" rel="noopener">Woonhae</a> ₩8,000,000</span> <span class="years">2025</span></p>
         <p class="fact"><span class="primary"><a href="https://ggdm.co.kr/scholarship" target="_blank" rel="noopener">Gyeonggi-do Residents’</a> ₩4,000,000</span> <span class="years">2025</span></p>
@@ -123,7 +123,7 @@ f(); window.addEventListener('resize',f);})();
       </section>
 
       <section>
-        <h2 class="section-title">Contact</h2>
+        <h2 class="section-title" id="sec-contact">Contact</h2>
         <p class="contact-note">You can see my calendar and request a meeting, online or offline, on the <a href="/meet" data-tip="hpaik.me/meet">Meet</a> page of this site. The best way to reach me is email, at <a href="mailto:downbeen100@korea.ac.kr">downbeen100@korea.ac.kr</a>. I share research as habinpaik on <a href="https://www.linkedin.com/in/habinpaik/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/habinpaik" target="_blank" rel="noopener">GitHub</a>, and everyday life as downbeen100 on <a href="https://blog.naver.com/downbeen100" target="_blank" rel="noopener">NAVER Blog</a> and <a href="https://www.instagram.com/downbeen100/" target="_blank" rel="noopener">Instagram</a>.</p>
       </section>
     </div>
@@ -137,9 +137,15 @@ f(); window.addEventListener('resize',f);})();
   <div class="pf-row">
   <ul>
       <li><a href="/" aria-current="page"><span class="pf-name">Home</span></a></li>
+      <li class="pf-secs" aria-hidden="true"></li>
       <li><a href="/research"><span class="pf-name">Research</span></a></li>
+      <li class="pf-secs"><a href="/research#sec-focus">Focus</a> <span class="dot" aria-hidden="true">·</span> <a href="/research#sec-messy-desk">Messy Desk</a> <span class="dot" aria-hidden="true">·</span> <a href="/research#sec-bookshelf">Bookshelf</a></li>
       <li><a href="/journalism"><span class="pf-name">Journalism</span></a></li>
+      <li class="pf-secs"><a href="/journalism#sec-special-report">Special Report</a> <span class="dot" aria-hidden="true">·</span> <a href="/journalism#sec-local-election-desking">Local Election Desking</a> <span class="dot" aria-hidden="true">·</span> <a href="/journalism#sec-desking">Desking</a> <span class="dot" aria-hidden="true">·</span> <a href="/journalism#sec-key-reporting">Key reporting</a></li>
       <li><a href="/portfolio"><span class="pf-name">Portfolio</span></a></li>
+      <li class="pf-secs"><a href="/portfolio#sec-a-project-title">A project title</a> <span class="dot" aria-hidden="true">·</span> <a href="/portfolio#sec-a-second-project">A second project</a> <span class="dot" aria-hidden="true">·</span> <a href="/portfolio#sec-a-third-project">A third project</a></li>
+      <li><a href="/meet"><span class="pf-name">Meet</span></a></li>
+      <li class="pf-secs"><a href="/meet#sec-find-an-open-hour">Find an Open Hour</a> <span class="dot" aria-hidden="true">·</span> <a href="/meet#sec-make-an-appointment">Make an Appointment</a></li>
   </ul>
   </div>
   </div>
@@ -401,6 +407,6 @@ f(); window.addEventListener('resize',f);})();
   }, 1000);
 })();
 </script>
-<script src="site.js?v=20270103b"></script>
+<script src="site.js?v=20270103d"></script>
 </body>
 </html>

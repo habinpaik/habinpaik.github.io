@@ -2714,3 +2714,28 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
   /* the name's own fade (Home's photo) must not hold it in sight for a quarter second after the masthead has gone */
   .site-head.pathed .wordmark, .site-head.swapping .wordmark { transition: color 0s ease; }
 }
+
+/* Explore More: beside each series its sections, in two lines at most, each one a way straight in; none beside the
+   page you are on (its crimson runs into that room). Phones: under each series, there being no room beside */
+.pre-foot .pf-row ul { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: var(--card-gap); }
+.pre-foot li.pf-secs {
+  align-self: center; overflow: hidden; margin: 0 !important; background: none !important; transition: none;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  font: 600 var(--t-small)/1.5 var(--sans); color: var(--stone);
+}
+.pre-foot li.pf-secs::before, .pre-foot li.pf-secs::after, .pre-foot .pf-secs a::before, .pre-foot .pf-secs a::after { content: none !important; display: none !important; }
+.pre-foot .pf-secs a { all: unset; cursor: pointer; color: var(--stone); white-space: nowrap; }   /* a section's name never broken across the two lines */
+.pre-foot .pf-secs a:focus-visible { outline: var(--bw) solid var(--ink); outline-offset: 1px; }
+@media (hover: hover) { .pre-foot .pf-secs a:hover { color: var(--ink); } }
+.pre-foot .pf-secs .dot { margin: 0 0.3em; }
+@media (max-width: 40rem) {
+  .pre-foot .pf-row ul { grid-template-columns: 1fr; }
+  .pre-foot li.pf-secs { margin-top: calc(var(--s1) - var(--card-gap)) !important; }
+  .pre-foot li.pf-secs:empty { display: none; }
+}
+
+/* the outline's bar: down the list's right edge, between its two dark lines */
+.outline .o-bar { position: absolute; right: 0; width: 4px; background: var(--line); pointer-events: none; }
+.outline .o-bar i { position: absolute; left: 0; right: 0; top: 0; height: 0; background: var(--crimson); }
+.outline li a { padding-right: calc(4px + var(--s3, 12px)); }   /* the longest name keeps clear of the bar */
+.outline { max-width: 14rem; }

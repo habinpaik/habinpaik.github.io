@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20270102zs">
+<link rel="stylesheet" href="style.css?v=20270103b">
 <script>
 /* the essay's language, set before anything is drawn: ?lang=en or ko in the address, else the last one chosen, else Korean */
 (function () {
@@ -83,7 +83,7 @@ f(); window.addEventListener('resize',f);})();
 
 
   <section>
-    <h2 class="section-title">Special Report</h2>
+    <h2 class="section-title" id="sec-special-report">Special Report</h2>
     <div class="shelf-filter lang-filter"><div class="filter-wrap" role="group" aria-label="Language">
       <button type="button" class="filter-btn" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
       <button type="button" class="filter-btn" data-lang="en" aria-pressed="false">English</button>
@@ -250,7 +250,7 @@ f(); window.addEventListener('resize',f);})();
   </section>
 
   <section>
-    <h2 class="section-title">Local Election Desking</h2>
+    <h2 class="section-title" id="sec-local-election-desking">Local Election Desking</h2>
     <div class="election">
       <div class="estack">
       <div class="ebox split">
@@ -276,7 +276,7 @@ f(); window.addEventListener('resize',f);})();
   </section>
 
   <section>
-    <h2 class="section-title">Desking</h2>
+    <h2 class="section-title" id="sec-desking">Desking</h2>
 
     <p>Essay text: what desking meant.</p>
     <p>A second paragraph: how the stories below came to the page.</p>
@@ -372,7 +372,7 @@ f(); window.addEventListener('resize',f);})();
   </section>
 
   <section>
-    <h2 class="section-title">Key reporting</h2>
+    <h2 class="section-title" id="sec-key-reporting">Key reporting</h2>
 
     <p>Essay text: the stories you reported yourself.</p>
     <p>A second paragraph: what each one taught you.</p>
@@ -443,9 +443,15 @@ f(); window.addEventListener('resize',f);})();
   <div class="pf-row">
   <ul>
       <li><a href="/"><span class="pf-name">Home</span></a></li>
+      <li class="pf-secs"><a href="/#sec-education">Education</a> <span class="dot" aria-hidden="true">·</span> <a href="/#sec-scholarships">Scholarships</a> <span class="dot" aria-hidden="true">·</span> <a href="/#sec-contact">Contact</a></li>
       <li><a href="/research"><span class="pf-name">Research</span></a></li>
+      <li class="pf-secs"><a href="/research#sec-focus">Focus</a> <span class="dot" aria-hidden="true">·</span> <a href="/research#sec-messy-desk">Messy Desk</a> <span class="dot" aria-hidden="true">·</span> <a href="/research#sec-bookshelf">Bookshelf</a></li>
       <li><a href="/journalism" aria-current="page"><span class="pf-name">Journalism</span></a></li>
+      <li class="pf-secs" aria-hidden="true"></li>
       <li><a href="/portfolio"><span class="pf-name">Portfolio</span></a></li>
+      <li class="pf-secs"><a href="/portfolio#sec-a-project-title">A project title</a> <span class="dot" aria-hidden="true">·</span> <a href="/portfolio#sec-a-second-project">A second project</a> <span class="dot" aria-hidden="true">·</span> <a href="/portfolio#sec-a-third-project">A third project</a></li>
+      <li><a href="/meet"><span class="pf-name">Meet</span></a></li>
+      <li class="pf-secs"><a href="/meet#sec-find-an-open-hour">Find an Open Hour</a> <span class="dot" aria-hidden="true">·</span> <a href="/meet#sec-make-an-appointment">Make an Appointment</a></li>
   </ul>
   </div>
   </div>
@@ -511,6 +517,6 @@ f(); window.addEventListener('resize',f);})();
   });
 })();
 </script>
-<script src="site.js?v=20270103b"></script>
+<script src="site.js?v=20270103d"></script>
 </body>
 </html>

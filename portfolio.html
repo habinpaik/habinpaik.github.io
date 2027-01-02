@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20270102zs">
+<link rel="stylesheet" href="style.css?v=20270103b">
 <script>
 /* Portfolio cover, decided before anything else loads: which pair to show, and which size of
    photo this screen needs -- so those downloads start first, at the top of the page. */
@@ -107,7 +107,7 @@ f(); window.addEventListener('resize',f);})();
 
 
   <section>
-    <h2 class="section-title">A project title <span class="years">2025</span></h2>
+    <h2 class="section-title" id="sec-a-project-title">A project title <span class="years">2025</span></h2>
     <p>What you built, the role you played, and the result. This reads as running prose, so you can give context — the problem, your approach, what came of it — rather than squeezing it into one line.</p>
     <p>Add a second paragraph if the project deserves it, and a link where readers can see more.</p>
     <div class="card-rail">
@@ -150,7 +150,7 @@ f(); window.addEventListener('resize',f);})();
   </section>
 
   <section>
-    <h2 class="section-title">A second project <span class="years">2024</span></h2>
+    <h2 class="section-title" id="sec-a-second-project">A second project <span class="years">2024</span></h2>
     <p>A description in your own words. Keep it as long or short as the work warrants; the spacing between projects stays consistent either way.</p>
     <div class="card-rail">
       <div class="rail-track">
@@ -185,7 +185,7 @@ f(); window.addEventListener('resize',f);})();
   </section>
 
   <section>
-    <h2 class="section-title">A third project <span class="years">2023</span></h2>
+    <h2 class="section-title" id="sec-a-third-project">A third project <span class="years">2023</span></h2>
     <p>Another entry. Because these are sections rather than grid cells, the page reads top to bottom like an article, subheading then prose, subheading then prose.</p>
     <div class="card-rail">
       <div class="rail-track">
@@ -227,9 +227,15 @@ f(); window.addEventListener('resize',f);})();
   <div class="pf-row">
   <ul>
       <li><a href="/"><span class="pf-name">Home</span></a></li>
+      <li class="pf-secs"><a href="/#sec-education">Education</a> <span class="dot" aria-hidden="true">·</span> <a href="/#sec-scholarships">Scholarships</a> <span class="dot" aria-hidden="true">·</span> <a href="/#sec-contact">Contact</a></li>
       <li><a href="/research"><span class="pf-name">Research</span></a></li>
+      <li class="pf-secs"><a href="/research#sec-focus">Focus</a> <span class="dot" aria-hidden="true">·</span> <a href="/research#sec-messy-desk">Messy Desk</a> <span class="dot" aria-hidden="true">·</span> <a href="/research#sec-bookshelf">Bookshelf</a></li>
       <li><a href="/journalism"><span class="pf-name">Journalism</span></a></li>
+      <li class="pf-secs"><a href="/journalism#sec-special-report">Special Report</a> <span class="dot" aria-hidden="true">·</span> <a href="/journalism#sec-local-election-desking">Local Election Desking</a> <span class="dot" aria-hidden="true">·</span> <a href="/journalism#sec-desking">Desking</a> <span class="dot" aria-hidden="true">·</span> <a href="/journalism#sec-key-reporting">Key reporting</a></li>
       <li><a href="/portfolio" aria-current="page"><span class="pf-name">Portfolio</span></a></li>
+      <li class="pf-secs" aria-hidden="true"></li>
+      <li><a href="/meet"><span class="pf-name">Meet</span></a></li>
+      <li class="pf-secs"><a href="/meet#sec-find-an-open-hour">Find an Open Hour</a> <span class="dot" aria-hidden="true">·</span> <a href="/meet#sec-make-an-appointment">Make an Appointment</a></li>
   </ul>
   </div>
   </div>
@@ -265,6 +271,6 @@ f(); window.addEventListener('resize',f);})();
 })();
 </script>
 <script src="jcover.js?v=33"></script>
-<script src="site.js?v=20270103b"></script>
+<script src="site.js?v=20270103d"></script>
 </body>
 </html>

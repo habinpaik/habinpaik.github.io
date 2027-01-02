@@ -644,6 +644,24 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     if (k !== cur) {
       cur = k; links.forEach(function (a, i) { a.classList.toggle('cur', i === k); });
     }
+    gauge(line);
+  }
+  /* how far down the page you are, as in the phones' menu: a 4px bar down the list's right edge, crimson as far as you
+     have read -- through each section's own row as you read that section -- the lines' grey for the rest */
+  var obar = document.createElement('span'); obar.className = 'o-bar'; obar.setAttribute('aria-hidden', 'true');
+  obar.appendChild(document.createElement('i')); nav.appendChild(obar);
+  function gauge(line) {
+    if (!ol.offsetHeight) return;
+    obar.style.top = ol.offsetTop + 'px'; obar.style.height = ol.offsetHeight + 'px';
+    var list = ol.getBoundingClientRect(), y = 0, sy = window.scrollY, reach = document.documentElement.scrollHeight - window.innerHeight + line;
+    var tops = heads.map(function (h) { return h.getBoundingClientRect().top + sy; }), at = sy + line;
+    for (var k = 0; k < heads.length; k++) {
+      if (at < tops[k]) break;
+      var next = k + 1 < heads.length ? tops[k + 1] : reach, frac = Math.max(0, Math.min(1, (at - tops[k]) / Math.max(1, next - tops[k])));
+      var row = links[k].parentNode.getBoundingClientRect(); y = row.top - list.top + frac * row.height;
+    }
+    if (window.innerHeight + sy >= document.documentElement.scrollHeight - 2) y = list.height;   /* the page's very end: all of it */
+    obar.firstChild.style.height = Math.max(0, y) + 'px';
   }
   var raf = 0; function soon() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; place(); }); }
   window.addEventListener('scroll', function () { lift(); soon(); }, { passive: true });   /* at once, so it rides up with the footer */
@@ -1046,7 +1064,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   function byWay() {
     var y = window.scrollY, dy = y - lastY; lastY = y;
     if (y <= 0) { acc = 0; swapHead(false); return; }
-    if (homeFirst && homeFirst.getBoundingClientRect().top > window.innerHeight) { acc = 0; swapHead(false); return; }   /* Home: the masthead until Education comes into sight */
+    if (homeFirst && homeFirst.getBoundingClientRect().top > headEl.getBoundingClientRect().bottom + 2) { acc = 0; swapHead(false); return; }   /* Home: the masthead until Education begins -- its title gone under the bar */
     if (!menu.hidden || !dy) return;                       /* the open contents stay with the path */
     acc = (dy > 0) === (acc > 0) ? acc + dy : dy;          /* how far in one way, without turning */
     if (acc > 8) swapHead(true); else if (acc < -8) swapHead(false);
