@@ -637,7 +637,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     var hb = head ? head.getBoundingClientRect().bottom : 0, vh = window.innerHeight;
     /* the section being read: the last whose title has passed the screen's middle (a click on the
        outline brings a title to the top, above it); at the page's very end, the last section */
-    var line = vh / 2, k = 0;   /* the reading line: the screen's middle, where the outline sits */
+    var line = hb + 2, k = 0;   /* the reading line: the menu bar's foot, as on phones -- a section is being read once its title has gone under the bar */
     heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= line) k = i; });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && heads[heads.length - 1].getBoundingClientRect().top < vh) k = heads.length - 1;
     if (pinned !== null) k = pinned;
@@ -737,6 +737,15 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
 })();
 
+/* the menu bar's height -> --head-h on every page: a section's title, jumped to, stops with its line exactly under
+   the bar's own line (css scroll-margin-top) */
+(function () {
+  var head = document.querySelector('.site-head'); if (!head) return;
+  function set() { document.documentElement.style.setProperty('--head-h', head.getBoundingClientRect().height + 'px'); }
+  set(); window.addEventListener('resize', set);
+  if (window.ResizeObserver) new ResizeObserver(set).observe(head);
+})();
+
 /* the line and shade under the menu bar: only once the page's first words have begun to pass under
    it -- not while the bar merely rests on the page's top or on the empty room above those words */
 (function () {
@@ -746,8 +755,11 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   function on() {
     if (!first) { head.classList.toggle('scrolled', window.scrollY > 1); return; }
     rng.selectNodeContents(first); var r = rng.getClientRects()[0] || first.getBoundingClientRect();
-    head.classList.toggle('scrolled', r.top < head.getBoundingClientRect().bottom);
+    var hb = head.getBoundingClientRect().bottom;
+    head.classList.toggle('scrolled', r.top < hb);
+    head.classList.toggle('on-line', titles.some(function (t) { var y = t.getBoundingClientRect().top; return y > hb - 6 && y < hb + 2; }));
   }
+  var titles = [].slice.call(document.querySelectorAll('main h2.section-title, .pre-foot h2.section-title'));
   on(); window.addEventListener('scroll', on, { passive: true });
 })();
 
@@ -1001,9 +1013,9 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   }
   function gauge() {
     var g = box.querySelector('.secs-bar'); if (!g || menu.hidden || !heads.length) return;
-    var list = g.parentNode.getBoundingClientRect(), line = window.scrollY + window.innerHeight / 2, y = 0;   /* the reading line: the screen's middle, as for the sections */
+    var list = g.parentNode.getBoundingClientRect(), line = window.scrollY + document.querySelector('.site-head').getBoundingClientRect().bottom + 2, y = 0;   /* the reading line: the bar's foot, as for the sections -- jumped to a section, the crimson stands at the top of its row */
     var tops = heads.map(function (h) { return h.getBoundingClientRect().top + window.scrollY; });
-    var mainEl = document.querySelector('main'), end = Math.min(mainEl ? mainEl.getBoundingClientRect().bottom + window.scrollY : Infinity, document.documentElement.scrollHeight - window.innerHeight / 2);
+    var mainEl = document.querySelector('main'), end = Math.min(mainEl ? mainEl.getBoundingClientRect().bottom + window.scrollY : Infinity, document.documentElement.scrollHeight - window.innerHeight + document.querySelector('.site-head').getBoundingClientRect().bottom + 2);
     for (var k = 0; k < heads.length; k++) {
       if (line < tops[k]) break;
       var next = k + 1 < heads.length ? tops[k + 1] : end, frac = Math.max(0, Math.min(1, (line - tops[k]) / Math.max(1, next - tops[k])));
@@ -1014,7 +1026,8 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   }
   function mark() {   /* the last section whose title has passed the screen's middle; at the page's very end, the last one */
     if (!held) {
-      now = -1; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= window.innerHeight / 2) now = i; });
+      var hb = document.querySelector('.site-head').getBoundingClientRect().bottom + 2;   /* the reading line: the bar's foot -- a section is where you are once its title has gone under the bar */
+      now = -1; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= hb) now = i; });
       if (at() > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = heads.length - 1;
     }
     links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
@@ -1024,6 +1037,23 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     was = now;
     btn.setAttribute('aria-label', menu.hidden ? t + ', contents' : 'Close');
     var top = now < 0; if (box.classList.contains('top') !== top) { box.classList.toggle('top', top); levelTl(); }
+    swapHead(!top);
+  }
+  /* wide screens: at the page's top the menu bar is the masthead, the name and the pages; once into the sections it
+     becomes the path, as on phones -- the masthead leaving upward and the path rising in (back up, the other way) */
+  var headEl = document.querySelector('.site-head'), wideQ = window.matchMedia('(min-width: 40.01rem)'), swapRuns = [], swapT = 0;
+  function swapHead(on) {
+    if (!headEl || headEl.classList.contains('pathed') === on) return;
+    swapRuns.forEach(function (r) { r.cancel(); }); swapRuns = []; clearTimeout(swapT);
+    headEl.classList.toggle('pathed', on);
+    if (!wideQ.matches || !headEl.animate || (calm && calm.matches) || window.scrollY < 1) { headEl.classList.remove('swapping'); if (on) level(); return; }
+    headEl.classList.add('swapping'); if (on) level();
+    var t = { duration: 320, easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'both' }, far = 30;
+    var outs = on ? [headEl.querySelector('.brand'), headEl.querySelector('.nav')] : [box], ins = on ? [box] : [headEl.querySelector('.brand'), headEl.querySelector('.nav')];
+    var d = on ? 1 : -1;
+    outs.forEach(function (el) { if (el) swapRuns.push(el.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + (-far * d) + 'px)', opacity: 0 }], t)); });
+    ins.forEach(function (el) { if (el) swapRuns.push(el.animate([{ transform: 'translateY(' + (far * d) + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], t)); });
+    swapT = setTimeout(function () { headEl.classList.remove('swapping'); swapRuns.forEach(function (r) { r.cancel(); }); swapRuns = []; }, 340);
   }
   function set(open) {
     if (open) menu.style.setProperty('--room', (window.innerHeight - box.getBoundingClientRect().bottom - 8) + 'px');

@@ -1264,7 +1264,7 @@ main.shelf-end { padding-bottom: 0; }
 .outline a { display: block; padding: 2px 0 2px var(--s3); color: var(--stone); text-decoration: none; background: none; transition: color 0s ease; }
 .outline a:hover, .outline a.cur { color: var(--ink); }
 @media (max-width: 68.75rem) { .outline-rail { display: none; } }
-h2.section-title { scroll-margin-top: calc(var(--head-h, 4rem) + var(--s5)); }
+h2.section-title { scroll-margin-top: calc(var(--head-h, 4rem) - var(--bw)); }   /* jumped to, its line lies exactly under the menu bar's line */
 
 /* Night at the end: scroll to the very bottom of a page and the cream gives way to a soft warm black
    (not pure black), the words to a soft off-white; subject colours and crimson lift so they still read.
@@ -2694,4 +2694,22 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 
 /* the outline's heading: "On" in the list's own letter, the page's name -- a series -- in the serif at the body's size */
 .outline .outline-label .o-page { font: 400 var(--t-body)/1 var(--serif); letter-spacing: -0.01em; }
+}
+
+/* a section's line lying hidden under the menu bar's line: the bar's shade gives way to the section's own, not one on the other */
+.site-head.on-line::after { opacity: 0 !important; }
+
+/* wide screens: into the sections the menu bar shows the path, as on phones, over the masthead's place (the masthead
+   kept in place, unseen, so the bar's height never changes); the arrows' ink on the column's edges */
+@media (min-width: 40.01rem) {
+  .site-head .bar { position: relative; }
+  .site-head.pathed .series, .site-head.swapping .series {
+    display: flex; flex-direction: column; justify-content: center;
+    position: absolute; top: 0; bottom: 0; left: calc(var(--gutter) + var(--inset-tight)); right: calc(var(--gutter) + var(--inset-tight));
+  }
+  .site-head.pathed .brand, .site-head.pathed .nav { visibility: hidden; }
+  .site-head.swapping .brand, .site-head.swapping .nav { visibility: visible; }
+  .site-head.swapping .bar { overflow: hidden; }
+  .site-head .turn[rel="prev"] { padding-left: 0; }
+  .site-head .turn[rel="next"] { padding-right: 0; }
 }
