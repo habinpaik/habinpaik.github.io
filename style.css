@@ -1294,7 +1294,7 @@ html.night .aclock .face, html.night .aclock line, .site-foot .aclock .face, .si
    The night colours are set again on these two, and every colour made from them is worked out again
    here (a custom property is resolved where it is declared, so :root's would stay day's) */
 .pre-foot, .site-foot, html.night, .corner.on-dark, .menu {   /* one night palette: the page at night, and Explore More and the footer always */
-  --paper: #1C1B19; --ink: #E6E3DD; --line: #3A3834; --stone: #E0DDD7; --brand-deep: #C9C6BF;
+  --paper: #1C1B19; --ink: #E6E3DD; --line: #3A3834; --stone: color-mix(in srgb, var(--ink) var(--stone-mix), var(--paper)); --brand-deep: #C9C6BF;
   --crimson: #C25466; --c-journalism: var(--crimson);
   --c-meche: #D08B4A; --c-phys: #6FA6D0; --c-math: #4DB585; --c-gensci: #4FA893; --c-classics: #A3B84E;
   --sh-strong: var(--line); --sh-light: var(--line);
@@ -1306,7 +1306,7 @@ html.night .aclock .face, html.night .aclock line, .site-foot .aclock .face, .si
   --dial-fill: #D9707F; --dial-edge: color-mix(in srgb, var(--dial-fill) 35%, var(--paper)); --dial-on: var(--paper);
   color-scheme: dark;
 }
-.pre-foot, .site-foot { background-color: var(--paper); color: var(--ink); }   /* the sweep a clear pink at night, its edge fading into the dark; hands under it go dark */
+.pre-foot, .site-foot { background-color: var(--paper); color: var(--ink); --on-dark: var(--ink); }   /* two colours in Explore More and the footer: the words' one white (on photos too) and the one grey */   /* the sweep a clear pink at night, its edge fading into the dark; hands under it go dark */
 
 /* the buffer before the footer, "Explore More": the four pages in a 2 x 2 grid, each name at its
    cell's top-left. Each cell carries the light shade on its left side only; the page you are on, and
@@ -2750,20 +2750,34 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .outline a.o-turn svg { position: absolute; left: -18px; top: 50%; width: 10px; height: 6px; margin-top: calc(-3px - .11em); fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
 @media (hover: hover) { .outline a.o-turn:hover { color: var(--ink); } }
 
-/* Explore More: the series just read, in one grey line with a tick; the next series as its card, its sections
-   beside it (under it on phones), each a way in; the one after that small -- its photo a half-size copy of the card */
-.pre-foot { --pf-grey: color-mix(in srgb, var(--ink) var(--stone-mix), var(--paper)); }
-.pre-foot .pf-read, .pre-foot .pf-then { display: flex; align-items: center; height: calc(var(--pf-card-h, 48px) / 2); margin: 0; }
-.pre-foot .pf-read { gap: 10px; margin-bottom: var(--card-gap); padding-left: var(--inset-tight); font: 400 var(--t-small)/1 var(--serif); color: var(--pf-grey); }
+/* Explore More: the series just read, in one line with a tick; a Next label; the next series as its card, its
+   sections beside it (under it on phones), each a way in; the one after that as the card's copy at half size.
+   The card 7:1 on its column's width (measured in site.js: the column, not the card, which widens under the
+   pointer); the lines beside it half the card's height */
+.pre-foot { --pf-h: calc(var(--pf-card-w, 315px) / 7); }
+.pre-foot .pf-row li:not(.pf-secs) > a { display: flex; align-items: center; box-sizing: border-box; height: var(--pf-h); min-height: 0; padding-block: 0; }
+.pre-foot .pf-read, .pre-foot .pf-next, .pre-foot .pf-then { display: flex; align-items: center; height: calc(var(--pf-h) / 2); margin: 0 0 var(--card-gap); }
+.pre-foot .pf-then { margin: var(--card-gap) 0 0; }
+.pre-foot .pf-read { gap: 10px; padding-left: var(--inset-tight); font: 400 var(--t-small)/1 var(--serif); color: var(--ink); }
 .pre-foot .pf-ok { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--t-small)/1 var(--sans); color: var(--ink); }
 .pre-foot .pf-ok svg { width: 10px; height: 7px; fill: none; stroke: var(--crimson); stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
-.pre-foot .pf-then { margin-top: var(--card-gap); }
-.pre-foot .pf-then a { all: unset; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font: 400 var(--t-small)/1 var(--serif); color: var(--ink); }
-.pre-foot .pf-then a::before, .pre-foot .pf-then a::after { content: none !important; display: none !important; }
+.pre-foot .pf-next { padding-left: var(--inset-tight); font: 600 var(--t-small)/1 var(--sans); color: var(--stone); }
+.pre-foot .pf-then a { position: relative; display: flex; align-items: center; box-sizing: border-box; width: calc(var(--pf-card-w, 315px) / 2); height: 100%; padding: 0 0 0 calc(var(--inset) / 2); overflow: hidden; background: var(--pf-img) center / cover no-repeat; color: var(--on-dark); text-decoration: none; }
+.pre-foot .pf-then a::before { content: none !important; display: none !important; }
+.pre-foot .pf-then a::after {   /* the blurred copy under the name, as on the card */
+  content: "" !important; display: block !important; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--pf-blur) center / cover no-repeat !important;
+  -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 92%); mask-image: linear-gradient(to right, #000 62%, transparent 92%);   /* at half size the name covers more of it: the frost runs under all of it */
+}
+.pre-foot .pf-then a[href="/"] { --pf-blur: url("images/explore/home-blur.webp"); }
+.pre-foot .pf-then a[href="/research"] { --pf-blur: url("images/explore/research-blur.webp"); }
+.pre-foot .pf-then a[href="/journalism"] { --pf-blur: url("images/explore/journalism-blur.webp"); }
+.pre-foot .pf-then a[href="/portfolio"] { --pf-blur: url("images/explore/portfolio-blur.webp"); }
+.pre-foot .pf-then a[href="/meet"] { --pf-blur: url("images/explore/meet-blur.webp"); }
+.pre-foot .pf-tn { position: relative; z-index: 1; font: 400 var(--t-small)/1 var(--serif); }
 .pre-foot .pf-then a:focus-visible { outline: var(--bw) solid var(--ink); outline-offset: 2px; }
-.pre-foot .pf-thumb { flex: none; width: calc(var(--pf-card-w, 315px) / 2); height: calc(var(--pf-card-h, 48px) / 2); background: var(--pf-img) center / cover no-repeat; }
 @media (hover: hover) { .pre-foot .pf-then a:hover .pf-tn { text-decoration: underline; text-decoration-color: var(--hl); text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; } }
-.pre-foot .pf-secs a { color: var(--pf-grey); }
+.pre-foot .pf-secs a { color: var(--stone); text-decoration-line: underline; text-decoration-color: var(--crimson); text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-skip-ink: auto; }   /* each section a text link of the site's own kind: its words (grey here) on the crimson underline */
+@media (hover: hover) { .pre-foot .pf-secs a:hover { color: var(--crimson); text-decoration-color: transparent; } }
 .pre-foot .pf-secs .dot { margin: 0 0.3em 0 0.526em; }   /* the dot sits against the name before it (no break there), so a line ends on a dot, never starts with one; as much room on both sides */
-.pre-foot .pf-rn, .pre-foot .pf-tn { text-box-trim: trim-both; text-box-edge: cap alphabetic; }   /* the serif names centred on their caps, level with the tick and the small photo */
+.pre-foot .pf-rn, .pre-foot .pf-tn, .pre-foot .pf-next { text-box-trim: trim-both; text-box-edge: cap alphabetic; }   /* names and label centred on their caps, level with the tick and the photos */
 
