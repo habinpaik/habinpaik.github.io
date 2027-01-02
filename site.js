@@ -955,7 +955,23 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     });
     return t;
   });
-  function fit() { say.classList.remove('tight'); say.classList.toggle('tight', atEl.scrollWidth > atEl.clientWidth + 1); }   /* both names, or where there is no room the last alone */
+  function fit() { say.classList.remove('tight'); say.classList.toggle('tight', atEl.scrollWidth > atEl.clientWidth + 1); level(); }
+  /* the capitals of the word that says where you are, on the bar's middle line, measured on this device with its
+     own font: where the baseline falls and how tall the capitals are; the separator's middle on the line too */
+  var closeEl = btn.querySelector('.m-close');
+  function capOf(el) { var cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d'); c.font = cs.fontWeight + ' ' + parseFloat(cs.fontSize) * 10 + 'px ' + cs.fontFamily; return c.measureText('H').actualBoundingBoxAscent / 10; }   /* at ten times the size: the canvas rounds to whole pixels */
+  function baseOf(el) { var s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0'; el.insertBefore(s, el.firstChild); var y = s.getBoundingClientRect().top; s.remove(); return y; }
+  function level() {
+    var bar = box.querySelector('.turns').getBoundingClientRect(); if (!bar.height || !atEl.offsetWidth) return;
+    var mid = bar.top + bar.height / 2, now0 = parseFloat(say.style.getPropertyValue('--cap-shift')) || 0;
+    var b0 = Math.round(baseOf(atEl)), shift = now0 + Math.round(mid + capOf(atEl) / 2 - b0);   /* glyphs are drawn on whole pixels: the nearest */
+    say.style.setProperty('--cap-shift', shift.toFixed(2) + 'px');
+    if (up.offsetWidth) say.style.setProperty('--sep-v', Math.round(Math.round(baseOf(up)) - mid - 4) + 'px');   /* raise the mark's 8px box so its middle sits on the line */
+    if (closeEl && closeEl.offsetWidth) { var c0 = parseFloat(closeEl.style.getPropertyValue('--close-shift')) || 0;   /* laid out even while hidden */
+      closeEl.style.setProperty('--close-shift', (c0 + Math.round(mid + capOf(closeEl) / 2 - Math.round(baseOf(closeEl)))) + 'px'); }
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
+  window.addEventListener('resize', level);   /* both names, or where there is no room the last alone */
   /* the title changes as a counter turns: reading on, the old one leaves upward and the new one rises from below;
      back up the page, the other way round. Between two sections only the section turns -- the page's name before
      it stays, and glides to its new place */
@@ -1006,7 +1022,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     if (gliding) last = y; else if (Math.abs(d) >= 8) { held = false; last = y; }
     mark();
   }
-  last = at(); move();
+  last = at(); move(); level();
   window.addEventListener('scroll', function () { if (gliding) settle(150); move(); }, { passive: true });
   document.addEventListener('pointerdown', function (e) { if (gliding && !box.contains(e.target)) { gliding = false; last = at(); } });   /* a finger on the page takes over */
   window.addEventListener('resize', function () { fit(); move(); }); window.addEventListener('load', move);

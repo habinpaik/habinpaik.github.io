@@ -2612,26 +2612,20 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .m-open:has(.up:empty) .m-ico { display: block; }
 
 /* phones, the menu bar's marks as one set: the two arrows, the menu icon and the path's separator are drawn
-   alike -- the site's 1.5px line with round ends -- the arrows and the icon each 12px tall, the separator 8px;
-   every one of them, and the words' capitals, centred on the bar's middle line (22px down a 44px bar) */
-.turn { padding: 0 20px; }                                       /* 20px on the inner side: a 47px place to press */
+   alike and square, as the house was -- a 1px line, flat ends, sharp corners -- the arrows and the icon 10px
+   tall, the separator 7px (in an 8px box); all of them on the bar's middle line, and the capitals of the word that says where
+   you are on it too (site.js measures the font on the device and sets --cap-shift and --sep-v) */
+.turn { padding: 0 20px; }                                       /* 20px on the inner side: a 46px place to press */
 .turn[rel="prev"] { padding-left: var(--gutter); }               /* the arrow's ink on the text's edge */
 .turn[rel="next"] { padding-right: var(--gutter); }
-.turn svg { width: 7px; height: 12px; overflow: visible; stroke-width: var(--bw); }
-.m-open .m-ico { flex: none; width: 16px; height: 12px; margin-right: 8px; overflow: visible; fill: none; stroke: currentColor; stroke-width: var(--bw); stroke-linecap: round; align-self: center; }
-.m-open { align-items: center; }
+.turn svg { width: 6px; height: 10px; overflow: visible; stroke-width: 1px; stroke-linecap: butt; stroke-linejoin: miter; }
+.m-open { align-items: center; position: relative; top: var(--cap-shift, 0px); }
 .m-open .up, .m-open .at { align-self: baseline; }
+.m-open .m-ico { flex: none; width: 14px; height: 10px; margin-right: 8px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1px; stroke-linecap: butt; align-self: center; position: relative; top: calc(-1 * var(--cap-shift, 0px)); }
 .m-open .up::after {
-  content: ""; display: inline-block; width: 5px; height: 8px; margin: 0 8px;
+  content: ""; display: inline-block; width: 4px; height: 8px; margin: 0 8px; vertical-align: var(--sep-v, 0px);
   background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 8'%3E%3Cpath d='M.75 .75 4.25 4 .75 7.25' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 5px 8px no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 8'%3E%3Cpath d='M.75 .75 4.25 4 .75 7.25' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 5px 8px no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8'%3E%3Cpath d='M.35 .85 3.5 4 .35 7.15' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 4px 8px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8'%3E%3Cpath d='M.35 .85 3.5 4 .35 7.15' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 4px 8px no-repeat;
 }
-/* the words share one baseline, set so the capitals of the word that says where you are sit on the middle line:
-   the page's name in the serif above the first section, the section's in the sans below it (measured: the
-   serif's capitals are 13.33px tall, the sans' 10.33px) */
-.m-open { position: relative; --cap-shift: 3px; top: var(--cap-shift); }   /* text lands on whole pixels: 3px puts the serif capitals 0.33px under the line, 2px would leave them 0.67px over */
-.m-open:has(.at.sec) { --cap-shift: 1.17px; }
-.m-open .m-ico { position: relative; top: calc(-1 * var(--cap-shift)); }   /* the marks stay on the middle line */
-.m-open .up::after { vertical-align: var(--cap-shift); }
-.m-close { position: relative; top: 1.17px; }
+.m-close { position: relative; top: var(--close-shift, 0px); }
