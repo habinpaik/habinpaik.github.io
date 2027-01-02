@@ -2491,8 +2491,6 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .vlogs:has(> .wait, > .on) > .vlog:not(.wait, .on) .film-btn { aspect-ratio: 32 / 9; }
 @media (max-width: 40rem) {
   .vlog .film-btn { aspect-ratio: 1; }
-  .vlogs:not(:has(> .wait, > .on)) .date { display: block; }   /* the date on a line of its own, so both titles stand at one height */
-  .vlogs:not(:has(> .wait, > .on)) .dash { display: none; }
 }
 @media (max-width: 40rem) {   /* phones: the film from one edge of the screen to the other, as every photo */
   .vlog.wait, .vlog.on { margin-inline: calc(-1 * var(--gutter)); }
