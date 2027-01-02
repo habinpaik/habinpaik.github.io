@@ -897,6 +897,10 @@ document.addEventListener('touchstart', function () {}, { passive: true });
       it.appendChild(a); ol.appendChild(it); return a;
     });
     li.appendChild(ol); here.after(li);
+    /* how far down the page you are: the crimson of "You are here" runs on down the right side of the sections, as
+       far as you have read -- through each section's own row as you go through that section */
+    var gaugeEl = document.createElement('span'); gaugeEl.className = 'secs-bar'; gaugeEl.setAttribute('aria-hidden', 'true');
+    gaugeEl.appendChild(document.createElement('i')); li.appendChild(gaugeEl);
   }
   var say = btn.querySelector('.m-open'), atEl = say.querySelector('.at'), up = say.querySelector('.up'), page = atEl.textContent, name = up ? up.textContent : '', now = -1;
   if (!up) { up = document.createElement('span'); up.className = 'up'; say.insertBefore(up, atEl); }   /* Home: its photo already says the name */
@@ -991,12 +995,26 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     run(keep ? atEl : say, { transform: 'translateY(' + far + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 });
     if (keep) run(up, { transform: 'translateX(' + (r0.left - up.getBoundingClientRect().left) + 'px)' }, { transform: 'none' });
   }
+  function gauge() {
+    var g = box.querySelector('.secs-bar'); if (!g || menu.hidden || !heads.length) return;
+    var list = g.parentNode.getBoundingClientRect(), line = window.scrollY + window.innerHeight / 2, y = 0;   /* the reading line: the screen's middle, as for the sections */
+    var tops = heads.map(function (h) { return h.getBoundingClientRect().top + window.scrollY; });
+    var mainEl = document.querySelector('main'), end = Math.min(mainEl ? mainEl.getBoundingClientRect().bottom + window.scrollY : Infinity, document.documentElement.scrollHeight - window.innerHeight / 2);
+    for (var k = 0; k < heads.length; k++) {
+      if (line < tops[k]) break;
+      var next = k + 1 < heads.length ? tops[k + 1] : end, frac = Math.max(0, Math.min(1, (line - tops[k]) / Math.max(1, next - tops[k])));
+      var row = links[k].parentNode.getBoundingClientRect(); y = row.top - list.top + frac * row.height;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) y = list.height;   /* the page's very end: all of it */
+    g.firstChild.style.height = Math.max(0, list.top + y - g.getBoundingClientRect().top) + 'px';
+  }
   function mark() {   /* the last section whose title has passed the screen's middle; at the page's very end, the last one */
     if (!held) {
       now = -1; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= window.innerHeight / 2) now = i; });
       if (at() > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = heads.length - 1;
     }
     links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    gauge();
     var t = now < 0 ? page : names[now], u0 = now < 0 ? '' : page;   /* above the first section the page alone, behind the menu icon; below it the page > the section */
     if (atEl.textContent !== t || up.textContent !== u0) roll(function () { atEl.textContent = t; up.textContent = u0; atEl.classList.toggle('sec', now >= 0); fit(); }, now < was ? -1 : 1);
     was = now;

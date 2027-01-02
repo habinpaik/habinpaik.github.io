@@ -2685,3 +2685,9 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 /* phones, the series menu: every section in the bold sans, as the outline beside the page on wide screens -- the one
    being read told apart by its colour alone, so nothing changes width as you read on */
 .menu .secs li a { font-weight: 600; }
+
+/* phones, the series menu: a 4px bar down the right of the sections, from the foot of "You are here" -- the crimson of
+   that tag as far as you have read, the lines' grey for the rest (site.js) */
+.menu li.secs { overflow: visible; }
+.menu .secs-bar { position: absolute; right: 0; top: calc(-1 * var(--card-gap)); bottom: 0; width: 4px; background: var(--line); pointer-events: none; }
+.menu .secs-bar i { position: absolute; left: 0; right: 0; top: 0; height: 0; background: var(--crimson); }
