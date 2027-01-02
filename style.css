@@ -2710,6 +2710,7 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
   .site-head.pathed .brand, .site-head.pathed .nav { visibility: hidden; }
   .site-head.swapping .brand, .site-head.swapping .nav { visibility: visible; }
   .site-head.swapping .bar { overflow: hidden; }
-  .site-head .turn[rel="prev"] { padding-left: 0; }
-  .site-head .turn[rel="next"] { padding-right: 0; }
+  .site-head .turn { visibility: hidden; pointer-events: none; }   /* no arrows here: the pages are in the masthead and the sections beside the page */
+  /* the name's own fade (Home's photo) must not hold it in sight for a quarter second after the masthead has gone */
+  .site-head.pathed .wordmark, .site-head.swapping .wordmark { transition: color 0s ease; }
 }
