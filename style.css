@@ -2476,7 +2476,7 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .film-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 40rem) { .film-mark { --in: var(--s4); } }
 
-/* ---- the menu on phones (wider screens keep the three words): one word at the bar's right, "Menu"; pressed, it turns to "Close" and the four pages
+/* ---- the menu on phones (wider screens keep the three words): one word at the bar's right, "Sections"; pressed, it turns to "Close" and the four pages
    open under the bar as Explore More's own cells -- the same photos, blur, names and crimson, on the
    same night ground. site.js opens and closes it ---- */
 .menu-btn {
@@ -2534,11 +2534,32 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
   .menu li a:hover { color: var(--on-dark); background: var(--pf-img) center / cover no-repeat; }
   .menu li a:hover .pf-name { text-decoration-color: var(--hl-photo); }
 }
-.menu li a[aria-current="page"], .menu li a[aria-current="page"]:hover { color: #1C1B19; background: var(--crimson); }
-.menu li a[aria-current="page"]::before, .menu li a[aria-current="page"]::after { display: none; }
-.menu li:has(a[aria-current="page"])::after {
-  content: "You are here"; position: absolute; right: var(--inset); top: 50%; transform: translateY(-50%); pointer-events: none;
-  font-family: var(--sans); font-size: var(--t-small); line-height: 1; color: #1C1B19; white-space: nowrap;
-}
 @media (max-width: 40rem) { .nav a { display: none; } }
 @media (min-width: 40.01rem) { .menu-btn, .menu { display: none; } }
+
+/* the page you are on, in Explore More and in the menu: its photo stays, set 4px into the crimson -- a thick
+   frame above, below and at the left; at the right the photo runs straight into the crimson that carries
+   "You are here", a word to a line (--yah, its width: site.js) */
+.pre-foot li:has(a[aria-current="page"]), .menu li:has(a[aria-current="page"]) { background: var(--crimson); }
+.pre-foot ul li a[aria-current="page"], .menu li a[aria-current="page"], .menu li a[aria-current="page"]:hover { color: var(--on-dark); background: none; }
+.pre-foot ul li a[aria-current="page"]::before, .pre-foot ul li a[aria-current="page"]::after,
+.menu li a[aria-current="page"]::before, .menu li a[aria-current="page"]::after {
+  content: "" !important; display: block !important; position: absolute; left: 4px; top: 4px; bottom: 4px; right: var(--yah, 45px); width: auto;
+}
+.pre-foot ul li a[aria-current="page"]::before, .menu li a[aria-current="page"]::before {
+  z-index: 0; background: var(--pf-img) center / cover no-repeat; -webkit-mask-image: none; mask-image: none;
+}
+.pre-foot ul li a[aria-current="page"]::after, .menu li a[aria-current="page"]::after {
+  z-index: 0; background: var(--pf-blur) center / cover no-repeat !important;
+  -webkit-mask-image: linear-gradient(to right, #000 18%, transparent 60%); mask-image: linear-gradient(to right, #000 18%, transparent 60%);
+}
+.pre-foot li:has(a[aria-current="page"])::after, .menu li:has(a[aria-current="page"])::after {
+  content: "You\A are\A here"; white-space: pre; position: absolute; left: calc(100% - var(--yah, 45px) + 10px); right: auto; top: 50%; transform: translateY(-50%);
+  z-index: 2; pointer-events: none; font-family: var(--sans); font-size: 12px; line-height: 1.1; color: #1C1B19;
+}
+/* Journalism's photo a little larger, from its left edge: the white card stands clear of the name */
+.pre-foot ul li a[href="/journalism"]::before, .menu li a[href="/journalism"]:not([aria-current="page"]), .menu li a[href="/journalism"]:not([aria-current="page"])::before, .menu li a[href="/journalism"][aria-current="page"]::before { background-size: 125% auto !important; background-position: 0 50% !important; }
+.pre-foot li:has(a[href="/journalism"]):not(:has(a[aria-current="page"]))::after, .pre-foot ul li a[href="/journalism"][aria-current="page"]::after, .menu li a[href="/journalism"][aria-current="page"]::after { background-size: 125% auto !important; background-position: 0 50% !important; }
+/* Explore More's cells as tall on phones as in the menu, for the three lines; the current one reaches the column's edge */
+.pre-foot ul li a { display: flex; align-items: center; min-height: 3rem; box-sizing: border-box; }
+@media (max-width: 40rem) { .pf-row { grid-template-columns: 1fr; } .pre-foot .pf-row ul { margin-right: var(--yah, 0px); } }
