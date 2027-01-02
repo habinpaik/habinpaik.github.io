@@ -723,7 +723,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     fit();
     var ht = head.getBoundingClientRect().top, brand = head.querySelector('.brand'), nav = head.querySelector('.nav');
     var two = brand && nav && nav.getBoundingClientRect().top >= brand.getBoundingClientRect().bottom - 1;   /* stacked rows */
-    head.querySelectorAll('.nav a, .wordmark').forEach(function (a) {
+    head.querySelectorAll('.menu-btn, .wordmark').forEach(function (a) {
       var top = ht;
       if (two && nav.contains(a)) top = brand.getBoundingClientRect().bottom;
       a.style.setProperty('--up', (a.getBoundingClientRect().top - top) + 'px');
@@ -914,4 +914,23 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   }
   snap(); window.addEventListener('resize', snap); window.addEventListener('load', snap);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
+})();
+
+/* the menu: the button opens and closes it; so do Esc, a press anywhere else, and leaving it with Tab.
+   The other cells stop short of the current one by "You are here" and the inset, as in Explore More */
+(function () {
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'); if (!btn || !menu) return;
+  function size() {
+    var li = menu.querySelector('li:has(a[aria-current="page"])'); if (!li || menu.hidden) return;
+    var cs = getComputedStyle(li, '::after'), c = document.createElement('canvas').getContext('2d');
+    c.font = cs.fontSize + ' ' + cs.fontFamily;
+    menu.style.setProperty('--yah', (c.measureText('You are here').width + (parseFloat(cs.right) || 14)) + 'px');
+  }
+  function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; size(); }
+  btn.addEventListener('click', function () { set(menu.hidden); });
+  document.addEventListener('pointerdown', function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+  menu.addEventListener('focusout', function (e) { if (e.relatedTarget && !menu.contains(e.relatedTarget) && !btn.contains(e.relatedTarget)) set(false); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) set(false); });   /* back to this page: closed */
+  window.addEventListener('resize', size);
 })();

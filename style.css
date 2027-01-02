@@ -1292,7 +1292,7 @@ html.night .aclock .face, html.night .aclock line, .site-foot .aclock .face, .si
 /* from the bar over Explore More down, the page is night all the time; only what lies above it turns.
    The night colours are set again on these two, and every colour made from them is worked out again
    here (a custom property is resolved where it is declared, so :root's would stay day's) */
-.pre-foot, .site-foot, html.night, .corner.on-dark {   /* one night palette: the page at night, and Explore More and the footer always */
+.pre-foot, .site-foot, html.night, .corner.on-dark, .menu {   /* one night palette: the page at night, and Explore More and the footer always */
   --paper: #1C1B19; --ink: #E6E3DD; --line: #3A3834; --stone: #E0DDD7; --brand-deep: #C9C6BF;
   --crimson: #C25466; --c-journalism: var(--crimson);
   --c-meche: #D08B4A; --c-phys: #6FA6D0; --c-math: #4DB585; --c-gensci: #4FA893; --c-classics: #A3B84E;
@@ -2484,3 +2484,68 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .film.run .film-mark { visibility: hidden; }
 .film-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 40rem) { .film-mark { --in: var(--s4); } }
+
+/* ---- the menu: one word at the bar's right, "Menu"; pressed, it turns to "Close" and the four pages
+   open under the bar as Explore More's own cells -- the same photos, blur, names and crimson, on the
+   same night ground. site.js opens and closes it ---- */
+.menu-btn {
+  position: relative; isolation: isolate; display: grid; margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+  font: inherit; line-height: inherit; color: var(--stone); text-align: right; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.menu-btn span { grid-area: 1 / 1; }   /* both words in one place: the button never changes its width */
+.menu-btn .m-close, .menu-btn[aria-expanded="true"] .m-open { visibility: hidden; }
+.menu-btn[aria-expanded="true"] .m-close { visibility: visible; }
+.menu-btn[aria-expanded="true"] { color: var(--ink); }
+.hero-on .menu-btn { color: var(--on-dark); }
+.menu-btn::before { content: ""; position: absolute; inset: -12px -14px; }   /* a larger place to press */
+.menu-btn::after {   /* the bar's light shade over the word, as over the name */
+  content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--up, var(--s2))); z-index: -1;
+  height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0;
+}
+.hero-on .menu-btn::after { background: linear-gradient(to bottom, rgba(255,255,255,.10), transparent var(--s2)); }
+.menu-btn[aria-expanded="true"]::after { opacity: 1; }
+@media (hover: hover) { .menu-btn:hover::after { opacity: 1; } }
+
+.site-head .bar { position: relative; }
+.menu {
+  --inset: 14px; --yah: 0px;
+  position: absolute; top: calc(100% + var(--bw)); right: var(--gutter); z-index: 1; box-sizing: border-box;
+  width: min(27rem, 100% - 2 * var(--gutter)); padding: var(--card-gap);   /* the cells' gap all round them too */
+  max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto;   /* a phone on its side */
+  background: var(--paper);
+}
+.menu[hidden] { display: none; }
+.menu ul { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--card-gap); }
+.menu li { position: relative; overflow: hidden; margin: 0 var(--yah) 0 0; }   /* the current cell runs on past the others, by "You are here" */
+.menu li:has(a[aria-current="page"]) { margin-right: 0; }
+.menu li a {
+  position: relative; display: flex; align-items: center; min-height: 3rem; box-sizing: border-box; margin: 0; padding: var(--inset);
+  color: var(--on-dark); text-decoration: none; background: var(--pf-img) center / cover no-repeat;
+}
+.menu li:has(a[href="/"]) { --pf-img: url("images/explore/home.webp"); --pf-blur: url("images/explore/home-blur.webp"); }
+.menu li:has(a[href="/research"]) { --pf-img: url("images/explore/research.webp"); --pf-blur: url("images/explore/research-blur.webp"); }
+.menu li:has(a[href="/journalism"]) { --pf-img: url("images/explore/journalism.webp"); --pf-blur: url("images/explore/journalism-blur.webp"); }
+.menu li:has(a[href="/portfolio"]) { --pf-img: url("images/explore/portfolio.webp"); --pf-blur: url("images/explore/portfolio-blur.webp"); }
+.menu li a::before {   /* the blurred copy under the name */
+  content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--pf-blur) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, #000 18%, transparent 60%); mask-image: linear-gradient(to right, #000 18%, transparent 60%);
+}
+.menu li a::after {   /* the light shade down the left side */
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 20px; pointer-events: none;
+  background: linear-gradient(to right, var(--sh-light), transparent var(--s2));
+}
+.menu .pf-name {
+  position: relative; z-index: 1; display: block; font-family: var(--serif); font-size: var(--t-display); line-height: 1.2;
+  text-box-trim: trim-both; text-box-edge: cap alphabetic;
+  text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none;
+}
+@media (hover: hover) {
+  .menu li a:hover { color: var(--on-dark); background: var(--pf-img) center / cover no-repeat; }
+  .menu li a:hover .pf-name { text-decoration-color: var(--hl-photo); }
+}
+.menu li a[aria-current="page"], .menu li a[aria-current="page"]:hover { color: #1C1B19; background: var(--crimson); }
+.menu li a[aria-current="page"]::before, .menu li a[aria-current="page"]::after { display: none; }
+.menu li:has(a[aria-current="page"])::after {
+  content: "You are here"; position: absolute; right: var(--inset); top: 50%; transform: translateY(-50%); pointer-events: none;
+  font-family: var(--sans); font-size: var(--t-small); line-height: 1; color: #1C1B19; white-space: nowrap;
+}

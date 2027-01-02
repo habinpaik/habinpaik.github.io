@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20270102d">
+<link rel="stylesheet" href="style.css?v=20270102i">
 <script>
 /* Portfolio cover, decided before anything else loads: which pair to show, and which size of
    photo this screen needs -- so those downloads start first, at the top of the page. */
@@ -59,10 +59,16 @@ f(); window.addEventListener('resize',f);})();
 <header class="site-head">
   <div class="wrap bar">
     <span class="brand"><a class="wordmark" aria-label="Habin Paik 백하빈" href="/#closed"><svg class="back-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg class="home-ico" viewBox="0 0 24 16" aria-hidden="true"><path d="M.5 7.6 12 .8l11.5 6.8"/><path d="M3.5 5.6v9.9h17V5.6"/><path d="M9.5 15.5v-6h5v6"/></svg><span class="nm"><span class="enm">Habin Paik</span> <span class="ko" lang="ko">백하빈</span></span></a></span>
-    <nav class="nav" aria-label="Primary">
-      <a href="/research">Research</a>
-      <a href="/journalism">Journalism</a>
-      <a href="/portfolio" aria-current="page">Portfolio</a>
+    <div class="nav">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="m-open">Menu</span><span class="m-close">Close</span></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Primary" hidden>
+      <ul>
+        <li><a href="/"><span class="pf-name">Home</span></a></li>
+        <li><a href="/research"><span class="pf-name">Research</span></a></li>
+        <li><a href="/journalism"><span class="pf-name">Journalism</span></a></li>
+        <li><a href="/portfolio" aria-current="page"><span class="pf-name">Portfolio</span></a></li>
+      </ul>
     </nav>
   </div>
 </header>
@@ -247,6 +253,6 @@ f(); window.addEventListener('resize',f);})();
 })();
 </script>
 <script src="jcover.js?v=33"></script>
-<script src="site.js?v=20261212g"></script>
+<script src="site.js?v=20270102a"></script>
 </body>
 </html>
