@@ -1042,10 +1042,11 @@ document.addEventListener('touchstart', function () {}, { passive: true });
      it is the masthead, the name and the pages, and at the very top always the masthead. The masthead leaves upward
      as the path rises in, and back the other way; a few pixels of jitter change nothing */
   var headEl = document.querySelector('.site-head'), wideQ = window.matchMedia('(min-width: 40.01rem)'), swapRuns = [], swapT = 0;
-  var lastY = window.scrollY, acc = 0;
+  var lastY = window.scrollY, acc = 0, homeFirst = document.body.classList.contains('home') ? heads[0] : null;
   function byWay() {
     var y = window.scrollY, dy = y - lastY; lastY = y;
     if (y <= 0) { acc = 0; swapHead(false); return; }
+    if (homeFirst && homeFirst.getBoundingClientRect().top > window.innerHeight) { acc = 0; swapHead(false); return; }   /* Home: the masthead until Education comes into sight */
     if (!menu.hidden || !dy) return;                       /* the open contents stay with the path */
     acc = (dy > 0) === (acc > 0) ? acc + dy : dy;          /* how far in one way, without turning */
     if (acc > 8) swapHead(true); else if (acc < -8) swapHead(false);
