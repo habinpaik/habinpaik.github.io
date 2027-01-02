@@ -2501,7 +2501,7 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 @media (prefers-reduced-motion: reduce) { .vlog, .vlog .frost, .vlog .film-btn::after, .vlog-head { transition: none; } }
 
 /* ---- phones (wider screens keep the three words at the top): a bar floating at the foot of the screen --
-   the page before, "Series", the page after. "Series" turns to "Close" and opens the four pages above the bar
+   the page before, where you are, the page after. The middle turns to "Close" and opens the four pages above the bar
    as Explore More's own cells, on the same night ground, with the sections of the page you are on under its
    cell. site.js opens and closes it, and takes it away while the page is read on ---- */
 .series {
@@ -2524,6 +2524,10 @@ span.turn { color: color-mix(in srgb, var(--ink) 30%, var(--paper)); }   /* the 
 }
 .turn + .menu-btn { border: solid var(--line); border-width: 0 var(--bw); }
 .menu-btn span { grid-area: 1 / 1; }
+.menu-btn .m-open:not(.sec) { padding-top: 2px; }   /* the serif sits a pixel high in its line: on the sans titles' middle */
+/* series (the pages) in the serif, sections in the sans, here as on the pages themselves */
+.menu-btn .m-open.sec, .menu-btn .m-close { font: 600 var(--t-small)/1.25 var(--sans); }
+.menu-btn .m-open.sec { padding: 0 8px; text-wrap: balance; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }   /* a long title on two lines */
 .menu-btn .m-close, .menu-btn[aria-expanded="true"] .m-open { visibility: hidden; }
 .menu-btn[aria-expanded="true"] .m-close { visibility: visible; }
 

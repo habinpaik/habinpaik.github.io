@@ -915,7 +915,8 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
 })();
 
-/* phones: the floating bar at the foot of the screen. Its middle, "Series", opens the four pages, and under
+/* phones: the floating bar at the foot of the screen. Its middle says where you are -- the
+   section being read, or above the first one the page's own name -- and opens the four pages, and under
    the page you are on, that page's own sections; Esc, a press anywhere else, and leaving it with Tab close it */
 (function () {
   var box = document.querySelector('.series'), btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'); if (!box || !btn || !menu) return;
@@ -933,11 +934,15 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     });
     li.appendChild(ol); here.after(li);
   }
+  var say = btn.querySelector('.m-open'), page = say.textContent, names = heads.map(function (h) { return h.textContent.trim().replace(/\s*\d{4}(\s*[–-]\s*(\d{4}|present))?$/, ''); });
   function mark() {   /* the section being read: the last whose title has passed the screen's middle */
     var k = -1; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= window.innerHeight / 2) k = i; });
     links.forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    var t = k < 0 ? page : names[k]; if (say.textContent !== t) say.textContent = t;
+    say.classList.toggle('sec', k >= 0);
+    btn.setAttribute('aria-label', menu.hidden ? t + ', contents' : 'Close');
   }
-  function set(open) { if (open) mark(); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; }
+  function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; mark(); }
   btn.addEventListener('click', function () { set(menu.hidden); });
   document.addEventListener('pointerdown', function (e) { if (!menu.hidden && !box.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
@@ -948,7 +953,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   var last = 0, off = false, cells = document.querySelector('.pf-row');
   function at() { return Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight)); }   /* not the bounce past either end */
   function move() {
-    var y = at(), d = y - last;
+    var y = at(), d = y - last; mark();
     if (Math.abs(d) >= 8 || y === 0) { off = d > 0; last = y; }
     box.classList.toggle('away', menu.hidden && (off || !!(cells && cells.getBoundingClientRect().top < window.innerHeight)));
   }
