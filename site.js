@@ -854,15 +854,16 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
 })();
 
-/* Explore More and the phones' menu: the current cell runs past the others by its label, "You are here"
-   in three lines: the widest word and 10px on either side of it */
+/* Explore More: the current cell runs past the others by "You are here" plus the inset; the label's
+   first letter's ink starts on the others' right edge */
 (function () {
   var li = document.querySelector('.pre-foot li:has(a[aria-current="page"])'); if (!li) return;
   function set() {
     var cs = getComputedStyle(li, '::after'), c = document.createElement('canvas').getContext('2d');
     c.font = cs.fontSize + ' ' + cs.fontFamily;
-    var w = Math.max.apply(null, ['You', 'are', 'here'].map(function (t) { return c.measureText(t).width; }));
-    [].forEach.call(document.querySelectorAll('.pre-foot, .menu'), function (e) { e.style.setProperty('--yah', (w + 20).toFixed(2) + 'px'); });
+    var m = c.measureText('You are here'), inset = parseFloat(getComputedStyle(li.closest('.pre-foot')).getPropertyValue('--inset')) || 14;
+    li.style.setProperty('--yah', (m.width + inset) + 'px');
+    li.style.setProperty('--yah-ink', (-m.actualBoundingBoxLeft) + 'px');   /* the Y's left side bearing */
   }
   set(); window.addEventListener('resize', set);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
@@ -915,13 +916,21 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
 })();
 
-/* the menu on phones: the button opens and closes it; so do Esc, a press anywhere else, and leaving it with Tab */
+/* the menu on phones: the button opens and closes it; so do Esc, a press anywhere else, and leaving it with Tab.
+   The other cells stop short of the current one by "You are here" and the inset, as in Explore More */
 (function () {
   var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'); if (!btn || !menu) return;
-  function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; }
+  function size() {
+    var li = menu.querySelector('li:has(a[aria-current="page"])'); if (!li || menu.hidden) return;
+    var cs = getComputedStyle(li, '::after'), c = document.createElement('canvas').getContext('2d');
+    c.font = cs.fontSize + ' ' + cs.fontFamily;
+    menu.style.setProperty('--yah', (c.measureText('You are here').width + (parseFloat(cs.right) || 14)) + 'px');
+  }
+  function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; size(); }
   btn.addEventListener('click', function () { set(menu.hidden); });
   document.addEventListener('pointerdown', function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
   menu.addEventListener('focusout', function (e) { if (e.relatedTarget && !menu.contains(e.relatedTarget) && !btn.contains(e.relatedTarget)) set(false); });
   window.addEventListener('pageshow', function (e) { if (e.persisted) set(false); });   /* back to this page: closed */
+  window.addEventListener('resize', size);
 })();
