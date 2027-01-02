@@ -854,7 +854,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
 })();
 
-/* Explore More and the phones' menu: the current cell runs past the others by its label, "You are here",
+/* Explore More: the current cell runs past the others by its label, "You are here",
    and 10px on either side of it */
 (function () {
   var li = document.querySelector('.pre-foot li:has(a[aria-current="page"])'); if (!li) return;
@@ -862,7 +862,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     var cs = getComputedStyle(li, '::after'), c = document.createElement('canvas').getContext('2d');
     c.font = cs.fontSize + ' ' + cs.fontFamily;
     var w = c.measureText('You are here').width;
-    [].forEach.call(document.querySelectorAll('.pre-foot, .menu'), function (e) { e.style.setProperty('--yah', (w + 20).toFixed(2) + 'px'); });
+    li.closest('.pre-foot').style.setProperty('--yah', (w + 20).toFixed(2) + 'px');
   }
   set(); window.addEventListener('resize', set);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);

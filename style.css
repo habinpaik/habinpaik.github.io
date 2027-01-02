@@ -2499,16 +2499,15 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 
 .site-head .bar { position: relative; }
 .menu {
-  --inset: 14px; --yah: 0px;
+  --inset: 14px;
   position: absolute; top: calc(100% + var(--bw)); right: var(--gutter); z-index: 1; box-sizing: border-box;
-  width: min(27rem, 100% - 2 * var(--gutter)); padding: var(--card-gap);   /* the cells' gap all round them too */
+  width: calc(219px + 2 * var(--card-gap)); padding: var(--card-gap);   /* the cells' gap all round them too */
   max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto;   /* a phone on its side */
   background: var(--paper);
 }
 .menu[hidden] { display: none; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--card-gap); }
-.menu li { position: relative; overflow: hidden; margin: 0 var(--yah) 0 0; }   /* the current cell runs on past the others, by "You are here" */
-.menu li:has(a[aria-current="page"]) { margin-right: 0; }
+.menu li { position: relative; overflow: hidden; margin: 0; }
 .menu li a {
   position: relative; display: flex; align-items: center; min-height: 3rem; box-sizing: border-box; margin: 0; padding: var(--inset);
   color: var(--on-dark); text-decoration: none; background: var(--pf-img) center / cover no-repeat;
@@ -2562,3 +2561,8 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .pre-foot li:has(a[href="/journalism"]):not(:has(a[aria-current="page"]))::after, .pre-foot ul li a[href="/journalism"][aria-current="page"]::after, .menu li a[href="/journalism"][aria-current="page"]::after { background-size: 125% auto !important; background-position: 0 50% !important; }
 /* phones: Explore More's cells as tall as the menu's; its current cell ends on the column's edge */
 @media (max-width: 40rem) { .pre-foot ul li a { display: flex; align-items: center; min-height: 3rem; box-sizing: border-box; } .pf-row:has(a[aria-current="page"]) { grid-template-columns: 1fr; } .pre-foot .pf-row:has(a[aria-current="page"]) ul { margin-right: var(--yah, 102px); } }
+/* the menu: all four cells one width, so "You are here" is a small crimson tag in the lower right corner of the photo */
+.menu li a[aria-current="page"]::before, .menu li a[aria-current="page"]::after { right: 0; }
+.menu li:has(a[aria-current="page"])::after {
+  top: auto; bottom: 0; transform: none; width: auto; padding: 5px 7px; background: var(--crimson); font-size: 12px; line-height: 1;
+}
