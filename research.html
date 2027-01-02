@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20270102x">
+<link rel="stylesheet" href="style.css?v=20270102y">
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png?v=5" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
@@ -23,23 +23,6 @@
   <meta name="twitter:image" content="https://hpaik.me/images/og.jpg">
 </head>
 <body>
-<!-- phones: the floating bar -- a section back, where you are (opens the list of series), a section on -->
-<div class="series">
-  <nav class="menu" id="menu" aria-label="Series" hidden>
-    <ul>
-      <li><a href="/"><span class="pf-name">Home</span></a></li>
-      <li><a href="/research" aria-current="page"><span class="pf-name">Research</span></a></li>
-      <li><a href="/journalism"><span class="pf-name">Journalism</span></a></li>
-      <li><a href="/portfolio"><span class="pf-name">Portfolio</span></a></li>
-    </ul>
-  </nav>
-  <div class="turns">
-    <a class="turn" rel="prev" href="/" aria-label="Previous: Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="m-open">Research</span><span class="m-close">Close</span></button>
-    <a class="turn" rel="next" href="/journalism" aria-label="Next: Journalism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-  </div>
-</div>
-
 <script>
 /* 스크롤바 폭 측정: 전체 폭 패널이 스크롤바만큼 밀리지 않게 */
 (function(){function f(){document.documentElement.style.setProperty('--sbw',(window.innerWidth-document.documentElement.getBoundingClientRect().width)+'px');}
@@ -55,6 +38,22 @@ f(); window.addEventListener('resize',f);})();
       <a href="/journalism">Journalism</a>
       <a href="/portfolio">Portfolio</a>
     </nav>
+    <!-- phones: a section back, where you are (opens the list of series), a section on -->
+    <div class="series">
+      <div class="turns">
+        <a class="turn" rel="prev" href="/" aria-label="Previous: Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="m-open"><span class="up">Habin Paik</span><span class="at">Research</span></span><span class="m-close">Close</span></button>
+        <a class="turn" rel="next" href="/journalism" aria-label="Next: Journalism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <nav class="menu" id="menu" aria-label="Series" hidden>
+        <ul>
+          <li><a href="/"><span class="pf-name">Home</span></a></li>
+          <li><a href="/research" aria-current="page"><span class="pf-name">Research</span></a></li>
+          <li><a href="/journalism"><span class="pf-name">Journalism</span></a></li>
+          <li><a href="/portfolio"><span class="pf-name">Portfolio</span></a></li>
+        </ul>
+      </nav>
+    </div>
   </div>
 </header>
 
@@ -716,6 +715,6 @@ f(); window.addEventListener('resize',f);})();
   drawBoards();
 })();
 </script>
-<script src="site.js?v=20270102x"></script>
+<script src="site.js?v=20270102y"></script>
 </body>
 </html>

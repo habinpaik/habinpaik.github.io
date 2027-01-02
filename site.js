@@ -915,12 +915,11 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
 })();
 
-/* phones: the floating bar at the foot of the screen. Its middle says where you are -- the
-   section being read, or above the first one the page's own name -- and opens the four pages, and under
-   the page you are on, that page's own sections; Esc, a press anywhere else, and leaving it with Tab close it */
+/* phones: the menu bar. Its middle says where you are as a path -- the page and the section being read, or above
+   the first section the name and the page -- and opens the four pages, with this page's own sections under it;
+   Esc, a press anywhere else, and leaving it with Tab close it. Its arrows go a section back or on */
 (function () {
   var box = document.querySelector('.series'), btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'); if (!box || !btn || !menu) return;
-  if (/SamsungBrowser/i.test(navigator.userAgent)) box.classList.add('samsung');
   /* the sections, from the page's own titles (without a trailing year) */
   var heads = [].slice.call(document.querySelectorAll('main h2.section-title')), here = menu.querySelector('li:has(a[aria-current="page"])'), links = [];
   var names = heads.map(function (h) {
@@ -937,8 +936,10 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     });
     li.appendChild(ol); here.after(li);
   }
-  var say = btn.querySelector('.m-open'), page = say.textContent, now = -1;   /* now: the section being read, -1 above the first */
-  /* after a jump the bar holds to its section and stays in sight, until the reader scrolls */
+  var say = btn.querySelector('.m-open'), atEl = say.querySelector('.at'), up = say.querySelector('.up'), page = atEl.textContent, name = up ? up.textContent : '', now = -1;
+  if (!up) { up = document.createElement('span'); up.className = 'up'; say.insertBefore(up, atEl); }   /* Home: its photo already says the name */
+     /* now: the section being read, -1 above the first */
+  /* after a jump the bar holds to its section until the reader scrolls: a short last section may never reach the top */
   var held = false, gliding = false, rest = 0;
   function settle(ms) { clearTimeout(rest); rest = setTimeout(function () { gliding = false; last = at(); }, ms); }
   function go(k) {
@@ -954,14 +955,15 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     });
     return t;
   });
+  function fit() { say.classList.remove('tight'); say.classList.toggle('tight', atEl.scrollWidth > atEl.clientWidth + 1); }   /* both names, or where there is no room the last alone */
   function mark() {   /* the last section whose title has passed the screen's middle; at the page's very end, the last one */
     if (!held) {
       now = -1; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= window.innerHeight / 2) now = i; });
       if (at() > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = heads.length - 1;
     }
     links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-    var t = now < 0 ? page : names[now]; if (say.textContent !== t) say.textContent = t;
-    say.classList.toggle('sec', now >= 0);
+    var t = now < 0 ? page : names[now], u0 = now < 0 ? name : page;
+    if (atEl.textContent !== t || up.textContent !== u0) { atEl.textContent = t; up.textContent = u0; atEl.classList.toggle('sec', now >= 0); fit(); }
     btn.setAttribute('aria-label', menu.hidden ? t + ', contents' : 'Close');
     turns.forEach(function (u) {
       var k = now + u.d, within = k >= -1 && k < heads.length, href = within ? (k < 0 ? '#' : '#' + heads[k].id) : u.href;
@@ -969,25 +971,25 @@ document.addEventListener('touchstart', function () {}, { passive: true });
       u.a.setAttribute('aria-label', within ? (u.d > 0 ? 'Next: ' : 'Previous: ') + (k < 0 ? page : names[k]) : u.name);
     });
   }
-  function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; mark(); }
+  function set(open) {
+    if (open) menu.style.setProperty('--room', (window.innerHeight - box.getBoundingClientRect().bottom - 8) + 'px');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; mark();
+  }
   btn.addEventListener('click', function () { set(menu.hidden); });
   document.addEventListener('pointerdown', function (e) { if (!menu.hidden && !box.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
   box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
   window.addEventListener('pageshow', function (e) { if (e.persisted) set(false); });   /* back to this page: closed */
-  /* reading on, the bar steps out of the way; a little back up, it returns. Over Explore More, which shows
-     the same four pages, it stays away */
-  var last = 0, off = false, cells = document.querySelector('.pf-row');
+  var last = 0;
   function at() { return Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight)); }   /* not the bounce past either end */
   function move() {
     var y = at(), d = y - last;
-    if (gliding) { off = false; last = y; }
-    else if (Math.abs(d) >= 8 || y === 0) { if (d) held = false; off = d > 0; last = y; }
+    if (gliding) last = y; else if (Math.abs(d) >= 8) { held = false; last = y; }
     mark();
-    box.classList.toggle('away', menu.hidden && !held && (off || !!(cells && cells.getBoundingClientRect().top < window.innerHeight)));
   }
   last = at(); move();
   window.addEventListener('scroll', function () { if (gliding) settle(150); move(); }, { passive: true });
   document.addEventListener('pointerdown', function (e) { if (gliding && !box.contains(e.target)) { gliding = false; last = at(); } });   /* a finger on the page takes over */
-  window.addEventListener('resize', move); window.addEventListener('load', move);
+  window.addEventListener('resize', function () { fit(); move(); }); window.addEventListener('load', move);
+  fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
