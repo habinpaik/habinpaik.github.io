@@ -2477,11 +2477,11 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .film-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 40rem) { .film-mark { --in: var(--s4); } }
 
-/* Vlog: two films side by side, each a card of the card news (.blur-card: its shape, band and words) with the play mark
-   at its upper right. The one pressed takes the whole width, at the film's own shape; the other waits under it as a
+/* Vlog: two films side by side, each at the film's own shape (square on phones), with the words, their band and the insets
+   of the card news (.blur-card) and the play mark at its upper right. The one pressed takes the whole width, at the film's own shape; the other waits under it as a
    wide strip */
 .vlogs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--card-gap); margin: var(--s6) 0; }
-.vlog .film-btn { font: inherit; letter-spacing: inherit; background: var(--brand-deep); }
+.vlog .film-btn { aspect-ratio: 16 / 9; font: inherit; letter-spacing: inherit; background: var(--brand-deep); }
 .vlog .film-mark { --in: var(--inset); left: auto; right: var(--in); bottom: auto; top: var(--in); font: 600 var(--t-small)/1 var(--sans); letter-spacing: 0; }
 .vlog :is(.cap, .frost) { transition: opacity .3s ease; }
 .vlog.wait :is(.cap, .frost) { opacity: 0; }   /* opening: the photo by itself */
@@ -2489,6 +2489,11 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .vlog.wait, .vlog.on { order: -1; }   /* the film opens where the pair stood */
 .vlog:is(.wait, .on) .film-btn { aspect-ratio: 16 / 9; }
 .vlogs:has(> .wait, > .on) > .vlog:not(.wait, .on) .film-btn { aspect-ratio: 32 / 9; }
+@media (max-width: 40rem) {
+  .vlog .film-btn { aspect-ratio: 1; }
+  .vlogs:not(:has(> .wait, > .on)) .date { display: block; }   /* the date on a line of its own, so both titles stand at one height */
+  .vlogs:not(:has(> .wait, > .on)) .dash { display: none; }
+}
 @media (max-width: 40rem) {   /* phones: the film from one edge of the screen to the other, as every photo */
   .vlog.wait, .vlog.on { margin-inline: calc(-1 * var(--gutter)); }
   .vlogs:has(> .wait, > .on) > .vlog:not(.wait, .on) .film-btn { aspect-ratio: 5 / 2; }
