@@ -956,6 +956,24 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     return t;
   });
   function fit() { say.classList.remove('tight'); say.classList.toggle('tight', atEl.scrollWidth > atEl.clientWidth + 1); }   /* both names, or where there is no room the last alone */
+  /* the title changes as a counter turns: reading on, the old one leaves upward and the new one rises from below;
+     back up the page, the other way round. Between two sections only the section turns -- the page's name before
+     it stays, and glides to its new place */
+  var was = -1, ghost = null, runs = [], calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  function roll(change, dir) {
+    runs.forEach(function (r) { r.cancel(); }); runs = []; if (ghost) { ghost.remove(); ghost = null; }
+    if (!say.animate || (calm && calm.matches) || !menu.hidden || !btn.offsetWidth) { change(); return; }
+    var old = say.cloneNode(true), before = up.textContent, x0 = up.getBoundingClientRect().left;
+    change();
+    var keep = before && before === up.textContent && up.offsetWidth && !old.classList.contains('tight');
+    old.classList.add('ghost'); old.setAttribute('aria-hidden', 'true'); btn.appendChild(old); ghost = old;
+    if (keep) old.querySelector('.up').style.visibility = 'hidden';
+    var t = { duration: 320, easing: 'cubic-bezier(.3, .7, .2, 1)' }, far = 30 * dir;
+    function run(el, a, b) { var r = el.animate([a, b], t); runs.push(r); return r; }
+    run(keep ? old.querySelector('.at') : old, { transform: 'none', opacity: 1 }, { transform: 'translateY(' + -far + 'px)', opacity: 0 }).onfinish = function () { old.remove(); if (ghost === old) ghost = null; };
+    run(keep ? atEl : say, { transform: 'translateY(' + far + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 });
+    if (keep) run(up, { transform: 'translateX(' + (x0 - up.getBoundingClientRect().left) + 'px)' }, { transform: 'none' });
+  }
   function mark() {   /* the last section whose title has passed the screen's middle; at the page's very end, the last one */
     if (!held) {
       now = -1; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= window.innerHeight / 2) now = i; });
@@ -963,7 +981,8 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     }
     links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     var t = now < 0 ? page : names[now], u0 = now < 0 ? name : page;
-    if (atEl.textContent !== t || up.textContent !== u0) { atEl.textContent = t; up.textContent = u0; atEl.classList.toggle('sec', now >= 0); fit(); }
+    if (atEl.textContent !== t || up.textContent !== u0) roll(function () { atEl.textContent = t; up.textContent = u0; atEl.classList.toggle('sec', now >= 0); fit(); }, now < was ? -1 : 1);
+    was = now;
     btn.setAttribute('aria-label', menu.hidden ? t + ', contents' : 'Close');
     turns.forEach(function (u) {
       var k = now + u.d, within = k >= -1 && k < heads.length, href = within ? (k < 0 ? '#' : '#' + heads[k].id) : u.href;

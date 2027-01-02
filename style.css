@@ -2515,7 +2515,9 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .menu-btn {
   display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
   color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  overflow: hidden;   /* a turning title goes out and comes in at the bar's edges */
 }
+.menu-btn .ghost { pointer-events: none; }
 .menu-btn > span { grid-area: 1 / 1; white-space: nowrap; }
 .menu-btn .m-close, .menu-btn[aria-expanded="true"] .m-open { visibility: hidden; }
 .menu-btn[aria-expanded="true"] .m-close { visibility: visible; }
