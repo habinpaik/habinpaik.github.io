@@ -959,23 +959,30 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   /* the capitals of the word that says where you are, on the bar's middle line, measured on this device with its
      own font: where the baseline falls and how tall the capitals are; the separator's middle on the line too */
   var closeEl = btn.querySelector('.m-close');
+  var runs = [];   /* the turning title's animations under way */
   function capOf(el) { var cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d'); c.font = cs.fontWeight + ' ' + parseFloat(cs.fontSize) * 10 + 'px ' + cs.fontFamily; return c.measureText('H').actualBoundingBoxAscent / 10; }   /* at ten times the size: the canvas rounds to whole pixels */
   function baseOf(el) { var s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0'; el.insertBefore(s, el.firstChild); var y = s.getBoundingClientRect().top; s.remove(); return y; }
+  var later = 0;
   function level() {
+    /* never while the title turns: the word is then up to 30px off its place, and that would be taken for its place.
+       (A phone's address bar sliding away fires resize at just that moment.) Once it has come to rest, then */
+    clearTimeout(later);
+    if (runs.some(function (r) { return r.playState === 'running'; })) { later = setTimeout(level, 120); return; }
+    /* and from nothing each time, so that no error is ever carried on into the next */
+    say.style.setProperty('--cap-shift', '0px'); say.style.setProperty('--sep-v', '0px'); if (closeEl) closeEl.style.setProperty('--close-shift', '0px');
     var bar = box.querySelector('.turns').getBoundingClientRect(); if (!bar.height || !atEl.offsetWidth) return;
-    var mid = bar.top + bar.height / 2, now0 = parseFloat(say.style.getPropertyValue('--cap-shift')) || 0;
-    var b0 = Math.round(baseOf(atEl)), shift = now0 + Math.round(mid + capOf(atEl) / 2 - b0);   /* glyphs are drawn on whole pixels: the nearest */
+    var mid = bar.top + bar.height / 2;
+    var b0 = Math.round(baseOf(atEl)), shift = Math.round(mid + capOf(atEl) / 2 - b0);   /* glyphs are drawn on whole pixels: the nearest */
     say.style.setProperty('--cap-shift', shift.toFixed(2) + 'px');
     if (up.offsetWidth) say.style.setProperty('--sep-v', Math.round(Math.round(baseOf(up)) - mid - 4) + 'px');   /* raise the mark's 8px box so its middle sits on the line */
-    if (closeEl && closeEl.offsetWidth) { var c0 = parseFloat(closeEl.style.getPropertyValue('--close-shift')) || 0;   /* laid out even while hidden */
-      closeEl.style.setProperty('--close-shift', (c0 + Math.round(mid + capOf(closeEl) / 2 - Math.round(baseOf(closeEl)))) + 'px'); }
+    if (closeEl && closeEl.offsetWidth) closeEl.style.setProperty('--close-shift', Math.round(mid + capOf(closeEl) / 2 - Math.round(baseOf(closeEl))) + 'px');   /* laid out even while hidden */
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
   window.addEventListener('resize', level);   /* both names, or where there is no room the last alone */
   /* the title changes as a counter turns: reading on, the old one leaves upward and the new one rises from below;
      back up the page, the other way round. Between two sections only the section turns -- the page's name before
      it stays, and glides to its new place */
-  var was = -1, ghost = null, runs = [], calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var was = -1, ghost = null, calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   function roll(change, dir) {
     runs.forEach(function (r) { r.cancel(); }); runs = []; if (ghost) { ghost.remove(); ghost = null; }
     if (!say.animate || (calm && calm.matches) || !menu.hidden || !btn.offsetWidth) { change(); return; }
