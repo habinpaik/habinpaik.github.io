@@ -723,7 +723,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     fit();
     var ht = head.getBoundingClientRect().top, brand = head.querySelector('.brand'), nav = head.querySelector('.nav');
     var two = brand && nav && nav.getBoundingClientRect().top >= brand.getBoundingClientRect().bottom - 1;   /* stacked rows */
-    head.querySelectorAll('.nav a, .menu-btn, .wordmark').forEach(function (a) {
+    head.querySelectorAll('.nav a, .wordmark').forEach(function (a) {
       var top = ht;
       if (two && nav.contains(a)) top = brand.getBoundingClientRect().bottom;
       a.style.setProperty('--up', (a.getBoundingClientRect().top - top) + 'px');
@@ -915,13 +915,41 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
 })();
 
-/* the menu on phones: the button opens and closes it; so do Esc, a press anywhere else, and leaving it with Tab */
+/* phones: the floating bar at the foot of the screen. Its middle, "Series", opens the four pages, and under
+   the page you are on, that page's own sections; Esc, a press anywhere else, and leaving it with Tab close it */
 (function () {
-  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'); if (!btn || !menu) return;
-  function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; }
+  var box = document.querySelector('.series'), btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'); if (!box || !btn || !menu) return;
+  /* the sections, from the page's own titles (without a trailing year) */
+  var heads = [].slice.call(document.querySelectorAll('main h2.section-title')), here = menu.querySelector('li:has(a[aria-current="page"])'), links = [];
+  if (here && heads.length) {
+    var li = document.createElement('li'), ol = document.createElement('ol'); li.className = 'secs'; ol.setAttribute('aria-label', 'Sections');
+    links = heads.map(function (h) {
+      if (!h.id) h.id = 'sec-' + h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      var it = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.id; a.textContent = h.textContent.trim().replace(/\s*\d{4}(\s*[–-]\s*(\d{4}|present))?$/, '');
+      a.addEventListener('click', function (e) { e.preventDefault(); set(false); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      it.appendChild(a); ol.appendChild(it); return a;
+    });
+    li.appendChild(ol); here.after(li);
+  }
+  function mark() {   /* the section being read: the last whose title has passed the screen's middle */
+    var k = -1; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= window.innerHeight / 2) k = i; });
+    links.forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  function set(open) { if (open) mark(); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; }
   btn.addEventListener('click', function () { set(menu.hidden); });
-  document.addEventListener('pointerdown', function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) set(false); });
+  document.addEventListener('pointerdown', function (e) { if (!menu.hidden && !box.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
-  menu.addEventListener('focusout', function (e) { if (e.relatedTarget && !menu.contains(e.relatedTarget) && !btn.contains(e.relatedTarget)) set(false); });
+  box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
   window.addEventListener('pageshow', function (e) { if (e.persisted) set(false); });   /* back to this page: closed */
+  /* reading on, the bar steps out of the way; a little back up, it returns. Over Explore More, which shows
+     the same four pages, it stays away */
+  var last = 0, off = false, cells = document.querySelector('.pf-row');
+  function at() { return Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight)); }   /* not the bounce past either end */
+  function move() {
+    var y = at(), d = y - last;
+    if (Math.abs(d) >= 8 || y === 0) { off = d > 0; last = y; }
+    box.classList.toggle('away', menu.hidden && (off || !!(cells && cells.getBoundingClientRect().top < window.innerHeight)));
+  }
+  last = at(); move(); window.addEventListener('scroll', move, { passive: true }); window.addEventListener('resize', move); window.addEventListener('load', move);
 })();

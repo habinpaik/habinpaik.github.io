@@ -1292,7 +1292,7 @@ html.night .aclock .face, html.night .aclock line, .site-foot .aclock .face, .si
 /* from the bar over Explore More down, the page is night all the time; only what lies above it turns.
    The night colours are set again on these two, and every colour made from them is worked out again
    here (a custom property is resolved where it is declared, so :root's would stay day's) */
-.pre-foot, .site-foot, html.night, .corner.on-dark, .menu {   /* one night palette: the page at night, and Explore More and the footer always */
+.pre-foot, .site-foot, html.night, .corner.on-dark, .series {   /* one night palette: the page at night, and Explore More and the footer always */
   --paper: #1C1B19; --ink: #E6E3DD; --line: #3A3834; --stone: #E0DDD7; --brand-deep: #C9C6BF;
   --crimson: #C25466; --c-journalism: var(--crimson);
   --c-meche: #D08B4A; --c-phys: #6FA6D0; --c-math: #4DB585; --c-gensci: #4FA893; --c-classics: #A3B84E;
@@ -2476,34 +2476,35 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .film-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 40rem) { .film-mark { --in: var(--s4); } }
 
-/* ---- the menu on phones (wider screens keep the three words): one word at the bar's right, "Sections"; pressed, it turns to "Close" and the four pages
-   open under the bar as Explore More's own cells -- the same photos, blur, names and crimson, on the
-   same night ground. site.js opens and closes it ---- */
-.menu-btn {
-  position: relative; isolation: isolate; display: grid; margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
-  font: inherit; line-height: inherit; color: var(--stone); text-align: right; cursor: pointer; -webkit-tap-highlight-color: transparent;
+/* ---- phones (wider screens keep the three words at the top): a bar floating at the foot of the screen --
+   the page before, "Series", the page after. "Series" turns to "Close" and opens the four pages above the bar
+   as Explore More's own cells, on the same night ground, with the sections of the page you are on under its
+   cell. site.js opens and closes it, and takes it away while the page is read on ---- */
+.series {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 70; width: 231px;
+  transform: translateX(-50%); transition: transform .25s ease, visibility 0s;
+  background: var(--paper); color: var(--ink);
 }
-.menu-btn span { grid-area: 1 / 1; }   /* both words in one place: the button never changes its width */
+.series.away { transform: translate(-50%, calc(100% + 40px + env(safe-area-inset-bottom, 0px))); visibility: hidden; transition: transform .25s ease, visibility 0s .25s; }
+@media (prefers-reduced-motion: reduce) { .series, .series.away { transition: none; } }
+.turns { display: flex; height: 48px; }
+.turn { flex: 0 0 52px; display: grid; place-items: center; margin: 0; padding: 0; background: none; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.turn:hover { color: var(--ink); background: none; }
+.turn svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+span.turn { color: color-mix(in srgb, var(--ink) 30%, var(--paper)); }   /* the first page has none before it, the last none after */
+.menu-btn {
+  flex: 1; display: grid; place-items: center; margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+  font: 400 var(--t-body)/1 var(--serif); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.turn + .menu-btn { border: solid var(--line); border-width: 0 var(--bw); }
+.menu-btn span { grid-area: 1 / 1; }
 .menu-btn .m-close, .menu-btn[aria-expanded="true"] .m-open { visibility: hidden; }
 .menu-btn[aria-expanded="true"] .m-close { visibility: visible; }
-.menu-btn[aria-expanded="true"] { color: var(--ink); }
-.hero-on .menu-btn { color: var(--on-dark); }
-.menu-btn::before { content: ""; position: absolute; inset: -12px -14px; }   /* a larger place to press */
-.menu-btn::after {   /* the bar's light shade over the word, as over the name */
-  content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--up, var(--s2))); z-index: -1;
-  height: var(--s2); background: var(--shade-light); pointer-events: none; opacity: 0;
-}
-.hero-on .menu-btn::after { background: linear-gradient(to bottom, rgba(255,255,255,.10), transparent var(--s2)); }
-.menu-btn[aria-expanded="true"]::after { opacity: 1; }
-@media (hover: hover) { .menu-btn:hover::after { opacity: 1; } }
 
-.site-head .bar { position: relative; }
 .menu {
   --inset: 14px;
-  position: absolute; top: calc(100% + var(--bw)); right: var(--gutter); z-index: 1; box-sizing: border-box;
-  width: calc(219px + 2 * var(--card-gap)); padding: var(--card-gap);   /* the cells' gap all round them too */
-  max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto;   /* a phone on its side */
-  background: var(--paper);
+  box-sizing: border-box; padding: var(--card-gap);   /* the cells' gap all round them too */
+  max-height: calc(100vh - 8rem); max-height: calc(100dvh - 8rem); overflow-y: auto; overscroll-behavior: contain;
 }
 .menu[hidden] { display: none; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--card-gap); }
@@ -2533,8 +2534,8 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
   .menu li a:hover { color: var(--on-dark); background: var(--pf-img) center / cover no-repeat; }
   .menu li a:hover .pf-name { text-decoration-color: var(--hl-photo); }
 }
-@media (max-width: 40rem) { .nav a { display: none; } }
-@media (min-width: 40.01rem) { .menu-btn, .menu { display: none; } }
+@media (max-width: 40rem) { .site-head .nav { display: none; } }
+@media (min-width: 40.01rem) { .series { display: none; } }
 
 /* the page you are on, in Explore More and in the menu: its photo stays, set 4px into the crimson -- a thick
    frame above, below and at the left; at the right the photo runs straight into the crimson that carries
@@ -2566,3 +2567,10 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .menu li:has(a[aria-current="page"])::after {
   top: auto; bottom: 0; transform: none; width: auto; padding: 5px 7px; background: var(--crimson); font-size: 12px; line-height: 1;
 }
+/* the sections of the page you are on: plain lines under its cell, the one being read in full white */
+.menu .secs ol { list-style: none; margin: 0; padding: 0; }
+.menu .secs li + li { border-top: var(--bw) solid var(--line); }
+.menu .secs li a { min-height: 40px; padding: 0 var(--inset); background: none; font: 400 var(--t-small)/1.3 var(--sans); color: color-mix(in srgb, var(--ink) 65%, var(--paper)); }
+.menu .secs li a:hover { background: none; color: var(--ink); }
+.menu .secs li a::before, .menu .secs li a::after { display: none; }
+.menu .secs li a[aria-current="location"] { color: var(--ink); font-weight: 600; }
