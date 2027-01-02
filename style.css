@@ -76,6 +76,7 @@
   --serif-ko: "Noto Serif KR", Georgia, serif;
   --sans:  "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
+  --sec-row: 40px;   /* one row of a list of this page's sections: the outline beside the page and the phones' series menu */
   --bw: 1.5px;   /* every line, border and divider: one weight (the links' underline stays 2px); browsers round a border down to whole screen pixels, so it is exactly 1.5px at 2x and 3x */
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.875rem; --s4: 1.25rem;
   --s5: 1.75rem; --s6: 2.5rem; --s7: 3.5rem;
@@ -2419,7 +2420,7 @@ p.dek.jc-dek::after { display: none; }
 
 /* the outline's rows as tall as a button: the button's line and padding, its top line counted as the
    button's border */
-.outline li a, .outline li a:hover, .outline li a.cur { display: flex; align-items: center; box-sizing: border-box; height: calc(2 * var(--s2) + var(--bw) + 0.7275 * var(--t-small)); padding-block: 0; line-height: 1; }
+.outline li a, .outline li a:hover, .outline li a.cur { display: flex; align-items: center; box-sizing: border-box; height: var(--sec-row); padding-block: 0; line-height: 1; }   /* as tall as a section's row in the phones' menu */
 
 /* phones: the house is small, the place to tap is not -- 48px tall, 12px past each side, unseen */
 @media (max-width: 40rem) {
@@ -2600,7 +2601,7 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 /* the sections of the page you are on: plain lines under its cell, the one being read in full white */
 .menu .secs ol { list-style: none; margin: 0; padding: 0; }
 .menu .secs li + li { border-top: var(--bw) solid var(--line); }
-.menu .secs li a { min-height: 40px; padding: 0 var(--inset); background: none; font: 400 var(--t-small)/1.3 var(--sans); color: color-mix(in srgb, var(--ink) 65%, var(--paper)); }
+.menu .secs li a { min-height: var(--sec-row); padding: 0 var(--inset); background: none; font: 400 var(--t-small)/1.3 var(--sans); color: color-mix(in srgb, var(--ink) 65%, var(--paper)); }
 .menu .secs li a:hover { background: none; color: var(--ink); }
 .menu .secs li a::before, .menu .secs li a::after { display: none; }
 .menu .secs li a[aria-current="location"] { color: var(--ink); font-weight: 600; }
@@ -2680,3 +2681,7 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 /* the footer's update: a little under the address, apart from it */
 .site-foot .foot-contact .updated { margin-top: var(--s2); }
 .cal-today:active { background: none; color: var(--crimson); }   /* a link, not a tag: no fill when pressed */
+
+/* phones, the series menu: every section in the bold sans, as the outline beside the page on wide screens -- the one
+   being read told apart by its colour alone, so nothing changes width as you read on */
+.menu .secs li a { font-weight: 600; }
