@@ -253,7 +253,7 @@
         var g = document.createRange(); g.selectNodeContents(e); var r = g.getBoundingClientRect(), c = r.height * cut;
         return { l: r.left - hr.left, r: r.right - hr.left, t: r.top - hr.top + c, b: r.bottom - hr.top - c };
       };
-      var lines = [].map.call(foot.querySelectorAll('.foot-contact > span'), function (e) { return relText(e, 0.2); });
+      var lines = [].map.call(foot.querySelectorAll('.foot-contact > span:not(:empty)'), function (e) { return relText(e, 0.2); });
       var t0 = Math.min.apply(null, lines.map(function (r) { return r.t; })), b0 = Math.max.apply(null, lines.map(function (r) { return r.b; }));
       /* it may use the footer's padding too -- from --s2 under the top line's shade to --s2 above the
          page's end -- without the footer growing */
@@ -261,7 +261,7 @@
       /* the ceiling: an imagined line over the copyright, as far above its capitals as the address's
          last baseline is above the page's end -- the footer's margin mirrored, so the dial keeps within */
       var bl0 = function (el) { var z = document.createElement('span'); z.style.cssText = 'display:inline-block;width:0;height:0'; el.appendChild(z); var y = z.getBoundingClientRect().top; z.remove(); return y; };
-      var copy = foot.querySelector('.foot-copy'), addrLast = foot.querySelector('.foot-contact > :last-child');
+      var copy = foot.querySelector('.foot-copy'), addrLast = [].slice.call(foot.querySelectorAll('.foot-contact > span:not(.updated)')).pop();
       var ccs = getComputedStyle(copy), cctx = document.createElement('canvas').getContext('2d');
       cctx.font = ccs.fontWeight + ' ' + ccs.fontSize + ' ' + ccs.fontFamily;
       var capTop = bl0(copy) - cctx.measureText('H').actualBoundingBoxAscent;
@@ -287,7 +287,7 @@
                   .map(function (e) { return rel(e, 0.2); });   /* only words actually shown */
     var mail = rel(host.querySelector('.foot-mail'), 0);
     /* below: the address (and, on wider screens, the copyright on the right) -- the dial stays clear of them */
-    var below = [].map.call(foot.querySelectorAll('.foot-contact > span'), function (e) { return rel(e, 0.2); });
+    var below = [].map.call(foot.querySelectorAll('.foot-contact > span:not(:empty)'), function (e) { return rel(e, 0.2); });
     var keep = words.concat([mail], below);
     var top = Math.min.apply(null, words.map(function (r) { return r.t; }));
     /* down to the first thing under it: on phones the address line right under the mail (it runs the
@@ -298,7 +298,7 @@
     if (!phone) {
       /* between phones and wide screens too: the dial and its names keep within the paragraph (the
          copyright's capitals to the address's last baseline), beside it on the right */
-      var pc = foot.querySelector('.foot-copy'), pl = foot.querySelector('.foot-contact > :last-child');
+      var pc = foot.querySelector('.foot-copy'), pl = [].slice.call(foot.querySelectorAll('.foot-contact > span:not(.updated)')).pop();
       var bm = function (el) { var z = document.createElement('span'); z.style.cssText = 'display:inline-block;width:0;height:0'; el.appendChild(z); var y = z.getBoundingClientRect().top; z.remove(); return y; };
       var pcs = getComputedStyle(pc), pctx = document.createElement('canvas').getContext('2d');
       pctx.font = pcs.fontWeight + ' ' + pcs.fontSize + ' ' + pcs.fontFamily;
@@ -795,54 +795,16 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (q !== p && history.replaceState) history.replaceState(history.state, '', q + location.search + location.hash);
 })();
 
-/* the last update, at the far right of the menu bar (wide screens only): when this page was last
-   published -- the server's Last-Modified for it, in Seoul time */
+/* the last update, the footer's last line, under the address: when this page was last published -- the server's
+   Last-Modified for it, in Seoul time */
 (function () {
-  var head = document.querySelector('.site-head'), nav = head && head.querySelector('.nav');
-  if (!head || !nav || !window.fetch) return;
-  var el = document.createElement('span'); el.className = 'updated'; el.setAttribute('aria-label', 'Last updated');
-  /* the window's lower left: the footer's two buttons, one over the other, and the update right under them */
-  var corner = document.createElement('div'); corner.className = 'corner';
-  var btns = document.querySelector('.foot-btns'); if (btns) corner.appendChild(btns);
-  corner.appendChild(el); document.body.appendChild(corner);
-  /* it stays in the margin beside the column: on one line where the margin holds it, on two where only
-     that fits; where even two lines would run into the text (phones), it closes the page under the footer */
-  function fitUpd() {
-    var col = document.querySelector('main') || document.body, cs = getComputedStyle(col);
-    el.classList.remove('two'); corner.classList.remove('end');
-    if (corner.parentNode !== document.body) document.body.appendChild(corner);
-    var room = col.getBoundingClientRect().left + (parseFloat(cs.paddingLeft) || 0) - corner.getBoundingClientRect().left - 28;
-    if (corner.scrollWidth <= room) return;
-    el.classList.add('two'); if (corner.scrollWidth <= room) return;
-    el.classList.remove('two'); corner.classList.add('end');
-    /* phones: between the dial and the copyright; wider: under the footer's paragraph */
-    var addr = document.querySelector('.site-foot .foot-contact');
-    if (addr && window.matchMedia('(max-width: 40rem)').matches) { if (addr.previousElementSibling !== corner) addr.parentNode.insertBefore(corner, addr); }
-    else { var foot = document.querySelector('.site-foot .wrap'); if (foot && corner.parentNode !== foot) foot.appendChild(corner); }
-  }
-  fitUpd(); window.addEventListener('resize', fitUpd);
-  /* over the always-dark Explore More and footer, the corner takes the night palette */
-  function shade() {
-    var dark = document.querySelector('.pre-foot') || document.querySelector('.site-foot'); if (!dark) return;
-    var r = corner.getBoundingClientRect();
-    corner.classList.toggle('on-dark', corner.parentNode === document.body && dark.getBoundingClientRect().top < r.top + r.height / 2);
-  }
-  shade(); window.addEventListener('scroll', shade, { passive: true }); window.addEventListener('resize', shade);
-  function base(n) { var z = document.createElement('span'); z.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; n.appendChild(z); var y = z.getBoundingClientRect().top; z.remove(); return y; }
-  function align() {   /* on the menu's baseline */
-    if (!el.textContent || !el.offsetParent) return;
-    el.style.transform = '';
-    var a = nav.querySelector('a'); if (!a) return;
-    el.style.transform = 'translateY(' + (base(a) - base(el)) + 'px)';
-  }
+  var el = document.querySelector('.site-foot .foot-contact .updated'); if (!el || !window.fetch) return;
   fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
     var lm = r.headers.get('last-modified'); if (!lm) return;
     var d = new Date(lm); if (isNaN(d)) return;
     var f = function (o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Seoul' }, o)).format(d); };
     el.textContent = 'Updated ' + f({ month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + f({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     el.title = 'Seoul time';
-    el.innerHTML = '<span>Updated</span> <span>' + el.textContent.slice(8) + '</span>';
-    fitUpd();
   }).catch(function () {});
 })();
 
@@ -946,15 +908,9 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     now = k; held = gliding = true; settle(600); mark(); move();
     if (k < 0) window.scrollTo({ top: 0, behavior: 'smooth' }); else heads[k].scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  /* the arrows: a section back or on; above the first the page before, after the last the page after */
-  var turns = [].map.call(box.querySelectorAll('.turn'), function (a) {
-    var t = { a: a, d: a.rel === 'next' ? 1 : -1, href: a.getAttribute('href'), name: a.getAttribute('aria-label') };
-    a.addEventListener('click', function (e) {
-      var k = now + t.d; if (k < -1 || k >= heads.length) return;   /* the link itself goes to the other page */
-      e.preventDefault(); set(false); go(k);
-    });
-    return t;
-  });
+  /* the arrows: the series before and after, always (plain links). Above the first section, where the bar says only
+     the page's name, each arrow carries the name of the series it leads to */
+  var tls = [].slice.call(box.querySelectorAll('.turn .tl'));
   function fit() { say.classList.remove('tight'); say.classList.toggle('tight', atEl.scrollWidth > atEl.clientWidth + 1); level(); }
   /* the capitals of the word that says where you are, on the bar's middle line, measured on this device with its
      own font: where the baseline falls and how tall the capitals are; the separator's middle on the line too */
@@ -975,7 +931,8 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     var b0 = Math.round(baseOf(atEl)), shift = Math.round(mid + capOf(atEl) / 2 - b0);   /* glyphs are drawn on whole pixels: the nearest */
     say.style.setProperty('--cap-shift', shift.toFixed(2) + 'px');
     if (up.offsetWidth) say.style.setProperty('--sep-v', Math.round(Math.round(baseOf(up)) - mid - 4) + 'px');   /* raise the mark's 8px box so its middle sits on the line */
-    if (closeEl && closeEl.offsetWidth) closeEl.style.setProperty('--close-shift', Math.round(mid + capOf(closeEl) / 2 - Math.round(baseOf(closeEl))) + 'px');   /* laid out even while hidden */
+    tls.forEach(function (l) { l.style.setProperty('--tl-shift', '0px'); if (l.offsetWidth) l.style.setProperty('--tl-shift', Math.round(mid + capOf(l) / 2 - Math.round(baseOf(l))) + 'px'); });   /* the arrows' names, their capitals on the line too */
+    if (closeEl && closeEl.offsetWidth && closeEl.textContent.trim()) closeEl.style.setProperty('--close-shift', Math.round(mid + capOf(closeEl) / 2 - Math.round(baseOf(closeEl))) + 'px');   /* laid out even while hidden */
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
   window.addEventListener('resize', level);   /* both names, or where there is no room the last alone */
@@ -1033,11 +990,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     if (atEl.textContent !== t || up.textContent !== u0) roll(function () { atEl.textContent = t; up.textContent = u0; atEl.classList.toggle('sec', now >= 0); fit(); }, now < was ? -1 : 1);
     was = now;
     btn.setAttribute('aria-label', menu.hidden ? t + ', contents' : 'Close');
-    turns.forEach(function (u) {
-      var k = now + u.d, within = k >= -1 && k < heads.length, href = within ? (k < 0 ? '#' : '#' + heads[k].id) : u.href;
-      if (href) { u.a.setAttribute('href', href); u.a.removeAttribute('aria-disabled'); } else { u.a.removeAttribute('href'); u.a.setAttribute('aria-disabled', 'true'); }
-      u.a.setAttribute('aria-label', within ? (u.d > 0 ? 'Next: ' : 'Previous: ') + (k < 0 ? page : names[k]) : u.name);
-    });
+    var top = now < 0; if (box.classList.contains('top') !== top) { box.classList.toggle('top', top); level(); }
   }
   function set(open) {
     if (open) menu.style.setProperty('--room', (window.innerHeight - box.getBoundingClientRect().bottom - 8) + 'px');

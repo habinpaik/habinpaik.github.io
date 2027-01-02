@@ -2629,3 +2629,30 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8'%3E%3Cpath d='M.35 .85 3.5 4 .35 7.15' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 4px 8px no-repeat;
 }
 .m-close { position: relative; top: var(--close-shift, 0px); }
+
+/* phones, the open menu's close mark: an X drawn as the other marks (1px, flat ends), 10px, on the bar's middle */
+.m-close .m-x { display: block; width: 10px; height: 10px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1px; stroke-linecap: butt; }
+
+/* Meet, the appointment form: what you type, and the boxes' own names, in the body's letter and size -- the
+   serif at 18px, as a paragraph -- not the small sans of a note. The boxes stay as tall as the buttons beside
+   them (the body's line fits inside); the message box grows line by line */
+.meet-form input, .meet-form textarea { font: 400 var(--t-body)/1.5 var(--serif); letter-spacing: -0.01em; }
+.meet-form input { line-height: normal; }
+.meet-form textarea { min-height: calc(3 * 1.5em + 2 * var(--s1) + 2 * var(--bw)); }
+
+/* phones, the bar's arrows go to the series before and after. The title keeps the true middle of the screen (the
+   two sides share what is left equally); above a page's first section each arrow carries the next series' name --
+   the serif of the series, small and grey, its capitals on the bar's middle line -- fading in */
+.turns { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.turn[rel="next"] { justify-content: flex-end; }
+.menu-btn { padding: 0 12px; min-width: 88px; }
+.turn .tl { display: none; font: 400 var(--t-small)/1 var(--serif); color: var(--stone); white-space: nowrap; position: relative; top: var(--tl-shift, 0px); }
+.turn[rel="prev"] .tl { margin-left: 6px; }
+.turn[rel="next"] .tl { margin-right: 6px; }
+.series.top .turn .tl { display: inline; animation: tl-in .32s cubic-bezier(.3, .7, .2, 1); }
+@keyframes tl-in { from { opacity: 0; } }
+
+/* the footer: the update is the address's last line, in its letter; nothing until it is known */
+.site-foot .foot-contact .updated:empty { display: none; }
+.site-foot .foot-contact .updated { position: static; display: inline; z-index: auto; font: inherit; color: inherit; line-height: inherit; background: none; white-space: normal; pointer-events: auto; margin: 0; }
+.meet-form input { padding-top: 4px; padding-bottom: 0; }   /* the serif's capitals sit high in its line: 2px down puts them in the box's middle */

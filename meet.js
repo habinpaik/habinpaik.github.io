@@ -269,7 +269,7 @@
     });
   });
   /* the message box: three lines, then as tall as its words */
-  function fit() { form.message.style.height = 'auto'; form.message.style.height = (form.message.scrollHeight + 2) + 'px'; }
+  function fit() { form.message.style.height = 'auto'; form.message.style.height = (form.message.scrollHeight + form.message.offsetHeight - form.message.clientHeight) + 'px';   /* its text and padding, and its two border lines */ }
   form.message.addEventListener('input', fit);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
