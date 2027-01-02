@@ -1115,18 +1115,3 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   window.addEventListener('resize', function () { fit(); move(); }); window.addEventListener('load', move);
   fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
-
-/* Explore More: the card's column width, measured (the column, not the card, which widens under the pointer):
-   the card is 7:1 on it, and the small card after it half that */
-(function () {
-  var pf = document.querySelector('.pre-foot'), ul = pf && pf.querySelector('.pf-row ul'), li = ul && ul.querySelector('li');
-  if (!li) return;
-  function set() {
-    var w = parseFloat(getComputedStyle(ul).gridTemplateColumns) || li.offsetWidth;
-    pf.style.setProperty('--pf-card-w', w + 'px');
-  }
-  set();
-  if (window.ResizeObserver) new ResizeObserver(set).observe(ul); else window.addEventListener('resize', set);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
-})();
-
