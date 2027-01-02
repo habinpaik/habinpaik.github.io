@@ -2750,3 +2750,20 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .outline a.o-turn svg { position: absolute; left: -18px; top: 50%; width: 10px; height: 6px; margin-top: calc(-3px - .11em); fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
 @media (hover: hover) { .outline a.o-turn:hover { color: var(--ink); } }
 
+/* Explore More: the series just read, in one grey line with a tick; the next series as its card, its sections
+   beside it (under it on phones), each a way in; the one after that small -- its photo a half-size copy of the card */
+.pre-foot { --pf-grey: color-mix(in srgb, var(--ink) var(--stone-mix), var(--paper)); }
+.pre-foot .pf-read, .pre-foot .pf-then { display: flex; align-items: center; height: calc(var(--pf-card-h, 48px) / 2); margin: 0; }
+.pre-foot .pf-read { gap: 10px; margin-bottom: var(--card-gap); padding-left: var(--inset-tight); font: 400 var(--t-small)/1 var(--serif); color: var(--pf-grey); }
+.pre-foot .pf-ok { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--t-small)/1 var(--sans); color: var(--ink); }
+.pre-foot .pf-ok svg { width: 10px; height: 7px; fill: none; stroke: var(--crimson); stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
+.pre-foot .pf-then { margin-top: var(--card-gap); }
+.pre-foot .pf-then a { all: unset; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font: 400 var(--t-small)/1 var(--serif); color: var(--ink); }
+.pre-foot .pf-then a::before, .pre-foot .pf-then a::after { content: none !important; display: none !important; }
+.pre-foot .pf-then a:focus-visible { outline: var(--bw) solid var(--ink); outline-offset: 2px; }
+.pre-foot .pf-thumb { flex: none; width: calc(var(--pf-card-w, 315px) / 2); height: calc(var(--pf-card-h, 48px) / 2); background: var(--pf-img) center / cover no-repeat; }
+@media (hover: hover) { .pre-foot .pf-then a:hover .pf-tn { text-decoration: underline; text-decoration-color: var(--hl); text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; } }
+.pre-foot .pf-secs a { color: var(--pf-grey); }
+.pre-foot .pf-secs .dot { margin: 0 0.3em 0 0.526em; }   /* the dot sits against the name before it (no break there), so a line ends on a dot, never starts with one; as much room on both sides */
+.pre-foot .pf-rn, .pre-foot .pf-tn { text-box-trim: trim-both; text-box-edge: cap alphabetic; }   /* the serif names centred on their caps, level with the tick and the small photo */
+

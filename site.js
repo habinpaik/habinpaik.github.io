@@ -685,12 +685,12 @@ document.addEventListener('touchstart', function () {}, { passive: true });
 (function () {
   var root = document.documentElement, on = false, t = 0;
   function check() {
-    var mark = document.querySelector('.pre-foot li:has(a[href="/portfolio"])') || document.querySelector('.foot-copy') || document.querySelector('.site-foot'); if (!mark) return;   /* night as the last cell (Portfolio) comes into view */
+    var mark = document.querySelector('.pre-foot .pf-then') || document.querySelector('.foot-copy') || document.querySelector('.site-foot'); if (!mark) return;   /* night as Explore More's last line comes into view */
     var ft = mark.getBoundingClientRect().bottom, vv = window.visualViewport;   /* the cell's foot: night once the whole cell is up */
     /* the screen's real height in page px: on phones it grows as the address bar slides away (clientHeight
        stays at the smaller size, so the switch came late), and a pinch zoom doesn't change it */
     var vh = vv ? vv.height * vv.scale : window.innerHeight;
-    var want = on ? ft < vh + 20 : ft <= vh;   /* on once the Portfolio cell is wholly in view; off once its foot has gone below the screen again */
+    var want = on ? ft < vh + 20 : ft <= vh;   /* on once that line is wholly in view; off once its foot has gone below the screen again */
     if (want === on) return;
     on = want;
     /* the page switches at once underneath a veil of the old ground, which then fades away (.3s) --
@@ -1115,3 +1115,19 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   window.addEventListener('resize', function () { fit(); move(); }); window.addEventListener('load', move);
   fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+/* Explore More: the small photo of the series after next is the card's copy at half size -- half its column's
+   width and half its height, measured (the column, not the card, which widens under the pointer) */
+(function () {
+  var pf = document.querySelector('.pre-foot'), ul = pf && pf.querySelector('.pf-row ul'), li = ul && ul.querySelector('li');
+  if (!li || !pf.querySelector('.pf-thumb')) return;
+  function set() {
+    var w = parseFloat(getComputedStyle(ul).gridTemplateColumns) || li.offsetWidth;
+    pf.style.setProperty('--pf-card-w', w + 'px');
+    pf.style.setProperty('--pf-card-h', li.getBoundingClientRect().height + 'px');
+  }
+  set();
+  if (window.ResizeObserver) new ResizeObserver(set).observe(ul); else window.addEventListener('resize', set);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+})();
+
