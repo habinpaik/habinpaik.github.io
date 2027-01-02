@@ -2739,3 +2739,11 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .outline .o-bar i { position: absolute; left: 0; right: 0; top: 0; height: 0; background: var(--crimson); }
 .outline li a { padding-right: calc(4px + var(--s3, 12px)); }   /* the longest name keeps clear of the bar */
 .outline { max-width: none; }   /* the longest name whole, clear of the bar */
+
+/* the outline: the series before and after this one, above its name and below its list */
+.outline a.o-turn, .outline a.o-turn:hover { position: relative; display: flex; align-items: center; width: auto; height: var(--sec-row); margin-left: var(--gutter); padding: 0; background: none; color: var(--stone); font: 400 var(--t-small)/1 var(--serif); text-decoration: none; }
+.outline a.o-prev { order: -1; margin-bottom: var(--s2); }
+.outline a.o-next { order: 2; margin-top: var(--s2); }
+.outline a.o-turn svg { position: absolute; left: -18px; top: 50%; width: 10px; height: 6px; margin-top: calc(-3px - .11em); fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
+@media (hover: hover) { .outline a.o-turn:hover { color: var(--ink); } }
+

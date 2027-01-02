@@ -589,6 +589,16 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   var curA = document.querySelector('.site-head .nav a[aria-current="page"]'), pname = curA ? curA.textContent.trim() : 'Home';
   olab.appendChild(document.createTextNode('On ')); var pn = document.createElement('span'); pn.className = 'o-page'; pn.textContent = pname; olab.appendChild(pn);
   nav.appendChild(olab); nav.appendChild(ol);
+  /* the series before and after this one, above and below: the names in the small serif, a fine chevron
+     hung in the margin so the name starts on the label's line (Home has none before, Meet none after) */
+  [['prev', 'M.5 5.5 5 1l4.5 4.5', 'Previous'], ['next', 'M.5.5 5 5 9.5.5', 'Next']].forEach(function (d) {
+    var t = document.querySelector('.series .turn[rel="' + d[0] + '"][href]'); if (!t) return;
+    var a = document.createElement('a'); a.className = 'o-turn o-' + d[0]; a.href = t.getAttribute('href');
+    var nm = t.textContent.trim(); a.setAttribute('aria-label', d[2] + ': ' + nm);
+    a.innerHTML = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="' + d[1] + '"/></svg>';
+    a.appendChild(document.createTextNode(nm));
+    if (d[0] === 'prev') nav.insertBefore(a, olab); else nav.appendChild(a);
+  });
   rail.appendChild(nav); main.appendChild(rail);
   if (getComputedStyle(main).position === 'static') main.style.position = 'relative';
   var head = document.querySelector('.site-head'), cur = -1;
