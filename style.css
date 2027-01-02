@@ -2606,3 +2606,8 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .menu .secs li a:hover { background: none; color: var(--ink); }
 .menu .secs li a::before, .menu .secs li a::after { display: none; }
 .menu .secs li a[aria-current="location"] { color: var(--ink); font-weight: 600; }
+
+/* phones, the menu bar above a page's first section: no name, a menu icon just before the page's name -- three
+   lines in the site's line weight with the arrows' round ends, 16px wide, their middle on the capitals' middle */
+.m-open .m-ico { display: none; flex: none; width: 16px; height: 12px; margin-right: 8px; position: relative; top: -1px; fill: none; stroke: currentColor; stroke-width: var(--bw); stroke-linecap: round; }
+.m-open:has(.up:empty) .m-ico { display: block; }

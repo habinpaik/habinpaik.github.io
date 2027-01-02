@@ -916,7 +916,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
 })();
 
 /* phones: the menu bar. Its middle says where you are as a path -- the page and the section being read, or above
-   the first section the name and the page -- and opens the four pages, with this page's own sections under it;
+   the first section the page alone after a menu icon -- and opens the four pages, with this page's own sections under it;
    Esc, a press anywhere else, and leaving it with Tab close it. Its arrows go a section back or on */
 (function () {
   var box = document.querySelector('.series'), btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'); if (!box || !btn || !menu) return;
@@ -980,7 +980,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
       if (at() > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = heads.length - 1;
     }
     links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-    var t = now < 0 ? page : names[now], u0 = now < 0 ? name : page;
+    var t = now < 0 ? page : names[now], u0 = now < 0 ? '' : page;   /* above the first section the page alone, behind the menu icon; below it the page > the section */
     if (atEl.textContent !== t || up.textContent !== u0) roll(function () { atEl.textContent = t; up.textContent = u0; atEl.classList.toggle('sec', now >= 0); fit(); }, now < was ? -1 : 1);
     was = now;
     btn.setAttribute('aria-label', menu.hidden ? t + ', contents' : 'Close');
