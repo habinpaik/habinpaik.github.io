@@ -2505,11 +2505,13 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
    as Explore More's own cells, on the same night ground, with the sections of the page you are on under its
    cell. site.js opens and closes it, and takes it away while the page is read on ---- */
 .series {
-  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 70; width: 231px;
+  --foot: 20px;   /* from the screen's foot */
+  position: fixed; left: 50%; bottom: calc(var(--foot) + env(safe-area-inset-bottom, 0px)); z-index: 70; width: 231px;
   transform: translateX(-50%); transition: transform .25s ease, visibility 0s;
   background: var(--paper); color: var(--ink);
 }
-.series.away { transform: translate(-50%, calc(100% + 40px + env(safe-area-inset-bottom, 0px))); visibility: hidden; transition: transform .25s ease, visibility 0s .25s; }
+.series.samsung { --foot: 76px; }   /* Samsung Internet lays its own "to the top" button over the middle of the foot, 25 to 65px up: the bar stands above it */
+.series.away { transform: translate(-50%, calc(100% + 20px + var(--foot) + env(safe-area-inset-bottom, 0px))); visibility: hidden; transition: transform .25s ease, visibility 0s .25s; }
 @media (prefers-reduced-motion: reduce) { .series, .series.away { transition: none; } }
 .turns { display: flex; height: 48px; }
 .turn { flex: 0 0 52px; display: grid; place-items: center; margin: 0; padding: 0; background: none; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
@@ -2528,7 +2530,7 @@ span.turn { color: color-mix(in srgb, var(--ink) 30%, var(--paper)); }   /* the 
 .menu {
   --inset: 14px;
   box-sizing: border-box; padding: var(--card-gap);   /* the cells' gap all round them too */
-  max-height: calc(100vh - 8rem); max-height: calc(100dvh - 8rem); overflow-y: auto; overscroll-behavior: contain;
+  max-height: calc(100vh - var(--foot) - 7rem); max-height: calc(100dvh - var(--foot) - 7rem); overflow-y: auto; overscroll-behavior: contain;
 }
 .menu[hidden] { display: none; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--card-gap); }

@@ -919,6 +919,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
    the page you are on, that page's own sections; Esc, a press anywhere else, and leaving it with Tab close it */
 (function () {
   var box = document.querySelector('.series'), btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'); if (!box || !btn || !menu) return;
+  if (/SamsungBrowser/i.test(navigator.userAgent)) box.classList.add('samsung');
   /* the sections, from the page's own titles (without a trailing year) */
   var heads = [].slice.call(document.querySelectorAll('main h2.section-title')), here = menu.querySelector('li:has(a[aria-current="page"])'), links = [];
   if (here && heads.length) {
