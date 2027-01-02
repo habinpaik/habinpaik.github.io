@@ -2652,7 +2652,8 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .series.top .turn .tl { display: inline; animation: tl-in .32s cubic-bezier(.3, .7, .2, 1); }
 @keyframes tl-in { from { opacity: 0; } }
 
-/* the footer: the update is the address's last line, in its letter; nothing until it is known */
+/* the footer: the update on the line under the address; nothing until it is known */
 .site-foot .foot-contact .updated:empty { display: none; }
-.site-foot .foot-contact .updated { position: static; display: inline; z-index: auto; font: inherit; color: inherit; line-height: inherit; background: none; white-space: normal; pointer-events: auto; margin: 0; }
+.site-foot .foot-contact .updated { position: static; display: block; z-index: auto; margin: 0; background: none; pointer-events: auto;
+  font: 400 var(--t-small)/1.5 var(--sans); color: var(--stone); white-space: nowrap; }   /* a note about the page, not part of the address: its own small grey sans, as it always was */
 .meet-form input { padding-top: 4px; padding-bottom: 0; }   /* the serif's capitals sit high in its line: 2px down puts them in the box's middle */
