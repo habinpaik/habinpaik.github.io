@@ -1651,6 +1651,7 @@ figure.ph.overlay figcaption::before, .overlay-card .cap::before {
 .pre-foot a[href="/research"] { --pf-img: url("images/explore/research.webp"); }
 .pre-foot a[href="/journalism"] { --pf-img: url("images/explore/journalism.webp"); }
 .pre-foot a[href="/portfolio"] { --pf-img: url("images/explore/portfolio.webp"); }
+.pre-foot a[href="/meet"] { --pf-img: url("images/explore/meet.webp"); }
 .pre-foot a { color: var(--on-dark); }
 .pre-foot a::before {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -2176,6 +2177,7 @@ main > p.meet-now + section > h2.section-title { border-top: 0; background: none
 .pre-foot li:has(a[href="/research"]) { --pf-blur: url("images/explore/research-blur.webp"); }
 .pre-foot li:has(a[href="/journalism"]) { --pf-blur: url("images/explore/journalism-blur.webp"); }
 .pre-foot li:has(a[href="/portfolio"]) { --pf-blur: url("images/explore/portfolio-blur.webp"); }
+.pre-foot li:has(a[href="/meet"]) { --pf-blur: url("images/explore/meet-blur.webp"); }
 .pre-foot li:not(:has(a[aria-current="page"]))::after {
   right: 0; width: auto; backdrop-filter: none; -webkit-backdrop-filter: none;
   background: var(--pf-blur) center / cover no-repeat;
@@ -2548,6 +2550,7 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .menu li:has(a[href="/research"]) { --pf-img: url("images/explore/research.webp"); --pf-blur: url("images/explore/research-blur.webp"); }
 .menu li:has(a[href="/journalism"]) { --pf-img: url("images/explore/journalism.webp"); --pf-blur: url("images/explore/journalism-blur.webp"); }
 .menu li:has(a[href="/portfolio"]) { --pf-img: url("images/explore/portfolio.webp"); --pf-blur: url("images/explore/portfolio-blur.webp"); }
+.menu li:has(a[href="/meet"]) { --pf-img: url("images/explore/meet.webp"); --pf-blur: url("images/explore/meet-blur.webp"); }
 .menu li a::before {   /* the blurred copy under the name */
   content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--pf-blur) center / cover no-repeat;
   -webkit-mask-image: linear-gradient(to right, #000 18%, transparent 60%); mask-image: linear-gradient(to right, #000 18%, transparent 60%);
