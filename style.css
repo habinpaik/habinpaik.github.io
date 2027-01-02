@@ -2738,4 +2738,4 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .outline .o-bar { position: absolute; right: 0; width: 4px; background: var(--line); pointer-events: none; }
 .outline .o-bar i { position: absolute; left: 0; right: 0; top: 0; height: 0; background: var(--crimson); }
 .outline li a { padding-right: calc(4px + var(--s3, 12px)); }   /* the longest name keeps clear of the bar */
-.outline { max-width: 14rem; }
+.outline { max-width: none; }   /* the longest name whole, clear of the bar */
