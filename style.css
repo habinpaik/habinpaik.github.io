@@ -2691,3 +2691,12 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .menu li.secs { overflow: visible; }
 .menu .secs-bar { position: absolute; right: 0; top: calc(-1 * var(--card-gap)); bottom: 0; width: 4px; background: var(--line); pointer-events: none; }
 .menu .secs-bar i { position: absolute; left: 0; right: 0; top: 0; height: 0; background: var(--crimson); }
+
+/* wide screens with the outline beside the page: the series above "On this page", a paragraph's gap between the two
+   lists; the menu bar stays at the top of the page as the masthead and scrolls away with it, so while reading the
+   way round the site is on the left alone (a section's title then needs no room kept for a bar above it) */
+.outline .o-series + .outline-label { margin-top: var(--s4); }
+@media (min-width: 68.76rem) {
+  html:not(.no-outline):has(.outline-rail) .site-head { position: relative; }
+  html:not(.no-outline):has(.outline-rail) h2.section-title { scroll-margin-top: var(--s5); }
+}

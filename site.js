@@ -584,6 +584,18 @@ document.addEventListener('touchstart', function () {}, { passive: true });
      with the scroll itself, so it never trails or shakes */
   var rail = document.createElement('div'); rail.className = 'outline-rail';
   var olab = document.createElement('p'); olab.className = 'outline-label'; olab.textContent = 'On this page';   /* a heading over the list */
+  /* above it, the series -- Home and the menu bar's pages -- so that while reading, the way round the site is in one
+     place, on the left; the menu bar stays at the top of the page as its masthead and does not follow (css) */
+  var slab = document.createElement('p'); slab.className = 'outline-label'; slab.textContent = 'Series';
+  var sol = document.createElement('ol'); sol.className = 'o-series'; sol.setAttribute('aria-label', 'Series');
+  var here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+  [{ h: '/', t: 'Home' }].concat([].map.call(document.querySelectorAll('.site-head .nav a'), function (a) { return { h: a.getAttribute('href'), t: a.textContent.trim() }; }))
+    .forEach(function (s) {
+      var li = document.createElement('li'), a = document.createElement('a'); a.href = s.h; a.textContent = s.t;
+      if (s.h === here) { a.classList.add('cur'); a.setAttribute('aria-current', 'page'); }
+      li.appendChild(a); sol.appendChild(li);
+    });
+  nav.appendChild(slab); nav.appendChild(sol);
   nav.appendChild(olab); nav.appendChild(ol);
   rail.appendChild(nav); main.appendChild(rail);
   if (getComputedStyle(main).position === 'static') main.style.position = 'relative';
