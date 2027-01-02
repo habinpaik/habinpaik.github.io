@@ -1037,11 +1037,20 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     was = now;
     btn.setAttribute('aria-label', menu.hidden ? t + ', contents' : 'Close');
     var top = now < 0; if (box.classList.contains('top') !== top) { box.classList.toggle('top', top); levelTl(); }
-    swapHead(!top);
   }
-  /* wide screens: at the page's top the menu bar is the masthead, the name and the pages; once into the sections it
-     becomes the path, as on phones -- the masthead leaving upward and the path rising in (back up, the other way) */
+  /* wide screens: the menu bar by the way you scroll -- reading on (down) it is the path, as on phones; going back (up)
+     it is the masthead, the name and the pages, and at the very top always the masthead. The masthead leaves upward
+     as the path rises in, and back the other way; a few pixels of jitter change nothing */
   var headEl = document.querySelector('.site-head'), wideQ = window.matchMedia('(min-width: 40.01rem)'), swapRuns = [], swapT = 0;
+  var lastY = window.scrollY, acc = 0;
+  function byWay() {
+    var y = window.scrollY, dy = y - lastY; lastY = y;
+    if (y <= 0) { acc = 0; swapHead(false); return; }
+    if (!menu.hidden || !dy) return;                       /* the open contents stay with the path */
+    acc = (dy > 0) === (acc > 0) ? acc + dy : dy;          /* how far in one way, without turning */
+    if (acc > 8) swapHead(true); else if (acc < -8) swapHead(false);
+  }
+  window.addEventListener('scroll', byWay, { passive: true });
   function swapHead(on) {
     if (!headEl || headEl.classList.contains('pathed') === on) return;
     swapRuns.forEach(function (r) { r.cancel(); }); swapRuns = []; clearTimeout(swapT);
