@@ -316,7 +316,7 @@ a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1
    /* the same top gap as the other pages' main column (+1px: the bar stops 1px into the page) */
 .bio { margin-bottom: var(--s7); }
 
-/* Home: the opener, then "Engineer, Physician, Journalist." and the rest, all one run of text --
+/* Home: the opener, then "Engineer, Physicist, Journalist." and the rest, all one run of text --
    no line between the top block and the paragraphs that follow */
 .lead { padding-top: calc(var(--s6) + 1px); padding-bottom: 0; }
 .lead + main { padding-top: var(--s4); }   /* the last line above runs on into the paragraphs below at the paragraph gap */
