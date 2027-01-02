@@ -919,6 +919,17 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   function capOf(el) { var cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d'); c.font = cs.fontWeight + ' ' + parseFloat(cs.fontSize) * 10 + 'px ' + cs.fontFamily; return c.measureText('H').actualBoundingBoxAscent / 10; }   /* at ten times the size: the canvas rounds to whole pixels */
   function baseOf(el) { var s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0'; el.insertBefore(s, el.firstChild); var y = s.getBoundingClientRect().top; s.remove(); return y; }
   var later = 0;
+  /* the arrows' names, their capitals on the line too. Measured at once, the moment they appear -- they never move
+     with the title, so there is nothing to wait for -- and left as they were while hidden, so they come back already
+     in place rather than 1px off until the title has come to rest */
+  function levelTl(mid) {
+    if (mid == null) { var bar = box.querySelector('.turns').getBoundingClientRect(); if (!bar.height) return; mid = bar.top + bar.height / 2; }
+    tls.forEach(function (l) {
+      if (!l.offsetWidth) return;
+      l.style.setProperty('--tl-shift', '0px');
+      l.style.setProperty('--tl-shift', Math.round(mid + capOf(l) / 2 - Math.round(baseOf(l))) + 'px');
+    });
+  }
   function level() {
     /* never while the title turns: the word is then up to 30px off its place, and that would be taken for its place.
        (A phone's address bar sliding away fires resize at just that moment.) Once it has come to rest, then */
@@ -931,7 +942,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     var b0 = Math.round(baseOf(atEl)), shift = Math.round(mid + capOf(atEl) / 2 - b0);   /* glyphs are drawn on whole pixels: the nearest */
     say.style.setProperty('--cap-shift', shift.toFixed(2) + 'px');
     if (up.offsetWidth) say.style.setProperty('--sep-v', Math.round(Math.round(baseOf(up)) - mid - 4) + 'px');   /* raise the mark's 8px box so its middle sits on the line */
-    tls.forEach(function (l) { l.style.setProperty('--tl-shift', '0px'); if (l.offsetWidth) l.style.setProperty('--tl-shift', Math.round(mid + capOf(l) / 2 - Math.round(baseOf(l))) + 'px'); });   /* the arrows' names, their capitals on the line too */
+    levelTl(mid);
     if (closeEl && closeEl.offsetWidth && closeEl.textContent.trim()) closeEl.style.setProperty('--close-shift', Math.round(mid + capOf(closeEl) / 2 - Math.round(baseOf(closeEl))) + 'px');   /* laid out even while hidden */
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
@@ -990,7 +1001,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     if (atEl.textContent !== t || up.textContent !== u0) roll(function () { atEl.textContent = t; up.textContent = u0; atEl.classList.toggle('sec', now >= 0); fit(); }, now < was ? -1 : 1);
     was = now;
     btn.setAttribute('aria-label', menu.hidden ? t + ', contents' : 'Close');
-    var top = now < 0; if (box.classList.contains('top') !== top) { box.classList.toggle('top', top); level(); }
+    var top = now < 0; if (box.classList.contains('top') !== top) { box.classList.toggle('top', top); levelTl(); }
   }
   function set(open) {
     if (open) menu.style.setProperty('--room', (window.innerHeight - box.getBoundingClientRect().bottom - 8) + 'px');
