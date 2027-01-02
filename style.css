@@ -2367,15 +2367,6 @@ body > .corner .updated, .site-foot .corner .updated { position: static; left: a
 /* Make an Appointment: a box still empty has a grey border, as its placeholder words; once written in, the body colour */
 .meet-form input:placeholder-shown, .meet-form textarea:placeholder-shown { border-color: var(--stone); }
 
-/* phones: the name in the menu bar becomes a house -- the Home button. Its ground line sits on the
-   menu's baseline, its roof a little above the capitals; drawn in the menu's thin line */
-.wordmark .home-ico { display: none; }
-@media (max-width: 40rem) {
-  .wordmark .nm, .wordmark .back-ico { display: none; }
-  .wordmark .home-ico { display: inline-block; width: 30px; height: 20px; vertical-align: -2.6px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linecap: butt; stroke-linejoin: miter; }   /* square corners like every box; the site's line weight; its middle on the capitals' middle, as the menu's uprights */
-  .wordmark { font-size: var(--t-body) !important; }
-}
-
 /* the outline's heading: what the list is, in the list's grey, above its top line */
 .outline .outline-label { order: 0; margin: 0 0 0 var(--gutter); padding: 0 0 var(--s2); font-family: var(--sans); font-size: var(--t-small); font-weight: 600; line-height: 1.4; color: var(--ink); }
 
@@ -2485,7 +2476,7 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .film-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 40rem) { .film-mark { --in: var(--s4); } }
 
-/* ---- the menu: one word at the bar's right, "Menu"; pressed, it turns to "Close" and the four pages
+/* ---- the menu on phones (wider screens keep the three words): one word at the bar's right, "Menu"; pressed, it turns to "Close" and the four pages
    open under the bar as Explore More's own cells -- the same photos, blur, names and crimson, on the
    same night ground. site.js opens and closes it ---- */
 .menu-btn {
@@ -2549,3 +2540,5 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
   content: "You are here"; position: absolute; right: var(--inset); top: 50%; transform: translateY(-50%); pointer-events: none;
   font-family: var(--sans); font-size: var(--t-small); line-height: 1; color: #1C1B19; white-space: nowrap;
 }
+@media (max-width: 40rem) { .nav a { display: none; } }
+@media (min-width: 40.01rem) { .menu-btn, .menu { display: none; } }

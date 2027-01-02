@@ -723,7 +723,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     fit();
     var ht = head.getBoundingClientRect().top, brand = head.querySelector('.brand'), nav = head.querySelector('.nav');
     var two = brand && nav && nav.getBoundingClientRect().top >= brand.getBoundingClientRect().bottom - 1;   /* stacked rows */
-    head.querySelectorAll('.menu-btn, .wordmark').forEach(function (a) {
+    head.querySelectorAll('.nav a, .menu-btn, .wordmark').forEach(function (a) {
       var top = ht;
       if (two && nav.contains(a)) top = brand.getBoundingClientRect().bottom;
       a.style.setProperty('--up', (a.getBoundingClientRect().top - top) + 'px');
@@ -916,7 +916,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
 })();
 
-/* the menu: the button opens and closes it; so do Esc, a press anywhere else, and leaving it with Tab.
+/* the menu on phones: the button opens and closes it; so do Esc, a press anywhere else, and leaving it with Tab.
    The other cells stop short of the current one by "You are here" and the inset, as in Explore More */
 (function () {
   var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'); if (!btn || !menu) return;
