@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20270102w">
+<link rel="stylesheet" href="style.css?v=20270102x">
 <script>
 /* Portfolio cover, decided before anything else loads: which pair to show, and which size of
    photo this screen needs -- so those downloads start first, at the top of the page. */
@@ -49,7 +49,7 @@
   <meta name="twitter:image" content="https://hpaik.me/images/og.jpg">
 </head>
 <body>
-<!-- phones: the floating bar -- the page before, where you are (opens the list of series), the page after -->
+<!-- phones: the floating bar -- a section back, where you are (opens the list of series), a section on -->
 <div class="series">
   <nav class="menu" id="menu" aria-label="Series" hidden>
     <ul>
@@ -62,7 +62,7 @@
   <div class="turns">
     <a class="turn" rel="prev" href="/journalism" aria-label="Previous: Journalism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="m-open">Portfolio</span><span class="m-close">Close</span></button>
-    <span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+    <a class="turn" rel="next" role="link" aria-disabled="true" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   </div>
 </div>
 
@@ -264,6 +264,6 @@ f(); window.addEventListener('resize',f);})();
 })();
 </script>
 <script src="jcover.js?v=33"></script>
-<script src="site.js?v=20270102w"></script>
+<script src="site.js?v=20270102x"></script>
 </body>
 </html>

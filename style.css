@@ -2501,7 +2501,7 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 @media (prefers-reduced-motion: reduce) { .vlog, .vlog .frost, .vlog .film-btn::after, .vlog-head { transition: none; } }
 
 /* ---- phones (wider screens keep the three words at the top): a bar floating at the foot of the screen --
-   the page before, where you are, the page after. The middle turns to "Close" and opens the four pages above the bar
+   a section back, where you are, a section on (past a page's ends, the page before or after). The middle turns to "Close" and opens the four pages above the bar
    as Explore More's own cells, on the same night ground, with the sections of the page you are on under its
    cell. site.js opens and closes it, and takes it away while the page is read on ---- */
 .series {
@@ -2517,7 +2517,7 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .turn { flex: 0 0 52px; display: grid; place-items: center; margin: 0; padding: 0; background: none; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .turn:hover { color: var(--ink); background: none; }
 .turn svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
-span.turn { color: color-mix(in srgb, var(--ink) 30%, var(--paper)); }   /* the first page has none before it, the last none after */
+.turn:not([href]) { pointer-events: none; color: color-mix(in srgb, var(--ink) 30%, var(--paper)); }   /* nothing before the first page's top, nothing after the last page's last section */
 .menu-btn {
   flex: 1; display: grid; place-items: center; margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
   font: 400 var(--t-body)/1 var(--serif); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent;

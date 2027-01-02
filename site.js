@@ -923,24 +923,51 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   if (/SamsungBrowser/i.test(navigator.userAgent)) box.classList.add('samsung');
   /* the sections, from the page's own titles (without a trailing year) */
   var heads = [].slice.call(document.querySelectorAll('main h2.section-title')), here = menu.querySelector('li:has(a[aria-current="page"])'), links = [];
+  var names = heads.map(function (h) {
+    if (!h.id) h.id = 'sec-' + h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    return h.textContent.trim().replace(/\s*\d{4}(\s*[–-]\s*(\d{4}|present))?$/, '');
+  });
   if (here && heads.length) {
     var li = document.createElement('li'), ol = document.createElement('ol'); li.className = 'secs'; ol.setAttribute('aria-label', 'Sections');
-    links = heads.map(function (h) {
-      if (!h.id) h.id = 'sec-' + h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    links = heads.map(function (h, i) {
       var it = document.createElement('li'), a = document.createElement('a');
-      a.href = '#' + h.id; a.textContent = h.textContent.trim().replace(/\s*\d{4}(\s*[–-]\s*(\d{4}|present))?$/, '');
-      a.addEventListener('click', function (e) { e.preventDefault(); set(false); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      a.href = '#' + h.id; a.textContent = names[i];
+      a.addEventListener('click', function (e) { e.preventDefault(); set(false); go(i); });
       it.appendChild(a); ol.appendChild(it); return a;
     });
     li.appendChild(ol); here.after(li);
   }
-  var say = btn.querySelector('.m-open'), page = say.textContent, names = heads.map(function (h) { return h.textContent.trim().replace(/\s*\d{4}(\s*[–-]\s*(\d{4}|present))?$/, ''); });
-  function mark() {   /* the section being read: the last whose title has passed the screen's middle */
-    var k = -1; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= window.innerHeight / 2) k = i; });
-    links.forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-    var t = k < 0 ? page : names[k]; if (say.textContent !== t) say.textContent = t;
-    say.classList.toggle('sec', k >= 0);
+  var say = btn.querySelector('.m-open'), page = say.textContent, now = -1;   /* now: the section being read, -1 above the first */
+  /* after a jump the bar holds to its section and stays in sight, until the reader scrolls */
+  var held = false, gliding = false, rest = 0;
+  function settle(ms) { clearTimeout(rest); rest = setTimeout(function () { gliding = false; last = at(); }, ms); }
+  function go(k) {
+    now = k; held = gliding = true; settle(600); mark(); move();
+    if (k < 0) window.scrollTo({ top: 0, behavior: 'smooth' }); else heads[k].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  /* the arrows: a section back or on; above the first the page before, after the last the page after */
+  var turns = [].map.call(box.querySelectorAll('.turn'), function (a) {
+    var t = { a: a, d: a.rel === 'next' ? 1 : -1, href: a.getAttribute('href'), name: a.getAttribute('aria-label') };
+    a.addEventListener('click', function (e) {
+      var k = now + t.d; if (k < -1 || k >= heads.length) return;   /* the link itself goes to the other page */
+      e.preventDefault(); set(false); go(k);
+    });
+    return t;
+  });
+  function mark() {   /* the last section whose title has passed the screen's middle; at the page's very end, the last one */
+    if (!held) {
+      now = -1; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= window.innerHeight / 2) now = i; });
+      if (at() > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = heads.length - 1;
+    }
+    links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    var t = now < 0 ? page : names[now]; if (say.textContent !== t) say.textContent = t;
+    say.classList.toggle('sec', now >= 0);
     btn.setAttribute('aria-label', menu.hidden ? t + ', contents' : 'Close');
+    turns.forEach(function (u) {
+      var k = now + u.d, within = k >= -1 && k < heads.length, href = within ? (k < 0 ? '#' : '#' + heads[k].id) : u.href;
+      if (href) { u.a.setAttribute('href', href); u.a.removeAttribute('aria-disabled'); } else { u.a.removeAttribute('href'); u.a.setAttribute('aria-disabled', 'true'); }
+      u.a.setAttribute('aria-label', within ? (u.d > 0 ? 'Next: ' : 'Previous: ') + (k < 0 ? page : names[k]) : u.name);
+    });
   }
   function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; mark(); }
   btn.addEventListener('click', function () { set(menu.hidden); });
@@ -953,9 +980,14 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   var last = 0, off = false, cells = document.querySelector('.pf-row');
   function at() { return Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight)); }   /* not the bounce past either end */
   function move() {
-    var y = at(), d = y - last; mark();
-    if (Math.abs(d) >= 8 || y === 0) { off = d > 0; last = y; }
-    box.classList.toggle('away', menu.hidden && (off || !!(cells && cells.getBoundingClientRect().top < window.innerHeight)));
+    var y = at(), d = y - last;
+    if (gliding) { off = false; last = y; }
+    else if (Math.abs(d) >= 8 || y === 0) { if (d) held = false; off = d > 0; last = y; }
+    mark();
+    box.classList.toggle('away', menu.hidden && !held && (off || !!(cells && cells.getBoundingClientRect().top < window.innerHeight)));
   }
-  last = at(); move(); window.addEventListener('scroll', move, { passive: true }); window.addEventListener('resize', move); window.addEventListener('load', move);
+  last = at(); move();
+  window.addEventListener('scroll', function () { if (gliding) settle(150); move(); }, { passive: true });
+  document.addEventListener('pointerdown', function (e) { if (gliding && !box.contains(e.target)) { gliding = false; last = at(); } });   /* a finger on the page takes over */
+  window.addEventListener('resize', move); window.addEventListener('load', move);
 })();
