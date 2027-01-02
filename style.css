@@ -2655,3 +2655,28 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .site-foot .foot-contact .updated { position: static; display: block; z-index: auto; margin: 0; background: none; pointer-events: auto;
   font: 400 var(--t-small)/1.5 var(--sans); color: var(--stone); white-space: nowrap; }   /* a note about the page, not part of the address: its own small grey sans, as it always was */
 .meet-form input { padding-top: 4px; padding-bottom: 0; }   /* the serif's capitals sit high in its line: 2px down puts them in the box's middle */
+
+/* Meet: under "Find an Open Hour", today's date as a line of the body, a link in look (it brings the calendar back to
+   today); the months between two arrows, each in the margin beside the calendar -- drawn as the menu bar's (1px,
+   square, 10px), in the middle of the gutter, the whole strip beside the months to press */
+.cal-now { margin: 0 0 var(--s4); padding-inline: var(--inset-tight); }
+.cal-today { all: unset; }
+.cal-today {
+  font: 400 var(--t-body)/1.5 var(--serif); letter-spacing: -0.01em; color: var(--ink); cursor: pointer;
+  text-decoration: underline 2px var(--crimson); text-underline-offset: 0.18em; -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .cal-today:hover { color: var(--crimson); text-decoration-color: transparent; } }
+.cal-today:focus-visible { outline: var(--bw) solid var(--ink); outline-offset: 2px; }
+.cal-wrap { position: relative; }
+.cal-turn {
+  position: absolute; top: 0; bottom: 0; width: var(--gutter); margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+  display: flex; align-items: center; justify-content: center; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.cal-turn:hover { background: none; color: var(--ink); }
+.cal-prev { right: 100%; }
+.cal-next { left: 100%; }
+.cal-turn svg { display: block; width: 6px; height: 10px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1px; stroke-linecap: butt; stroke-linejoin: miter; }
+
+/* the footer's update: a little under the address, apart from it */
+.site-foot .foot-contact .updated { margin-top: var(--s2); }
+.cal-today:active { background: none; color: var(--crimson); }   /* a link, not a tag: no fill when pressed */

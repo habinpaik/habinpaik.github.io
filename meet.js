@@ -201,7 +201,11 @@
   function go() { draw(); load(); }
 
   /* controls */
-    main.querySelector('.cal-today').addEventListener('click', function () { sel = dayStart(wallNow()); first = monthStart(sel); go(); });
+  /* under the title, today's date in the form's own order (Sat 2 Jan 2027); pressed, the calendar comes back to today */
+  var todayBtn = main.querySelector('.cal-today');
+  function sayToday() { var x = f(wallNow()); todayBtn.textContent = 'Today: ' + DOW[x.dw] + ' ' + x.d + ' ' + MON[x.m] + ' ' + x.y; }
+  sayToday(); setInterval(sayToday, 10000);
+    todayBtn.addEventListener('click', function () { sel = dayStart(wallNow()); first = monthStart(sel); go(); });
     main.querySelector('.cal-prev').addEventListener('click', function () { first = addMonths(first, -1); go(); });
     main.querySelector('.cal-next').addEventListener('click', function () { first = addMonths(first, 1); go(); });
   months.addEventListener('click', function (e) {
