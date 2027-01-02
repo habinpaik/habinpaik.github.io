@@ -2752,30 +2752,33 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 
 /* Explore More: the series just read, in one line with a tick; the next series as one large card -- Next, its name,
    its sections, each a link of its own, the rest of the card a link to the series; the one after it a small card */
-.pre-foot .pf-read { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--s4); padding-left: var(--inset-tight); font: 400 var(--t-body)/1 var(--serif); color: var(--ink); }
-.pre-foot .pf-ok { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--t-small)/1 var(--sans); }
+.pre-foot .pf-line { display: flex; align-items: center; gap: 12px; margin: 0 0 var(--card-gap); }
+.pre-foot .pf-read { margin: 0; }
+.pre-foot .pf-ok { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; font: 600 var(--t-small)/1 var(--sans); }
 .pre-foot .pf-ok svg { width: 10px; height: 7px; fill: none; stroke: var(--crimson); stroke-width: 1; }
-.pre-foot .pf-card { position: relative; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px var(--inset); color: var(--ink); background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), var(--pf-img) center / cover no-repeat; }
-.pre-foot .pf-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), var(--pf-blur) center / cover no-repeat; -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 90%); mask-image: linear-gradient(to right, #000 45%, transparent 90%); }
+.pre-foot .pf-card { position: relative; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; justify-content: space-between; min-height: 160px; padding: 18px var(--inset); color: var(--ink); background: var(--pf-wide) center / cover no-repeat; }
+.pre-foot .pf-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,.4), rgba(0,0,0,.28) 45%, transparent 72%), var(--pf-blur) center / cover no-repeat; -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 72%); mask-image: linear-gradient(to right, #000 40%, transparent 72%); }   /* frost and a little shade under the words only: the rest of the photo in its own colours */
 .pre-foot .pf-card a { all: unset; cursor: pointer; color: var(--ink); }
 .pre-foot .pf-card a::before, .pre-foot .pf-card a::after { content: none !important; }
 .pre-foot .pf-next { position: relative; margin: 0; font: 600 var(--t-small)/1 var(--sans); }
 .pre-foot .pf-main .pf-name { position: relative; }
 .pre-foot .pf-main .pf-all { position: absolute; inset: 0; }   /* the whole card, under the sections' own links */
-.pre-foot .pf-card .pf-secs { position: relative; z-index: 2; margin: 0; pointer-events: none; font: 600 var(--t-small)/1.7 var(--sans); color: var(--ink); }
-.pre-foot .pf-card .pf-secs a { pointer-events: auto; white-space: nowrap; text-decoration: underline 2px var(--crimson); text-underline-offset: 0.18em; }
+.pre-foot .pf-card .pf-secs { max-width: 46%; position: relative; z-index: 2; margin: 0; pointer-events: none; font: 600 var(--t-small)/1.7 var(--sans); color: var(--ink); }
+.pre-foot .pf-card .pf-secs a { pointer-events: auto; white-space: nowrap; text-decoration: none; }
 .pre-foot .pf-card .pf-secs .dot { margin: 0 0.3em 0 0.526em; }
 .pre-foot .pf-card a:focus-visible { outline: var(--bw) solid var(--ink); outline-offset: 2px; }
-@media (hover: hover) { .pre-foot .pf-card .pf-secs a:hover { background: var(--crimson); } .pre-foot .pf-main:hover .pf-name { text-decoration: underline 2px; text-underline-offset: 0.18em; } }
+@media (hover: hover) {   /* pointed at: the grey highlighter, as on every photo card */
+  .pre-foot .pf-card .pf-secs a:hover, .pre-foot .pf-main:hover .pf-name, .pre-foot .pf-then a:hover .pf-tn { text-decoration: underline; text-decoration-color: var(--hl-photo); text-decoration-thickness: 0.5em; text-underline-offset: -0.32em; text-decoration-skip-ink: none; }
+}
 .pre-foot .pf-then { margin: var(--card-gap) 0 0; }
-.pre-foot .pf-then a { position: relative; display: flex; align-items: center; box-sizing: border-box; width: 50%; height: auto; aspect-ratio: 7 / 1; padding: 0 var(--inset); overflow: hidden; color: var(--ink); text-decoration: none; background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), var(--pf-blur) center / cover no-repeat; }
-.pre-foot .pf-then a::before { background: linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3)), var(--pf-img) center / cover no-repeat; -webkit-mask-image: linear-gradient(to right, transparent 40%, #000 75%); mask-image: linear-gradient(to right, transparent 40%, #000 75%); }
-.pre-foot .pf-tn { position: relative; z-index: 1; font: 400 var(--t-body)/1 var(--serif); }
-@media (max-width: 40rem) { .pre-foot .pf-then a { width: 70%; } }
+.pre-foot .pf-read, .pre-foot .pf-then a { position: relative; display: flex; align-items: center; box-sizing: border-box; width: 50%; height: auto; aspect-ratio: 5 / 1; padding: 0 var(--inset); overflow: hidden; color: var(--ink); text-decoration: none; background: var(--pf-img) center / cover no-repeat; }
+.pre-foot .pf-read::before, .pre-foot .pf-then a::before { content: ""; position: absolute; inset: 0; transform: none; background: linear-gradient(to right, rgba(0,0,0,.4), rgba(0,0,0,.28) 45%, transparent 72%), var(--pf-blur) center / cover no-repeat; -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 72%); mask-image: linear-gradient(to right, #000 35%, transparent 72%); }
+.pre-foot .pf-rn, .pre-foot .pf-tn { position: relative; z-index: 1; font: 400 var(--t-body)/1 var(--serif); }
+@media (max-width: 40rem) { .pre-foot .pf-read, .pre-foot .pf-then a { width: 70%; } .pre-foot .pf-card .pf-secs { max-width: 62%; } .pre-foot .pf-card::before { -webkit-mask-image: linear-gradient(to right, #000 52%, transparent 84%); mask-image: linear-gradient(to right, #000 52%, transparent 84%); background: linear-gradient(to right, rgba(0,0,0,.45) 45%, transparent 84%), var(--pf-blur) center / cover no-repeat; } }
 .pre-foot .pf-rn, .pre-foot .pf-tn, .pre-foot .pf-next { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
-.pre-foot :is(.pf-card, .pf-then):has(> a[href="/"]) { --pf-img: url("images/explore/home.webp"); --pf-blur: url("images/explore/home-blur.webp"); }
-.pre-foot :is(.pf-card, .pf-then):has(> a[href="/research"]) { --pf-img: url("images/explore/research.webp"); --pf-blur: url("images/explore/research-blur.webp"); }
-.pre-foot :is(.pf-card, .pf-then):has(> a[href="/journalism"]) { --pf-img: url("images/explore/journalism.webp"); --pf-blur: url("images/explore/journalism-blur.webp"); }
-.pre-foot :is(.pf-card, .pf-then):has(> a[href="/portfolio"]) { --pf-img: url("images/explore/portfolio.webp"); --pf-blur: url("images/explore/portfolio-blur.webp"); }
-.pre-foot :is(.pf-card, .pf-then):has(> a[href="/meet"]) { --pf-img: url("images/explore/meet.webp"); --pf-blur: url("images/explore/meet-blur.webp"); }
+.pre-foot :is(.pf-card, .pf-then):has(> a[href="/"]), .pf-read[data-s="home"] { --pf-wide: url("images/explore/home-wide.webp"); --pf-img: url("images/explore/home.webp"); --pf-blur: url("images/explore/home-blur.webp"); }
+.pre-foot :is(.pf-card, .pf-then):has(> a[href="/research"]), .pf-read[data-s="research"] { --pf-wide: url("images/explore/research-wide.webp"); --pf-img: url("images/explore/research.webp"); --pf-blur: url("images/explore/research-blur.webp"); }
+.pre-foot :is(.pf-card, .pf-then):has(> a[href="/journalism"]), .pf-read[data-s="journalism"] { --pf-wide: url("images/explore/journalism-wide.webp"); --pf-img: url("images/explore/journalism.webp"); --pf-blur: url("images/explore/journalism-blur.webp"); }
+.pre-foot :is(.pf-card, .pf-then):has(> a[href="/portfolio"]), .pf-read[data-s="portfolio"] { --pf-wide: url("images/explore/portfolio-wide.webp"); --pf-img: url("images/explore/portfolio.webp"); --pf-blur: url("images/explore/portfolio-blur.webp"); }
+.pre-foot :is(.pf-card, .pf-then):has(> a[href="/meet"]), .pf-read[data-s="meet"] { --pf-wide: url("images/explore/meet-wide.webp"); --pf-img: url("images/explore/meet.webp"); --pf-blur: url("images/explore/meet-blur.webp"); }
 
