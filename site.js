@@ -979,16 +979,42 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   function roll(change, dir) {
     runs.forEach(function (r) { r.cancel(); }); runs = []; if (ghost) { ghost.remove(); ghost = null; }
     if (!say.animate || (calm && calm.matches) || !menu.hidden || !btn.offsetWidth) { change(); return; }
-    var old = say.cloneNode(true), before = up.textContent, x0 = up.getBoundingClientRect().left;
+    var old = say.cloneNode(true), before = up.textContent, beforeAt = atEl.textContent,
+        r0 = (before ? up : atEl).getBoundingClientRect();   /* where the page's name stood */
     change();
-    var keep = before && before === up.textContent && up.offsetWidth && !old.classList.contains('tight');
+    var room = up.offsetWidth && !say.classList.contains('tight') && !old.classList.contains('tight');
+    var keep = room && before && before === up.textContent;              /* section to section: the page's name stays */
+    var lift = room && !before && beforeAt === up.textContent;           /* from the page alone into its first section */
+    var drop = !before ? false : (!up.textContent && atEl.textContent === before && !old.classList.contains('tight'));   /* and back */
     old.classList.add('ghost'); old.setAttribute('aria-hidden', 'true'); btn.appendChild(old); ghost = old;
-    if (keep) old.querySelector('.up').style.visibility = 'hidden';
     var t = { duration: 320, easing: 'cubic-bezier(.3, .7, .2, 1)' }, far = 30 * dir;
-    function run(el, a, b) { var r = el.animate([a, b], t); runs.push(r); return r; }
-    run(keep ? old.querySelector('.at') : old, { transform: 'none', opacity: 1 }, { transform: 'translateY(' + -far + 'px)', opacity: 0 }).onfinish = function () { old.remove(); if (ghost === old) ghost = null; };
+    function run(el, a, b, o) { var r = el.animate([a, b], o ? Object.assign({}, t, o) : t); runs.push(r); return r; }
+    function gone() { old.remove(); if (ghost === old) ghost = null; }
+    var ink = getComputedStyle(atEl).color, stone = getComputedStyle(up).color;
+    if (lift || drop) {
+      /* the page's name is the same word before and after: it glides between the middle (alone, behind the menu
+         icon) and the path's start, greying or darkening on the way; the icon goes or comes with it, and only
+         the section turns, rising in from below as you read on, leaving downward as you go back */
+      var word = lift ? up : atEl, r1 = word.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top;
+      var from = 'translate(' + dx + 'px, ' + dy + 'px)', to = 'translate(' + -dx + 'px, ' + -dy + 'px)';
+      run(word, { transform: from, color: lift ? ink : stone }, { transform: 'none', color: lift ? stone : ink });
+      if (lift) {
+        old.querySelector('.at').style.visibility = 'hidden';                     /* the old one keeps only its icon */
+        run(old, { transform: 'none', opacity: 1 }, { transform: to, opacity: 0 }, { fill: 'forwards' }).onfinish = gone;
+        run(up, { opacity: 0 }, { opacity: 1 }, { pseudoElement: '::after', delay: 120, duration: 200, fill: 'backwards' });   /* the separator comes in as the name settles */
+        run(atEl, { transform: 'translateY(' + far + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 });
+      } else {
+        var oup = old.querySelector('.up'); oup.style.webkitTextFillColor = 'transparent';   /* the old one keeps its section and separator */
+        run(oup, { opacity: 1 }, { opacity: 0 }, { pseudoElement: '::after', duration: 120, fill: 'forwards' });   /* the separator goes first */
+        run(old.querySelector('.at'), { transform: 'none', opacity: 1 }, { transform: 'translateY(' + -far + 'px)', opacity: 0 }, { fill: 'forwards' }).onfinish = gone;
+        var ico = say.querySelector('.m-ico'); if (ico) run(ico, { transform: from, opacity: 0 }, { transform: 'none', opacity: 1 });
+      }
+      return;
+    }
+    if (keep) old.querySelector('.up').style.visibility = 'hidden';
+    run(keep ? old.querySelector('.at') : old, { transform: 'none', opacity: 1 }, { transform: 'translateY(' + -far + 'px)', opacity: 0 }, { fill: 'forwards' }).onfinish = gone;   /* held gone until it is removed */
     run(keep ? atEl : say, { transform: 'translateY(' + far + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 });
-    if (keep) run(up, { transform: 'translateX(' + (x0 - up.getBoundingClientRect().left) + 'px)' }, { transform: 'none' });
+    if (keep) run(up, { transform: 'translateX(' + (r0.left - up.getBoundingClientRect().left) + 'px)' }, { transform: 'none' });
   }
   function mark() {   /* the last section whose title has passed the screen's middle; at the page's very end, the last one */
     if (!held) {
