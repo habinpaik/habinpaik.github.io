@@ -2462,19 +2462,43 @@ p.feat-credit { margin: var(--s2) 0 var(--s6); font-size: var(--t-small); color:
 .epair .ebox:has(+ .ebox) { padding-right: calc(var(--inset) - var(--bw) + var(--s4)); }
 @media (max-width: 40rem) { .epair .ebox:has(+ .ebox) { padding-right: calc(var(--inset) - var(--bw) + var(--s3)); } }
 
-/* a photo that plays (Journalism's reservoir): the film lies over the photo and shows only once it runs.
-   Its mark, a triangle and the length, starts on the caption's line and stands as far from the photo's
-   foot as from its side: 14px, on phones 20 */
+/* a film: its photo first, with a play mark and the length on it. A press puts the film in the photo's place with the
+   browser's own bar (play, time, sound, full screen); at its end the photo comes back (the script at the page's foot) */
+.film { position: relative; }
 .film-btn { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--on-dark); font: 600 var(--t-small)/1 var(--sans); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.film-btn video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-.film.on .film-btn video { opacity: 1; }
-.film-mark { --in: var(--inset-tight); position: absolute; left: var(--in); bottom: var(--in); display: flex; align-items: center; gap: 6px; font-variant-numeric: lining-nums tabular-nums; filter: drop-shadow(0 0 3px rgba(0,0,0,.65)); }   /* the soft dark edge: for a stop on a bright picture */
+.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; font-variant-numeric: lining-nums; }   /* the bar's time in upright figures */
+.film.on video { visibility: visible; }
+.film.on .film-btn { visibility: hidden; }
+.film-mark, .vlog-head { --in: var(--inset-tight); position: absolute; z-index: 1; left: var(--in); bottom: var(--in); }
+.film-mark { display: flex; align-items: center; gap: 6px; font-variant-numeric: lining-nums tabular-nums; filter: drop-shadow(0 0 3px rgba(0,0,0,.65)); }   /* the soft dark edge: for a stop on a bright picture */
 .film-mark span { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
 .film-mark svg { display: block; height: 1cap; width: auto; fill: currentColor; }
 .film.wait .film-mark { opacity: .5; }
-.film.run .film-mark { visibility: hidden; }
 .film-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 40rem) { .film-mark { --in: var(--s4); } }
+@media (max-width: 40rem) { .film-mark, .vlog-head { --in: var(--s4); } }
+
+/* Vlog: two films, one under the other, each a wide strip of its photo with the words at its left, on a blurred copy
+   of it, as in the photo cells at the page's foot. The one pressed opens to the film's whole height */
+.vlogs { display: grid; row-gap: var(--card-gap); margin: var(--s6) 0; }
+.vlog { overflow: hidden; aspect-ratio: 32 / 9; background: var(--line); transition: aspect-ratio .3s ease; }
+.vlog.wait, .vlog.on { aspect-ratio: 16 / 9; }
+.vlog .film-btn { height: 100%; }
+.vlog img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--y, 50%); }   /* --y: how far down the photo the strip lies */
+.vlog .frost { -webkit-mask-image: linear-gradient(to right, #000 22%, transparent 55%); mask-image: linear-gradient(to right, #000 22%, transparent 55%); }
+.vlog .frost img { filter: blur(14px); }
+.vlog .film-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,.42), transparent 55%); }
+.vlog-head { font-family: var(--serif-ko); font-size: var(--t-title); line-height: 1.3; letter-spacing: -0.0125em; word-break: keep-all; text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+.vlog-head .en { display: block; margin-top: var(--s2); font-family: var(--sans); font-size: var(--t-small); font-weight: 400; line-height: 1.5; letter-spacing: 0; text-box-trim: trim-end; text-box-edge: cap alphabetic; }
+.vlog .film-mark { left: auto; right: var(--in); }
+.vlog-head, .vlog .frost, .vlog .film-btn::after { transition: opacity .3s ease; }
+.vlog.wait :is(.vlog-head, .frost), .vlog.wait .film-btn::after { opacity: 0; }   /* opening: the photo by itself */
+@media (hover: hover) { .film-btn:hover .kh.kh.kh { text-decoration-color: var(--hl-photo); } }
+@media (max-width: 40rem) {   /* phones: from one edge of the screen to the other, as every photo; the words take more of the strip, so the blur does too */
+  .vlogs { margin-inline: calc(-1 * var(--gutter)); } .vlog { aspect-ratio: 3 / 1; }
+  .vlog .frost { -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 72%); mask-image: linear-gradient(to right, #000 40%, transparent 72%); }
+  .vlog .film-btn::after { background: linear-gradient(to right, rgba(0,0,0,.42), transparent 72%); }
+}
+@media (prefers-reduced-motion: reduce) { .vlog, .vlog .frost, .vlog .film-btn::after, .vlog-head { transition: none; } }
 
 /* ---- phones (wider screens keep the three words at the top): a bar floating at the foot of the screen --
    the page before, "Series", the page after. "Series" turns to "Close" and opens the four pages above the bar

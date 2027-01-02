@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20270102p">
+<link rel="stylesheet" href="style.css?v=20270102v1">
 <script>
 /* the essay's language, set before anything is drawn: ?lang=en or ko in the address, else the last one chosen, else Korean */
 (function () {
@@ -93,13 +93,15 @@ f(); window.addEventListener('resize',f);})();
     <p data-l="ko" lang="ko">7월 26일, 충남 서산 개심사로 가는 산길은 쓰러진 나무와 기울어진 전봇대로 어지러웠다. 수해 일주일 되던 날 임도를 통제한다는 현수막이 걸렸고, 흙이 쓸려간 자리마다 나무뿌리가 드러났다. 산 초입 식당 주인은 “공터가 저수지처럼 빗물이 빠르게 누적돼 식당을 덮쳤고 전화 신호가 끊겨 고립됐다”고 했다. 택시 기사 김모 씨는 “물은 무적”이라며 “불은 끌 수 있어도 물은 빠지기 전까지 대책이 없지 않냐. 바라볼 수밖에 없었다”고 했다. 산 아래 저수지에서는 다리를 받치던 산 중턱이 무너져 통행이 막혔다.</p>
     <p data-l="en">On July 26, the mountain road to Gaesimsa, a temple in Seosan, South Chungcheong, was a tangle of fallen trees and leaning utility poles. A week after the floods, a banner closed the forest road, and roots lay bare wherever the soil had washed away. “The empty lot filled up fast, like a reservoir, and the water hit the restaurant. Then the phone signal went and we were cut off,” said the owner of a restaurant at the foot of the mountain. A taxi driver surnamed Kim called water “invincible.” “You can put out a fire, but with water there is nothing you can do until it drains. All we could do was watch.” At the reservoir below, the hillside holding up a bridge had collapsed, and the road was closed.</p>
 
-    <figure class="ph land color film">
-      <button type="button" class="film-btn">
-        <img loading="lazy" decoding="async" src="images/journalism/seosan-reservoir.webp" width="1600" height="1067" alt="A bridge over a reservoir in Seosan, the hillside under it washed away">
-        <video src="images/journalism/seosan-film.mp4" width="1200" height="800" preload="none" muted playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
-        <span class="film-mark" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0v12l10-6z"/></svg><span>0:25</span></span>
-        <span class="film-say"><span data-l="ko" lang="ko">영상 재생, 25초</span><span data-l="en">Play the film, 25 seconds</span></span>
-      </button>
+    <figure class="ph land color">
+      <div class="film">
+        <button type="button" class="film-btn">
+          <img loading="lazy" decoding="async" src="images/journalism/seosan-reservoir.webp" width="1600" height="1067" alt="A bridge over a reservoir in Seosan, the hillside under it washed away">
+          <span class="film-mark" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0v12l10-6z"/></svg><span>0:25</span></span>
+          <span class="film-say"><span data-l="ko" lang="ko">영상 재생, 25초</span><span data-l="en">Play the film, 25 seconds</span></span>
+        </button>
+        <video src="images/journalism/seosan-film.mp4" width="1200" height="800" preload="none" playsinline disablepictureinpicture controlslist="nodownload" aria-label="Seosan"></video>
+      </div>
       <figcaption><span data-l="ko" lang="ko">2025년 7월 26일 충남 서산 신창저수지, 토사가 쓸려 내려와 3할을 덮었다. 사진 백하빈</span><span data-l="en">Sinchang Reservoir in Seosan, South Chungcheong, July 26, 2025. Soil washed down and covered three-tenths of it. Photo by Habin Paik</span></figcaption>
     </figure>
 
@@ -133,6 +135,29 @@ f(); window.addEventListener('resize',f);})();
     <p data-l="en">Of the 18 experts I contacted, eight gave me their diagnosis and remedies. A landslide researcher at the National Institute of Forest Science explained that after a fire there are no leaves to keep the rain off, and the roots that held the soil slowly lose their strength. A former head of the Korea Meteorological Administration traced the chain of different disasters to “climate whiplash.” As in “the way winter drought leads to wildfires the next spring and to floods and landslides in summer,” he said, disasters feed one another ecologically, and the damage grows as the next one comes before the land has recovered from the last.</p>
     <p data-l="ko" lang="ko">다만 재해를 복구할 방법에 대해선 전문가 사이에서도 말이 엇갈렸다. 나무를 솎아내야 산불·산사태를 막는다는 쪽과 토양 훼손을 우려하는 쪽이 맞붙었다. 불탄 자리에 나무를 새로 심을지 스스로 회복하도록 둘지를 두고도 의견이 갈렸다. 대립 지점을 정확히 찾기 위해 특히 공들였고, 산불이 사람이 접근할 수 있는 산림 3분의 1에서 나는 만큼 이곳 위주로 나무를 심자는 절충안도 기사에 담았다.</p>
     <p data-l="en">But even the experts disagreed on how to recover from a disaster. Some said thinning the trees prevents wildfires and landslides; others worried about damage to the soil. They were also split on whether to replant burned land or let it recover on its own. I took particular care to find exactly where they parted ways, and the story also carried a compromise: since wildfires break out in the third of the forest that people can reach, concentrate the planting there.</p>
+
+    <div class="vlogs">
+      <div class="film vlog" style="--y: 35%">
+        <button type="button" class="film-btn">
+          <img loading="lazy" decoding="async" src="images/journalism/seosan-vlog.webp" width="1280" height="720" alt="">
+          <span class="frost" aria-hidden="true"><img loading="lazy" decoding="async" src="images/journalism/seosan-vlog.webp" alt=""></span>
+          <span class="vlog-head"><span class="kh">서산 브이로그</span><span class="en"><span class="date">Jul 2025</span> <span class="dash">—</span> Seosan Vlog</span></span>
+          <span class="film-mark" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0v12l10-6z"/></svg><span>1:31</span></span>
+          <span class="film-say"><span data-l="ko" lang="ko">영상 재생, 1분 31초</span><span data-l="en">Play the film, 1 minute 31 seconds</span></span>
+        </button>
+        <video src="images/journalism/seosan-vlog.mp4" width="1920" height="1080" preload="none" playsinline disablepictureinpicture controlslist="nodownload" aria-label="Seosan Vlog"></video>
+      </div>
+      <div class="film vlog" style="--y: 70%">
+        <button type="button" class="film-btn">
+          <img loading="lazy" decoding="async" src="images/journalism/sancheong-vlog.webp" width="1280" height="720" alt="">
+          <span class="frost" aria-hidden="true"><img loading="lazy" decoding="async" src="images/journalism/sancheong-vlog.webp" alt=""></span>
+          <span class="vlog-head"><span class="kh">산청 브이로그</span><span class="en"><span class="date">Aug 2025</span> <span class="dash">—</span> Sancheong Vlog</span></span>
+          <span class="film-mark" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0v12l10-6z"/></svg><span>1:19</span></span>
+          <span class="film-say"><span data-l="ko" lang="ko">영상 재생, 1분 19초</span><span data-l="en">Play the film, 1 minute 19 seconds</span></span>
+        </button>
+        <video src="images/journalism/sancheong-vlog.mp4" width="1920" height="1080" preload="none" playsinline disablepictureinpicture controlslist="nodownload" aria-label="Sancheong Vlog"></video>
+      </div>
+    </div>
 
     <div class="feat color">
       <a class="feat-photo" href="https://www.kunews.ac.kr/news/articleView.html?idxno=44212" target="_blank" rel="noopener">
@@ -460,21 +485,27 @@ f(); window.addEventListener('resize',f);})();
 })();
 </script>
 <script>
-/* the reservoir photo plays: a press runs the film in the photo's place, another stops it; the film
-   begins and ends on that same photo, so at its end the photo is simply there again */
+/* the films: a press puts a film in its photo's place, with the browser's own bar; one runs at a time, and at its end
+   the photo comes back. Nothing of a film is loaded before the press */
 (function () {
-  var f = document.querySelector('figure.film'); if (!f) return;
-  var b = f.querySelector('button'), v = f.querySelector('video'), c = f.classList;
-  function rest() { c.remove('wait', 'run'); }
-  b.addEventListener('click', function () {
-    if (!v.paused) { v.pause(); return; }
-    c.add('wait');
-    var p = v.play(); if (p) p.catch(rest);
+  var films = [].slice.call(document.querySelectorAll('.film'));
+  films.forEach(function (f) {
+    var b = f.querySelector('.film-btn'), v = f.querySelector('video'), c = f.classList;
+    b.addEventListener('click', function () { c.add('wait'); var p = v.play(); if (p) p.catch(function () { c.remove('wait'); }); });
+    v.addEventListener('play', function () { films.forEach(function (o) { if (o !== f) o.querySelector('video').pause(); }); });
+    v.addEventListener('playing', function () {
+      if (c.contains('on')) return;
+      var key = document.activeElement === b;
+      v.controls = true; c.remove('wait'); c.add('on');
+      if (key) v.focus({ preventScroll: true });
+    });
+    v.addEventListener('ended', function () {
+      var key = document.activeElement === v;
+      if (document.fullscreenElement === v) document.exitFullscreen(); else if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen();
+      v.controls = false; c.remove('on'); v.currentTime = 0;
+      if (key) b.focus({ preventScroll: true });
+    });
   });
-  v.addEventListener('playing', function () { c.remove('wait'); c.add('on', 'run'); });
-  v.addEventListener('pause', rest);
-  v.addEventListener('error', rest);
-  v.addEventListener('ended', function () { rest(); c.remove('on'); v.currentTime = 0; });
 })();
 </script>
 <script src="site.js?v=20270102g"></script>
